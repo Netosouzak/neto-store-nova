@@ -23,3 +23,12 @@ h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
 .cart{width:min(420px,100%)}
 @media(max-width:850px){header{height:70px;padding:0 4%;gap:12px}.brandname{font-size:12px}.logo{width:39px;height:39px}.cartbtn{padding:11px 13px;font-size:9px}.hero{min-height:0;grid-template-columns:1fr;padding:46px 5% 45px}.hero h1{font-size:clamp(55px,14vw,78px);margin:22px 0}.heroSide{min-height:200px}.heroBadge{width:185px}.heroSmall{right:5%;font-size:13px}.heroBottom{font-size:8px;bottom:12px}.categories,.shop{padding:48px 4%}.sectionHead{gap:18px}.tools{gap:8px}.tools input,.tools select{min-width:0;padding:12px 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.productImg{height:clamp(145px,42vw,220px)}.product{min-width:0}.product h3{font-size:12px}.add{min-height:46px}.categoryCards{grid-template-columns:1fr}.categoryCard{min-height:190px}.manifesto{grid-template-columns:1fr;gap:25px}.manifestoLogo{max-width:210px}.manifesto h2{font-size:38px}.benefits{grid-template-columns:1fr;gap:12px}}
 @media(max-width:430px){header{height:68px}.hero h1{font-size:58px}.heroSide{min-height:165px}.heroBadge{width:160px}.shop .sectionHead h2{font-size:39px}.tools select{max-width:125px}.productImg{height:158px}.productImg img{padding:5px}.product h3{font-size:12px}.product p{font-size:10px}.price{font-size:14px}.add{font-size:9px;letter-spacing:.8px;padding:12px 7px}.categories{padding-top:42px}}
+
+/* Categorias com mensagem clara e chamadas de ação */
+.categoryCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:270px;padding:25px 26px 22px;}
+.categoryCard strong{margin-top:30px;position:relative;z-index:1}
+.categoryCard p{max-width:260px;font-size:12px;line-height:1.65;color:#aaa;position:relative;z-index:1;margin:15px 0 0}
+.categoryCard .catAction{position:relative;z-index:1;margin-top:auto;padding-top:18px;color:var(--lime);font-size:10px;letter-spacing:1.5px;font-weight:900}
+.categoryCard:after{right:-90px;bottom:-110px;opacity:.65}
+@media(max-width:850px){.categoryCards{gap:12px}.categoryCard{min-height:210px;padding:20px}.categoryCard strong{font-size:43px;margin-top:18px}.categoryCard p{font-size:11px;margin-top:9px}.categoryCard .catAction{padding-top:10px}}
+@media(max-width:430px){.categoryCard{min-height:185px}.categoryCard strong{font-size:39px}.categoryCard p{max-width:230px}}
