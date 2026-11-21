@@ -32,3 +32,6 @@ h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
 .categoryCard:after{right:-90px;bottom:-110px;opacity:.65}
 @media(max-width:850px){.categoryCards{gap:12px}.categoryCard{min-height:210px;padding:20px}.categoryCard strong{font-size:43px;margin-top:18px}.categoryCard p{font-size:11px;margin-top:9px}.categoryCard .catAction{padding-top:10px}}
 @media(max-width:430px){.categoryCard{min-height:185px}.categoryCard strong{font-size:39px}.categoryCard p{max-width:230px}}
+
+/* Storytelling — seção Por que a Neto Store */
+.story{align-items:start}.storyCopy{max-width:760px}.storyCopy h2{font-size:clamp(38px,5vw,68px);line-height:1.02;margin:18px 0 28px}.storyCopy>p:not(.eyebrow){font-size:14px;line-height:1.9;color:#c0c0c0;max-width:720px;margin:18px 0}.storyCopy blockquote{border-left:2px solid var(--lime);padding:15px 20px;margin:28px 0;color:#f5f5f5;font-family:'Barlow Condensed';font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.15;background:linear-gradient(90deg,#b8ff0010,transparent)}.storyCopy h3{font-family:'Barlow Condensed';font-size:clamp(26px,3vw,36px);line-height:1.2;margin:28px 0;color:#f4f4f4}.storyCopy h3 span{color:var(--lime)}@media(max-width:850px){.storyCopy h2{font-size:40px}.storyCopy>p:not(.eyebrow){font-size:13px}.storyCopy blockquote{font-size:26px}}
