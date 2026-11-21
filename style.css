@@ -2,3 +2,24 @@
 .logo{overflow:hidden}.logo img{width:100%;height:100%;object-fit:contain;display:block;padding:1px}.logo>span,.logo svg{display:none!important}
 .heroBadge{padding:0;overflow:visible}.heroBadge img{width:100%;height:100%;object-fit:contain;display:block}.heroBadge strong,.heroBadge i{display:none}
 .productImg img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;z-index:1}.productImg .chip{z-index:2}
+
+/* NOVA DIREÇÃO VISUAL — editorial esportivo/minimal inspirado em vitrines premium */
+:root{--lime:#b8ff00;--black:#050505;--muted:#777}
+.announcement{background:#111;color:#aaa;border-bottom:1px solid #242424;font-size:9px;letter-spacing:1.7px}
+header{height:76px;background:#050505;padding:0 4.5%;gap:24px;border-bottom:1px solid #191919}
+.brand{gap:9px}.logo{width:43px;height:43px}.brandname{font-size:13px;letter-spacing:2.3px}
+nav{gap:24px}nav a{font-size:10px;letter-spacing:1px;color:#aaa}
+.cartbtn{border-radius:30px;padding:12px 17px;font-size:10px}.menu{font-size:20px}
+.hero{min-height:530px;padding:65px 6% 45px;background:radial-gradient(ellipse at 80% 50%,#162400 0%,#080808 40%,#050505 75%)}
+h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
+.heroBadge{width:min(330px,80%);border-radius:0;border:0;box-shadow:none;background:transparent;transform:none}.heroBadge img{filter:drop-shadow(0 0 22px #b8ff0022)}
+.heroSide{min-height:300px}.heroBottom{letter-spacing:1.5px}.ticker{background:#111;color:#ddd;border-block:1px solid #222;font-size:13px;padding:12px 0}.ticker span{color:var(--lime)}
+.categories,.shop{padding:65px 5.5%}.sectionHead{margin-bottom:24px}.sectionHead h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.5px}.eyebrow{font-size:9px;letter-spacing:2px}
+.categoryCards{gap:10px}.categoryCard{min-height:230px;border-color:#252525;background:#101010}.categoryCard strong{font-size:50px}.categoryCard.game{background:#101510}.categoryCard.style{background:#111}
+.tools input,.tools select{border-radius:0;background:#101010;border-color:#2a2a2a;padding:14px 15px;font-size:12px}
+.grid{gap:12px}.product{background:transparent;border:0;padding:0;overflow:hidden}.product:hover{transform:none;border:0}.productImg{height:clamp(150px,22vw,260px);background:#111;border:1px solid #202020}.productImg img{padding:8px;object-fit:contain}.productImg .chip{left:8px;top:8px;font-size:8px;letter-spacing:.5px;padding:6px 8px}
+.product h3{font-size:13px;font-weight:700;line-height:1.45;margin:12px 0 5px;color:#eee}.product p{font-size:11px;line-height:1.55;color:#777;min-height:0;margin:5px 0 10px}.price{font-size:15px;color:#f5f5f5}.add{background:#f4f4f4;color:#050505;border:1px solid #f4f4f4;padding:13px 9px;font-size:9px;letter-spacing:1.1px;margin-top:12px}.add:hover{background:var(--lime);border-color:var(--lime)}
+.manifesto{padding:65px 7%;background:#090909}.manifestoLogo{border-color:#333;box-shadow:none}.benefits{padding:45px 6%;gap:20px}.benefits h3{font-size:20px}footer{padding:30px 5%;}
+.cart{width:min(420px,100%)}
+@media(max-width:850px){header{height:70px;padding:0 4%;gap:12px}.brandname{font-size:12px}.logo{width:39px;height:39px}.cartbtn{padding:11px 13px;font-size:9px}.hero{min-height:0;grid-template-columns:1fr;padding:46px 5% 45px}.hero h1{font-size:clamp(55px,14vw,78px);margin:22px 0}.heroSide{min-height:200px}.heroBadge{width:185px}.heroSmall{right:5%;font-size:13px}.heroBottom{font-size:8px;bottom:12px}.categories,.shop{padding:48px 4%}.sectionHead{gap:18px}.tools{gap:8px}.tools input,.tools select{min-width:0;padding:12px 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.productImg{height:clamp(145px,42vw,220px)}.product{min-width:0}.product h3{font-size:12px}.add{min-height:46px}.categoryCards{grid-template-columns:1fr}.categoryCard{min-height:190px}.manifesto{grid-template-columns:1fr;gap:25px}.manifestoLogo{max-width:210px}.manifesto h2{font-size:38px}.benefits{grid-template-columns:1fr;gap:12px}}
+@media(max-width:430px){header{height:68px}.hero h1{font-size:58px}.heroSide{min-height:165px}.heroBadge{width:160px}.shop .sectionHead h2{font-size:39px}.tools select{max-width:125px}.productImg{height:158px}.productImg img{padding:5px}.product h3{font-size:12px}.product p{font-size:10px}.price{font-size:14px}.add{font-size:9px;letter-spacing:.8px;padding:12px 7px}.categories{padding-top:42px}}
