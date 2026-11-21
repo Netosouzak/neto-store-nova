@@ -1,6 +1,6 @@
 // Neto Store Nova: storefront catalog from Supabase read-only view
 const SUPABASE_URL="https://ccimldvdzvlghjfmrkyc.supabase.co";
-const SUPABASE_KEY=import.meta?.env?.VITE_SUPABASE_ANON_KEY || "";
+const SUPABASE_KEY=window.NETO_SUPABASE_KEY || "";
 const products=[];
 let cart=[];
 const grid=document.getElementById("grid"),search=document.getElementById("search"),category=document.getElementById("category");
