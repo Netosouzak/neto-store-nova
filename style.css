@@ -78,3 +78,15 @@ h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
 .categoryCard:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.72) 45%,rgba(5,5,5,.12) 100%),linear-gradient(0deg,rgba(5,5,5,.75),transparent 70%)!important;pointer-events:none!important}
 .categoryCard>span,.categoryCard>strong,.categoryCard>p,.categoryCard>b.catAction{position:relative!important;z-index:2!important}
 @media(max-width:600px){.categoryCard{min-height:290px!important}.categoryCard .catPhoto{object-position:65% center!important}}
+
+/* Art direction: punchy photo crops with asymmetric, cinematic lime accents */
+.categoryCard{border:1px solid rgba(163,255,0,.18)!important;transition:transform .35s ease,border-color .35s ease!important}
+.categoryCard .catPhoto{transform:scale(1.04)!important;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .7s ease!important;filter:saturate(.82) contrast(1.08)!important}
+.categoryCard:before{background:linear-gradient(100deg,rgba(4,4,4,.98) 0%,rgba(4,4,4,.82) 38%,rgba(4,4,4,.18) 82%),linear-gradient(0deg,rgba(4,4,4,.78),transparent 58%)!important}
+.categoryCard:after{content:""!important;position:absolute!important;right:-15%!important;bottom:-36%!important;width:68%!important;height:85%!important;border:1px solid rgba(163,255,0,.24)!important;border-radius:50%!important;box-shadow:0 0 70px rgba(163,255,0,.06)!important;z-index:1!important;pointer-events:none!important}
+.categoryCard.audio .catPhoto{object-position:72% center!important}
+.categoryCard.cables .catPhoto{object-position:72% center!important}
+.categoryCard.tools .catPhoto{object-position:70% center!important}
+.categoryCard.actionFigures .catPhoto{object-position:72% center!important}
+.categoryCard.gamingSetup .catPhoto{object-position:72% center!important}
+@media(min-width:601px){.categoryCard:hover .catPhoto{transform:scale(1.11)!important;filter:saturate(1.08) contrast(1.1)!important}.categoryCard:hover{border-color:rgba(163,255,0,.5)!important}}
