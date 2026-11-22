@@ -83,3 +83,10 @@ h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
 .action-showcase{min-height:430px;position:relative}.figure-photo-wrap{position:relative;z-index:2;width:92%;height:330px;overflow:hidden;border-radius:2px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}.figure-photo{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block;filter:contrast(1.12) saturate(1.12) brightness(.83);mix-blend-mode:screen;}.action-showcase:after{content:"";position:absolute;z-index:3;inset:10% 3% 12%;pointer-events:none;background:linear-gradient(90deg,#050605 0%,transparent 12%,transparent 88%,#050605 100%),linear-gradient(0deg,#05060535,transparent 45%,#05060545);}.collector-ring{z-index:4;pointer-events:none}.action-platform{z-index:1}.action-showcase .showcase-label,.action-showcase .showcase-index,.action-showcase .collector-spark{z-index:5}
 @media(max-width:850px){.action-showcase{min-height:300px}.figure-photo-wrap{height:250px;width:100%}}
 @media(max-width:430px){.figure-photo-wrap{height:225px}.action-showcase{min-height:270px}}
+
+/* Ilustração vetorial dos colecionáveis — desenhada no próprio site */
+.ns-figure-art{height:390px!important;width:100%;mask-image:none!important;-webkit-mask-image:none!important;overflow:visible!important;}
+.ns-figure-art svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 12px 28px #0009)}
+.action-showcase:after{background:linear-gradient(90deg,#050605 0%,transparent 5%,transparent 95%,#050605 100%),linear-gradient(0deg,#05060525,transparent 45%,#05060525)!important}
+@media(max-width:850px){.ns-figure-art{height:300px!important}}
+@media(max-width:430px){.ns-figure-art{height:265px!important}}
