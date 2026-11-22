@@ -64,3 +64,17 @@ h1{font-size:clamp(56px,8.5vw,105px);letter-spacing:-2px;line-height:.88}
 .fig-b:after{background:linear-gradient(115deg,#f14b2c,#7c2017 45%,#4c140f)!important;border-color:#ff754f!important}
 .fig-c:after{background:linear-gradient(115deg,#d2d2d2,#525252 45%,#262626)!important;border-color:#b8ff00!important}
 @media(max-width:850px){.figure-silhouette{height:215px;bottom:78px}.figure-silhouette:before{left:27px;width:36px;height:38px}.figure-silhouette:after{top:35px;left:14px;width:62px;height:89px}.figure-silhouette span:before,.figure-silhouette span:after{top:119px;height:78px;width:24px}.fig-a{left:9%;transform:scale(.65) rotate(-8deg)}.fig-b{left:34%;transform:scale(.83)}.fig-c{right:15%;transform:scale(.73) rotate(6deg)}.fig-d{right:-2%;transform:scale(.56)}}
+
+/* Coleção Action Figures — arte editorial, sem mockups de estoque */
+.figure-silhouette{display:none!important}
+.collector-art{position:relative;width:min(94%,560px);height:330px;display:grid;place-items:center;overflow:hidden;}
+.collector-back{position:absolute;font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(110px,17vw,230px);font-weight:900;letter-spacing:-8px;color:#b8ff0010;transform:rotate(-9deg);white-space:nowrap;}
+.collector-front{position:relative;z-index:2;text-align:center;transform:rotate(-7deg);text-shadow:0 8px 35px #000;display:flex;flex-direction:column;align-items:center}
+.collector-front span{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(45px,8vw,90px);font-weight:900;line-height:.78;color:#f1f1f1;letter-spacing:-2px}
+.collector-front strong{font-family:'Barlow Condensed',Impact,sans-serif;font-size:clamp(52px,9vw,105px);font-weight:900;line-height:.86;letter-spacing:-3px;color:#b8ff00;text-shadow:0 0 24px #b8ff0028}
+.collector-front i{font-style:normal;font-size:9px;letter-spacing:4px;color:#aaa;margin-top:22px}
+.collector-ring{position:absolute;width:62%;aspect-ratio:1;border:1px solid #b8ff0045;border-radius:50%;box-shadow:0 0 0 20px #b8ff0008,0 0 55px #b8ff0010;transform:rotateX(62deg) rotate(-22deg)}
+.collector-spark{position:absolute;color:#b8ff00;text-shadow:0 0 20px #b8ff00;font-size:25px}.spark-a{top:22%;right:15%}.spark-b{bottom:20%;left:14%;font-size:17px}
+.action-platform{height:52px;bottom:24px;background:linear-gradient(180deg,#192315,#050605);border-color:#b8ff0070;box-shadow:0 20px 50px #000,0 0 30px #b8ff0025}
+@media(max-width:850px){.collector-art{height:260px;width:100%}.collector-back{font-size:clamp(100px,24vw,170px)}.collector-front span{font-size:clamp(50px,12vw,70px)}.collector-front strong{font-size:clamp(58px,14vw,85px)}.collector-ring{width:70%}}
+@media(max-width:430px){.collector-art{height:230px}.collector-front i{font-size:7px;letter-spacing:3px;margin-top:16px}.spark-a{right:8%;top:15%}.spark-b{left:8%;bottom:15%}}
