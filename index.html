@@ -4,28 +4,83 @@
 <header><a class="brand" href="#top" aria-label="Neto Store início"><div class="logo"><img src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store logo"/></div><span class="brandname">NETO <em>STORE</em></span></a><nav><a href="#vitrine">VITRINE</a><a href="#categorias">CATEGORIAS</a><a href="#sobre">A NETO STORE</a></nav><button class="cartbtn" id="cartToggle"><span class="bag">▱</span> SACOLA <b id="count">0</b></button><button class="menu" id="menuToggle" aria-label="Abrir menu">☰</button></header>
 <main id="top"><section class="category-hero action-hero" aria-label="Action Figures Neto Store"><div class="action-hero-bg"></div><div class="action-hero-copy"><p class="action-eyebrow"><span></span> COLEÇÃO NETO STORE / 01</p><h1>ACTION<br/><em>FIGURES.</em></h1><p class="action-lead">Seu universo. Seus personagens.<br/>Sua coleção começa aqui.</p><a class="action-cta" href="#vitrine">EXPLORAR COLEÇÃO <b>↗</b></a><div class="action-meta">COLECIONÁVEIS <i>•</i> CULTURA POP <i>•</i> UNIVERSOS</div></div><div class="action-showcase" aria-label="Coleção de action figures"><div class="action-orbit orbit-one"></div><div class="action-orbit orbit-two"></div><div class="action-platform"></div><div class="figure-photo-wrap ns-figure-art" role="img" aria-label="Ilustração estilizada de figuras colecionáveis: herói mascarado vermelho e azul, anti-herói vermelho, alienígena verde e vilão de armadura preta">
 <svg viewBox="0 0 900 430" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#aaa"/><stop offset=".5" stop-color="#343434"/><stop offset="1" stop-color="#111"/></linearGradient><linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff4335"/><stop offset="1" stop-color="#711411"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#4389ff"/><stop offset="1" stop-color="#09265d"/></linearGradient><linearGradient id="green" x2="1" y2="1"><stop stop-color="#c9ff45"/><stop offset="1" stop-color="#386b00"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="10"/></filter></defs>
-<ellipse cx="450" cy="365" rx="390" ry="70" fill="#9cff00" opacity=".18" filter="url(#glow)"/><ellipse cx="450" cy="366" rx="390" ry="50" fill="#0b1006" stroke="#b8ff00" stroke-width="3"/><ellipse cx="450" cy="360" rx="350" ry="36" fill="#141914" stroke="#4e7500"/>
-<!-- left figure: red/blue masked collectible -->
-<g transform="translate(155 70) rotate(-8)">
-<path d="M-40 185 L-53 290 L-24 296 L-7 196 M10 196 L23 290 L52 296 L40 185" fill="url(#blue)" stroke="#8aa8ff" stroke-width="3"/><path d="M-48 287 L-56 318 L-18 318 L-22 295 M22 295 L16 318 L56 318 L49 287" fill="#10141e" stroke="#6179ad" stroke-width="2"/>
-<path d="M-75 95 L-115 170 L-91 187 L-47 128 M50 125 L90 176 L114 160 L77 90" fill="url(#red)" stroke="#ff7766" stroke-width="3"/>
-<path d="M-55 70 Q-40 45 0 45 Q40 45 56 70 L48 185 Q0 215 -48 185Z" fill="url(#red)" stroke="#ff5544" stroke-width="3"/>
-<path d="M-35 95 L-10 115 L-25 140 L-42 122 M35 95 L10 115 L25 140 L42 122" fill="none" stroke="#d9e8ff" stroke-width="4"/><circle cx="0" cy="0" r="43" fill="url(#red)" stroke="#ff7766" stroke-width="3"/><path d="M-32 -8 Q-10 -25 0 -10 Q10 -25 32 -8 L24 17 Q0 34 -24 17Z" fill="#171b28"/><path d="M-28 -3 L-10 -10 L-18 7Z M28 -3 L10 -10 L18 7Z" fill="#fff" stroke="#ddd" stroke-width="2"/>
+<defs>
+ <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#777d85"/><stop offset=".35" stop-color="#262c32"/><stop offset=".7" stop-color="#11161b"/><stop offset="1" stop-color="#535b64"/></linearGradient>
+ <linearGradient id="crimson" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5542"/><stop offset=".48" stop-color="#b9231b"/><stop offset="1" stop-color="#4a1010"/></linearGradient>
+ <linearGradient id="limearmor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c7ff3b"/><stop offset=".4" stop-color="#445e17"/><stop offset="1" stop-color="#11170b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc58"/><stop offset=".5" stop-color="#a77a13"/><stop offset="1" stop-color="#34230a"/></linearGradient>
+ <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b8ff00" stop-opacity=".7"/><stop offset="1" stop-color="#b8ff00" stop-opacity="0"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="16"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<!-- background beams and collector stage -->
+<ellipse cx="450" cy="350" rx="400" ry="85" fill="#a4ff00" opacity=".15" filter="url(#soft)"/>
+<path d="M45 355 L100 290 L800 290 L855 355" fill="none" stroke="#b8ff00" opacity=".14"/>
+<ellipse cx="450" cy="365" rx="390" ry="52" fill="#070a06" stroke="#9aff00" stroke-width="3"/>
+<ellipse cx="450" cy="354" rx="340" ry="38" fill="#151a12" stroke="#435c16" stroke-width="2"/>
+<path d="M110 366 Q450 425 790 366" fill="none" stroke="#b8ff00" stroke-width="4" opacity=".75"/>
+<!-- rear collectible: hooded warrior -->
+<g transform="translate(235 85) scale(.76)">
+ <ellipse cx="0" cy="320" rx="75" ry="16" fill="#000" opacity=".6" filter="url(#shadow)"/>
+ <path d="M-35 175 L-48 275 Q-42 294 -20 291 L-8 190 M12 190 L25 275 Q30 294 51 287 L40 175" fill="#191919" stroke="#bd8d24" stroke-width="4"/>
+ <path d="M-48 270 L-58 306 L-15 306 L-20 288 M25 288 L18 306 L60 306 L51 270" fill="#101010" stroke="#c6a342" stroke-width="3"/>
+ <path d="M-55 80 L-92 160 L-72 185 L-43 127 M43 127 L72 185 L92 160 L55 80" fill="#26221b" stroke="#c6a342" stroke-width="4"/>
+ <path d="M-45 60 L-22 42 L22 42 L45 60 L48 178 Q0 206 -48 178Z" fill="#24211c" stroke="#c6a342" stroke-width="4"/>
+ <path d="M-36 65 L0 92 L36 65 L25 145 L-25 145Z" fill="url(#gold)"/>
+ <path d="M-25 92 L-8 106 L-20 125 L-34 116 M25 92 L8 106 L20 125 L34 116" stroke="#191919" stroke-width="6" fill="none"/>
+ <path d="M0 -4 L-52 38 L-40 -38 L0 -55 L40 -38 L52 38Z" fill="#211d18" stroke="#c6a342" stroke-width="4"/>
+ <path d="M-38 -18 L-8 -26 L-15 -7 L-36 3 M38 -18 L8 -26 L15 -7 L36 3" fill="#e4bd47"/>
+ <path d="M-42 -32 L0 -58 L42 -32" fill="none" stroke="#171512" stroke-width="10"/>
+ <path d="M-55 35 L-70 55 L-50 62 M55 35 L70 55 L50 62" stroke="#c6a342" stroke-width="5" fill="none"/>
 </g>
-<!-- center figure: black armor with lime accents -->
-<g transform="translate(445 52)">
-<path d="M-50 195 L-62 305 L-28 312 L-12 205 M12 205 L30 305 L62 312 L50 195" fill="url(#metal)" stroke="#b8ff00" stroke-width="2"/><path d="M-62 302 L-70 330 L-26 330 L-28 311 M30 311 L26 330 L70 330 L62 302" fill="#151515" stroke="#b8ff00"/>
-<path d="M-75 95 L-120 170 L-95 188 L-58 130 M58 130 L95 185 L120 165 L75 95" fill="#202523" stroke="#b8ff00" stroke-width="3"/><path d="M-55 70 L-35 45 L35 45 L55 70 L50 190 Q0 215 -50 190Z" fill="#232927" stroke="#b8ff00" stroke-width="3"/><path d="M-34 80 L0 105 L34 80 L25 150 L-25 150Z" fill="#0b0e0c" stroke="#74c400" stroke-width="3"/><path d="M-25 100 L-8 110 L-15 125 L-30 115 M25 100 L8 110 L15 125 L30 115" fill="none" stroke="#b8ff00" stroke-width="4"/><circle cx="0" cy="0" r="45" fill="#202523" stroke="#b8ff00" stroke-width="3"/><path d="M-32 -20 L-20 -37 L20 -37 L32 -20 L28 25 L-28 25Z" fill="#0b0e0c" stroke="#777"/><path d="M-25 -2 L-8 -8 L-8 2 L-25 5 M25 -2 L8 -8 L8 2 L25 5" fill="#b8ff00"/><path d="M0 15 L-8 28 L8 28Z" fill="#777"/>
+<!-- main armored figure, chunky collectible proportions -->
+<g transform="translate(450 60)">
+ <ellipse cx="0" cy="335" rx="95" ry="22" fill="#000" opacity=".55" filter="url(#shadow)"/>
+ <!-- legs, boots, knee joints -->
+ <path d="M-48 195 L-62 292 Q-60 316 -34 314 L-20 212 M20 212 L34 292 Q38 316 62 310 L48 195" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <circle cx="-42" cy="230" r="18" fill="#171c20" stroke="#b8ff00" stroke-width="3"/><circle cx="42" cy="230" r="18" fill="#171c20" stroke="#b8ff00" stroke-width="3"/>
+ <path d="M-62 294 L-82 326 Q-82 337 -54 337 L-26 333 L-30 310 M34 310 L30 333 L54 337 Q82 337 82 326 L62 294" fill="#171a1c" stroke="#b8ff00" stroke-width="3"/>
+ <path d="M-55 88 L-105 160 Q-112 185 -88 195 L-64 183 L-40 128 M40 128 L64 183 L88 195 Q112 185 105 160 L55 88" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <circle cx="-91" cy="179" r="17" fill="#1b2022" stroke="#b8ff00" stroke-width="3"/><circle cx="91" cy="179" r="17" fill="#1b2022" stroke="#b8ff00" stroke-width="3"/>
+ <!-- torso and sculpted chest -->
+ <path d="M-58 62 L-34 40 L34 40 L58 62 L65 190 Q0 225 -65 190Z" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-38 75 L0 103 L38 75 L30 155 L-30 155Z" fill="#101514" stroke="#6d971a" stroke-width="3"/>
+ <path d="M-26 98 L-7 112 L-18 136 L-36 122 M26 98 L7 112 L18 136 L36 122" fill="none" stroke="#b8ff00" stroke-width="6"/>
+ <rect x="-16" y="153" width="32" height="24" rx="6" fill="#b8ff00"/><rect x="-9" y="159" width="18" height="12" rx="3" fill="#202820"/>
+ <path d="M-58 115 L-40 126 L-44 163 L-62 165 M58 115 L40 126 L44 163 L62 165" fill="none" stroke="#777" stroke-width="5"/>
+ <!-- helmet -->
+ <path d="M-47 -7 L-35 -44 L-12 -58 L12 -58 L35 -44 L47 -7 L36 43 L-36 43Z" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-31 -14 L-12 -25 L-12 -8 L-31 2 M31 -14 L12 -25 L12 -8 L31 2" fill="#b8ff00"/>
+ <path d="M-8 17 L0 28 L8 17" fill="none" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-24 -47 L-14 -60 L14 -60 L24 -47" fill="none" stroke="#777" stroke-width="4"/>
 </g>
-<!-- right: hooded yellow/black martial figure -->
-<g transform="translate(680 82) rotate(7)">
-<path d="M-38 185 L-52 280 L-20 290 L-8 195 M10 195 L25 280 L55 290 L40 185" fill="#171717" stroke="#e0b400" stroke-width="3"/><path d="M-52 280 L-62 315 L-15 315 L-20 290 M25 290 L20 315 L62 315 L55 280" fill="#171717" stroke="#e0b400" stroke-width="2"/><path d="M-70 90 L-110 165 L-90 190 L-45 125 M45 125 L90 180 L110 160 L70 90" fill="#222" stroke="#d5a900" stroke-width="3"/><path d="M-55 75 Q-35 40 0 50 Q35 40 55 75 L48 190 Q0 215 -48 190Z" fill="#171717" stroke="#d5a900" stroke-width="3"/><path d="M-42 75 L0 100 L42 75 L25 160 L-25 160Z" fill="#d9b500"/><path d="M-30 100 L-5 112 L-20 130 L-40 120 M30 100 L5 112 L20 130 L40 120" fill="none" stroke="#111" stroke-width="4"/><path d="M0 0 L-45 28 L-36 -35 L0 -48 L36 -35 L45 28Z" fill="#242424" stroke="#d5a900" stroke-width="3"/><path d="M-34 -3 L-12 -10 L-20 6 L-34 6 M34 -3 L12 -10 L20 6 L34 6" fill="#e2c34a"/><path d="M-40 -30 L0 -50 L40 -30" fill="none" stroke="#111" stroke-width="8"/>
+<!-- foreground red masked collectible -->
+<g transform="translate(650 120) rotate(5)">
+ <ellipse cx="0" cy="285" rx="72" ry="16" fill="#000" opacity=".6" filter="url(#shadow)"/>
+ <path d="M-30 170 L-42 254 Q-38 274 -16 272 L-7 184 M12 184 L20 254 Q25 275 46 267 L35 170" fill="url(#crimson)" stroke="#ff795f" stroke-width="3"/>
+ <path d="M-42 252 L-54 286 L-14 286 L-16 270 M20 270 L18 286 L58 286 L46 252" fill="#191919" stroke="#ff795f" stroke-width="3"/>
+ <path d="M-50 82 L-82 145 L-64 170 L-42 120 M42 120 L64 170 L82 145 L50 82" fill="url(#crimson)" stroke="#ff795f" stroke-width="3"/>
+ <path d="M-42 60 Q-20 40 0 45 Q20 40 42 60 L48 170 Q0 200 -48 170Z" fill="url(#crimson)" stroke="#ff795f" stroke-width="4"/>
+ <path d="M-28 93 L-8 112 L-23 134 L-38 119 M28 93 L8 112 L23 134 L38 119" fill="none" stroke="#eee" stroke-width="5"/>
+ <circle cx="0" cy="0" r="42" fill="url(#crimson)" stroke="#ff795f" stroke-width="4"/>
+ <path d="M-35 -12 L-16 -25 L-4 -8 L-24 5 M35 -12 L16 -25 L4 -8 L24 5" fill="#10151b" stroke="#e8e8e8" stroke-width="3"/>
+ <path d="M-30 23 L-10 13 L10 13 L30 23" fill="none" stroke="#721b17" stroke-width="5"/>
 </g>
-<!-- far-right: silver/green robotic collectible -->
-<g transform="translate(820 125) scale(.72)">
-<path d="M-35 190 L-50 295 L-20 305 L-10 200 M10 200 L20 295 L50 305 L35 190" fill="url(#metal)" stroke="#b8ff00" stroke-width="3"/><path d="M-50 295 L-60 325 L-18 325 L-20 305 M20 305 L18 325 L60 325 L50 295" fill="#111" stroke="#b8ff00"/><path d="M-65 90 L-105 170 L-80 188 L-45 125 M45 125 L80 188 L105 170 L65 90" fill="url(#metal)" stroke="#b8ff00" stroke-width="3"/><path d="M-50 70 L-30 45 L30 45 L50 70 L45 190 Q0 210 -45 190Z" fill="url(#metal)" stroke="#b8ff00" stroke-width="3"/><circle cx="0" cy="0" r="40" fill="#555" stroke="#b8ff00" stroke-width="3"/><path d="M-30 -20 L-10 -30 L10 -30 L30 -20 L25 25 L-25 25Z" fill="#222" stroke="#aaa"/><path d="M-24 -5 L-8 -8 L-8 4 L-24 4 M24 -5 L8 -8 L8 4 L24 4" fill="#b8ff00"/>
+<!-- small silver sci-fi figure -->
+<g transform="translate(790 150) scale(.62)">
+ <path d="M-34 180 L-48 280 L-20 292 L-8 190 M8 190 L20 280 L48 292 L34 180" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-48 280 L-58 315 L-18 315 L-20 292 M20 292 L18 315 L58 315 L48 280" fill="#121619" stroke="#b8ff00" stroke-width="3"/>
+ <path d="M-62 80 L-100 160 L-82 188 L-45 125 M45 125 L82 188 L100 160 L62 80" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-48 60 L-30 40 L30 40 L48 60 L45 180 Q0 205 -45 180Z" fill="url(#armor)" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-32 85 L0 102 L32 85 L25 148 L-25 148Z" fill="#111" stroke="#b8ff00" stroke-width="3"/>
+ <circle cx="0" cy="0" r="40" fill="#737980" stroke="#b8ff00" stroke-width="4"/>
+ <path d="M-30 -20 L-12 -28 L12 -28 L30 -20 L24 24 L-24 24Z" fill="#1b2023" stroke="#aaa" stroke-width="3"/>
+ <path d="M-23 -3 L-8 -8 L-8 5 L-23 5 M23 -3 L8 -8 L8 5 L23 5" fill="#b8ff00"/>
+ <path d="M-8 18 L0 26 L8 18" fill="none" stroke="#aaa" stroke-width="3"/>
 </g>
+<!-- highlights -->
+<path d="M130 95 L180 35 L205 35" stroke="url(#light)" stroke-width="4" opacity=".4"/>
+<path d="M730 55 L790 25 L850 25" stroke="url(#light)" stroke-width="4" opacity=".4"/>
 </svg></div><div class="collector-ring"></div><div class="collector-spark spark-a">✦</div><div class="collector-spark spark-b">✦</div><div class="showcase-label">NS / COLLECTOR SERIES</div><div class="showcase-index">01 <small>— 05</small></div></div><div class="action-hero-footer"><span>NETO STORE</span><span>FIGURE COLLECTION <b>01</b></span></div></section>
 <section class="ticker"><div>★ NETO STORE <span>•</span> GAMES <span>•</span> TECH <span>•</span> ACESSÓRIOS <span>•</span> NOVIDADES <span>•</span> NETO STORE <span>•</span> GAMES <span>•</span> TECH <span>•</span> ACESSÓRIOS <span>•</span> NOVIDADES</div></section>
 <section id="categorias" class="categories"><div class="sectionHead"><div><p class="eyebrow">ENCONTRE SEU PRÓXIMO FAVORITO</p><h2>Explore por <span>categoria.</span></h2></div></div><div class="categoryCards"><a href="#vitrine" class="categoryCard tech"><span>01 / TECNOLOGIA</span><strong>TECH<br/>UPGRADE</strong><p>Gadgets, acessórios e soluções inteligentes para o dia a dia.</p><b class="catAction">VER PRODUTOS ↗</b></a><a href="#vitrine" class="categoryCard game"><span>02 / GAMES</span><strong>GAME<br/>ON.</strong><p>Seu setup. Seu jogo. Seu próximo nível.</p><b class="catAction">EXPLORAR ↗</b></a><a href="#vitrine" class="categoryCard style"><span>03 / ESTILO & MAIS</span><strong>SEU<br/>ESTILO.</strong><p>Novidades, presentes e escolhas fora do comum.</p><b class="catAction">DESCOBRIR ↗</b></a></div></section>
