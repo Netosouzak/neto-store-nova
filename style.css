@@ -114,3 +114,12 @@ header{backdrop-filter:blur(16px)!important}
 #categorias .categoryCard>b.catAction{position:absolute!important;left:28px!important;right:28px!important;bottom:24px!important;z-index:3!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin:0!important;padding:0!important;font-size:10px!important;letter-spacing:1.5px!important;color:#b8ff00!important}
 #categorias .categoryCard>b.catAction i{font-style:normal!important;font-size:19px!important}
 @media(max-width:700px){#categorias .categoryCards{grid-template-columns:1fr!important;gap:13px!important}#categorias .categoryCard{height:290px!important;min-height:290px!important;padding:24px!important}#categorias .categoryCard>strong{font-size:44px!important;margin-top:30px!important}#categorias .categoryCard>p{max-width:74%!important;font-size:11px!important;margin-top:13px!important;padding-bottom:62px!important}#categorias .categoryCard>b.catAction{left:24px!important;right:24px!important;bottom:22px!important}}
+
+/* FINAL FIX: card artwork stacking — images were behind the tile background */
+#categorias .categoryCard{position:relative!important;isolation:isolate!important;overflow:hidden!important;background:#080808!important}
+#categorias .categoryCard .catPhoto{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;opacity:1!important;z-index:0!important;transform:scale(1.02)!important}
+#categorias .categoryCard:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(4,4,4,.94) 0%,rgba(4,4,4,.72) 45%,rgba(4,4,4,.14) 100%),linear-gradient(0deg,rgba(4,4,4,.8),transparent 68%)!important;pointer-events:none!important}
+#categorias .categoryCard:after{z-index:1!important;pointer-events:none!important}
+#categorias .categoryCard>span,#categorias .categoryCard>strong,#categorias .categoryCard>p{position:relative!important;z-index:2!important}
+#categorias .categoryCard>b.catAction{position:absolute!important;z-index:3!important;left:24px!important;right:24px!important;bottom:22px!important;display:flex!important;justify-content:space-between!important}
+@media(max-width:600px){#categorias .categoryCard{min-height:290px!important;height:290px!important}}
