@@ -299,3 +299,6 @@ footer#contato>.brand .logo{width:155px!important;max-width:65vw!important;heigh
 
 /* Acesso administrativo discreto no cabeçalho */
 .adminAccess{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #262626;border-radius:50%;color:#777;font-size:15px;text-decoration:none;transition:.2s;flex-shrink:0}.adminAccess:hover,.adminAccess:focus-visible{color:var(--lime);border-color:var(--lime);outline:none}@media(max-width:850px){header{gap:12px}.adminAccess{width:26px;height:26px;font-size:13px}}
+
+/* Admin access: shield icon beside the brand, discreet and premium */
+.adminAccess{order:2;display:inline-flex;align-items:center;justify-content:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #333;border-radius:50%;color:#777;background:#0b0b0b;opacity:.65;transition:opacity .2s,color .2s,border-color .2s}.adminAccess svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.adminAccess:hover,.adminAccess:focus-visible{opacity:1;color:var(--lime);border-color:var(--lime);outline:none}@media(max-width:700px){header .adminAccess{order:2!important;flex:0 0 28px!important;width:28px!important;height:28px!important;margin:0!important}header .themeToggle{order:3!important}header .menu{order:4!important}header .cartbtn{order:5!important}}
