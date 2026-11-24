@@ -224,3 +224,6 @@ footer .footerSocial{display:flex;align-items:center;gap:13px}footer .footerSoci
 
 /* Unified navigation: hamburger on desktop and mobile */
 header{position:sticky!important;z-index:15!important}header nav{display:none!important}header .menu{display:block!important;order:3!important;margin-left:auto!important}header .cartbtn{order:4!important}header .menu{padding:8px 10px!important;line-height:1!important}@media(min-width:851px){header{gap:24px!important}header .menu{margin-left:0!important}}
+
+/* Header brand motto */
+.headerMotto{display:block;flex:1;text-align:center;margin:0 18px;color:#aaa;font-size:clamp(10px,.9vw,13px);letter-spacing:.45px;line-height:1.4;font-weight:500}.headerMotto em{font-style:normal;color:var(--lime);font-weight:800}header{justify-content:space-between!important}.headerMotto{order:2}header .brand{order:1}header .menu{order:3}header .cartbtn{order:4}@media(max-width:700px){.headerMotto{font-size:9px;line-height:1.35;margin:0 8px;max-width:40%;letter-spacing:0}.headerMotto em{display:block}header{gap:8px!important}.brandname{white-space:nowrap}}
