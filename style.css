@@ -290,3 +290,6 @@ footer#contato>.brand{display:flex!important;justify-content:center!important;al
 
 /* Footer: display the full existing logo image, not a circular crop */
 footer#contato>.brand .logo{width:280px!important;height:auto!important;max-width:82vw!important;border-radius:0!important;overflow:visible!important;margin:0 auto!important;aspect-ratio:auto!important;background:transparent!important}footer#contato>.brand .logo img{width:100%!important;height:auto!important;object-fit:contain!important;border-radius:0!important;display:block!important}footer#contato>.brand{justify-content:center!important;align-items:center!important;width:100%!important}footer#contato>.brand .brandname{display:none!important}@media(max-width:600px){footer#contato>.brand .logo{width:230px!important;max-width:78vw!important}}
+
+/* Footer logo container: transparent, no frame or glow background */
+footer#contato>.brand .logo{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
