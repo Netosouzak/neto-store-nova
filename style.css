@@ -296,3 +296,6 @@ footer#contato>.brand .logo{background:transparent!important;border:none!importa
 
 /* Footer emblem scale: more subtle */
 footer#contato>.brand .logo{width:155px!important;max-width:65vw!important;height:auto!important}@media(max-width:600px){footer#contato>.brand .logo{width:135px!important;max-width:58vw!important}}
+
+/* Acesso administrativo discreto no cabeçalho */
+.adminAccess{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid #262626;border-radius:50%;color:#777;font-size:15px;text-decoration:none;transition:.2s;flex-shrink:0}.adminAccess:hover,.adminAccess:focus-visible{color:var(--lime);border-color:var(--lime);outline:none}@media(max-width:850px){header{gap:12px}.adminAccess{width:26px;height:26px;font-size:13px}}
