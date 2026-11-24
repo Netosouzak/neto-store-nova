@@ -193,3 +193,9 @@ header{backdrop-filter:blur(16px)!important}
 .discoverStamp{position:relative;text-align:center;font-weight:950;font-style:italic;font-size:clamp(40px,5vw,70px);line-height:.82;letter-spacing:-3px;color:#eee;text-shadow:0 0 30px #b8ff0022;transform:rotate(-8deg)}
 .discoverStamp em{color:#b8ff00;font-style:italic}
 @media(max-width:700px){.discoverSection{padding:45px 5% 55px}.discoverTop{margin-bottom:32px}.discoverTop .eyebrow{font-size:8px;letter-spacing:1.6px}.discoverGrid{grid-template-columns:1fr;gap:34px}.discoverStatement h2{font-size:clamp(45px,12vw,64px);letter-spacing:-1px}.discoverStatement p{font-size:14px;margin:20px 0}.discoverVisual{min-height:280px}.discoverOrb{width:210px;height:210px}}
+
+/* Compact discovery headline directly above the product grid */
+.discoverSection{padding:42px 5% 22px;border:0;background:#050505;overflow:visible}
+.discoverTop{margin:0 0 26px}
+.discoverStatement h2{font-size:clamp(36px,6vw,70px);line-height:1.02;letter-spacing:-1.5px}
+@media(max-width:700px){.discoverSection{padding:32px 5% 14px}.discoverTop{margin-bottom:18px}.discoverStatement h2{font-size:clamp(38px,10vw,54px);line-height:1.03}}
