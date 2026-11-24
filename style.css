@@ -148,3 +148,11 @@ header{backdrop-filter:blur(16px)!important}
 .showcaseSetup img,.showcaseFigures img,.showcaseAudio img,.showcaseCables img,.showcaseTools img{object-position:center!important}
 @media(max-width:700px){.topShowcase{padding:17px 4% 22px!important}.showcaseHeading{margin-bottom:14px!important}.showcaseHeading p{font-size:9px!important;letter-spacing:1.8px!important}.showcaseHeading small{font-size:8px!important}.showcaseTrack{gap:12px!important;padding-bottom:8px!important}.showcaseCard{flex-basis:88vw!important;height:265px!important;padding:20px!important}.showcaseCard strong{font-size:clamp(34px,9vw,44px)!important}.showcaseCard span{font-size:8px!important;letter-spacing:1.5px!important;padding:7px 8px!important}.showcaseCard b{font-size:9px!important;letter-spacing:1.5px!important;margin-top:14px!important;padding-top:12px!important}}
 @media(max-width:390px){.showcaseCard{height:245px!important;padding:18px!important}.showcaseCard strong{font-size:33px!important}}
+
+/* Showcase CTA cleanup + image/caption harmony */
+.showcaseCard b:after{content:'↗'!important;font-family:inherit!important;font-size:13px!important;opacity:.85!important}
+.showcaseCard strong{max-width:80%!important}
+.showcaseCard:before{background:linear-gradient(90deg,rgba(4,4,4,.86) 0%,rgba(4,4,4,.58) 45%,rgba(4,4,4,.12) 100%),linear-gradient(0deg,rgba(4,4,4,.74),transparent 70%)!important}
+.showcaseCard span{width:max-content!important;max-width:100%!important}
+.showcaseCard b{cursor:pointer!important;}
+@media(max-width:700px){.showcaseCard strong{max-width:84%!important}}
