@@ -162,17 +162,17 @@ header{backdrop-filter:blur(16px)!important}
 .showcaseCard b{cursor:pointer!important}
 
 /* HERO SIGNATURE — centered logo and brand slogan */
-.heroSignature{display:flex!important;align-items:center!important;justify-content:center!important;min-height:570px!important;padding:65px 5% 55px!important;text-align:center!important;background:radial-gradient(ellipse at 50% 50%,#172600 0%,#090909 34%,#050505 75%)!important}
+.heroSignature{display:flex!important;align-items:center!important;justify-content:center!important;min-height:440px!important;padding:42px 5% 38px!important;text-align:center!important;background:radial-gradient(ellipse at 50% 50%,#122000 0%,#090909 34%,#050505 75%)!important}
 .heroSignature .heroBg{background:repeating-linear-gradient(135deg,transparent 0 70px,#b8ff0007 71px 72px),radial-gradient(circle at center,#b8ff0008,transparent 65%)!important;opacity:1!important}
 .signatureContent{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1000px}
-.signatureEyebrow{font-size:10px;letter-spacing:2.8px;font-weight:900;color:#aaa;margin:0 0 25px}
-.signatureLogo{display:block;width:min(290px,65vw);height:auto;object-fit:contain;margin:0 auto 24px;filter:drop-shadow(0 0 35px #b8ff0030)}
+.signatureEyebrow{font-size:9px;letter-spacing:2px;font-weight:800;color:#aaa;margin:0 0 15px}
+.signatureLogo{display:block;width:min(175px,42vw);height:auto;object-fit:contain;margin:0 auto 16px;filter:drop-shadow(0 0 18px #b8ff0020)}
 .heroSignature h1{font-size:clamp(42px,6vw,78px)!important;line-height:.92!important;letter-spacing:-1.5px!important;margin:0!important;max-width:100%!important}
 .heroSignature h1 span{color:var(--lime)!important}
-.signatureLead{font-size:15px;color:#aaa;letter-spacing:.3px;margin:20px 0 0}
-.signatureCta{display:inline-flex;align-items:center;justify-content:center;margin-top:28px;padding:17px 28px;background:var(--lime);color:#050505;font-size:10px;letter-spacing:2px;font-weight:900;border:1px solid var(--lime);transition:.2s}
+.signatureLead{font-size:14px;color:#aaa;letter-spacing:.2px;margin:14px 0 0}
+.signatureCta{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;padding:14px 24px;background:var(--lime);color:#050505;font-size:10px;letter-spacing:2px;font-weight:900;border:1px solid var(--lime);transition:.2s}
 .signatureCta:hover{background:#fff;border-color:#fff}
-@media(max-width:700px){.heroSignature{min-height:0!important;padding:48px 5% 52px!important}.signatureEyebrow{font-size:8px;letter-spacing:2px;margin-bottom:20px}.signatureLogo{width:min(220px,58vw);margin-bottom:22px}.heroSignature h1{font-size:clamp(35px,9vw,48px)!important;line-height:.95!important;letter-spacing:-1px!important}.signatureLead{font-size:13px;line-height:1.6;margin-top:16px}.signatureCta{width:min(100%,310px);margin-top:24px;padding:16px 20px}}
+@media(max-width:700px){.heroSignature{min-height:0!important;padding:30px 5% 34px!important}.signatureEyebrow{font-size:8px;letter-spacing:1.7px;margin-bottom:13px}.signatureLogo{width:min(135px,36vw);margin-bottom:14px}.heroSignature h1{font-size:clamp(29px,7.5vw,39px)!important;line-height:.98!important;letter-spacing:-.7px!important}.signatureLead{font-size:12px;line-height:1.5;margin-top:12px}.signatureCta{width:min(100%,280px);margin-top:18px;padding:14px 18px}}
 
 /* Editorial discovery section replacing redundant image category tiles */
 .discoverSection{position:relative;overflow:hidden;padding:clamp(55px,8vw,110px) 5%;background:#070707;border-top:1px solid #202020;border-bottom:1px solid #202020}
