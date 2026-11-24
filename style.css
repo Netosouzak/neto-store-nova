@@ -130,3 +130,21 @@ header{backdrop-filter:blur(16px)!important}
 
 /* Explicit Action Figures card image rendering fix */
 .showcaseCard.showcaseFigures{background:#101010!important;position:relative!important;isolation:isolate!important;overflow:hidden!important}.showcaseCard.showcaseFigures img{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important;z-index:0!important}.showcaseCard.showcaseFigures:before{z-index:1!important}.showcaseCard.showcaseFigures span,.showcaseCard.showcaseFigures strong,.showcaseCard.showcaseFigures b{position:relative!important;z-index:2!important}
+
+
+/* SHOWCASE V3 — cinco vitrines com acabamento editorial premium */
+.topShowcase{padding:24px 5% 28px!important;background:linear-gradient(180deg,#080808,#050505)!important}
+.showcaseHeading{margin-bottom:18px!important;gap:13px!important}.showcaseHeading p{font-size:11px!important;letter-spacing:2.4px!important;color:#ddd!important}.showcaseHeading small{font-size:10px!important;color:#8a8a8a!important}
+.showcaseTrack{gap:18px!important;padding:2px 2px 12px!important}
+.showcaseCard{flex:0 0 min(78vw,470px)!important;height:310px!important;padding:26px 28px!important;border:1px solid #343434!important;background:#0b0b0b!important;box-shadow:0 10px 30px #0008!important;transition:border-color .3s,transform .3s,box-shadow .3s!important}
+.showcaseCard img{opacity:1!important;filter:saturate(.88) contrast(1.08)!important;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s!important}
+.showcaseCard:before{background:linear-gradient(100deg,rgba(4,4,4,.94) 0%,rgba(4,4,4,.68) 40%,rgba(4,4,4,.16) 100%),linear-gradient(0deg,rgba(4,4,4,.82) 0%,transparent 62%)!important}
+.showcaseCard span{display:inline-flex!important;align-self:flex-start!important;padding:8px 10px!important;border:1px solid #b8ff0055!important;background:#050505a8!important;font-size:9px!important;letter-spacing:2px!important;color:#b8ff00!important}
+.showcaseCard strong{font-size:clamp(38px,4.4vw,56px)!important;line-height:.88!important;letter-spacing:-1px!important;margin:auto 0 0!important;max-width:92%!important;text-shadow:0 2px 18px #000!important}
+.showcaseCard b{display:flex!important;align-items:center!important;gap:12px!important;margin-top:17px!important;padding-top:14px!important;border-top:1px solid #ffffff30!important;font-size:10px!important;letter-spacing:2px!important;color:#b8ff00!important}
+.showcaseCard b:after{content:'↗';font-size:16px!important}
+.showcaseCard:hover{border-color:#b8ff0070!important;transform:translateY(-3px)!important;box-shadow:0 16px 36px #b8ff0010!important}
+.showcaseCard:hover img{transform:scale(1.045)!important;filter:saturate(1.05) contrast(1.1)!important}
+.showcaseSetup img,.showcaseFigures img,.showcaseAudio img,.showcaseCables img,.showcaseTools img{object-position:center!important}
+@media(max-width:700px){.topShowcase{padding:17px 4% 22px!important}.showcaseHeading{margin-bottom:14px!important}.showcaseHeading p{font-size:9px!important;letter-spacing:1.8px!important}.showcaseHeading small{font-size:8px!important}.showcaseTrack{gap:12px!important;padding-bottom:8px!important}.showcaseCard{flex-basis:88vw!important;height:265px!important;padding:20px!important}.showcaseCard strong{font-size:clamp(34px,9vw,44px)!important}.showcaseCard span{font-size:8px!important;letter-spacing:1.5px!important;padding:7px 8px!important}.showcaseCard b{font-size:9px!important;letter-spacing:1.5px!important;margin-top:14px!important;padding-top:12px!important}}
+@media(max-width:390px){.showcaseCard{height:245px!important;padding:18px!important}.showcaseCard strong{font-size:33px!important}}
