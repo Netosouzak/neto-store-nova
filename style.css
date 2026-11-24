@@ -199,3 +199,6 @@ header{backdrop-filter:blur(16px)!important}
 .discoverTop{margin:0 0 26px}
 .discoverStatement h2{font-size:clamp(36px,6vw,70px);line-height:1.02;letter-spacing:-1.5px}
 @media(max-width:700px){.discoverSection{padding:32px 5% 14px}.discoverTop{margin-bottom:18px}.discoverStatement h2{font-size:clamp(38px,10vw,54px);line-height:1.03}}
+
+/* HERO SIGNATURE — minimalist CTA treatment */
+.heroSignature .signatureCta{background:transparent!important;color:var(--lime)!important;border:0!important;border-bottom:1px solid #b8ff0060!important;padding:8px 0!important;margin-top:14px!important;font-size:9px!important;letter-spacing:2px!important;width:auto!important;min-width:0!important;max-width:none!important;align-self:center!important}.heroSignature .signatureCta:hover{color:#fff!important;background:transparent!important;border-bottom-color:#fff!important}.heroSignature{padding-bottom:28px!important}.heroSignature .signatureLogo{width:min(125px,34vw)!important;margin-bottom:12px!important}.heroSignature h1{font-size:clamp(27px,7vw,38px)!important;line-height:1.02!important}
