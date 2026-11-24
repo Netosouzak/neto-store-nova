@@ -221,3 +221,6 @@ footer .footerSocial{display:flex;gap:14px;align-items:center}footer .footerSoci
 
 /* Footer social icon-only buttons */
 footer .footerSocial{display:flex;align-items:center;gap:13px}footer .footerSocial a{width:38px;height:38px;display:grid;place-items:center;color:#b8ff00;border:1px solid #333;border-radius:50%;transition:color .2s,border-color .2s,background .2s,transform .2s}footer .footerSocial a svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}footer .footerSocial a:nth-child(2) svg path{fill:currentColor;stroke:none}footer .footerSocial a:hover{background:#b8ff00;color:#050505;border-color:#b8ff00;transform:translateY(-2px)}@media(max-width:700px){footer .footerSocial{justify-content:center;width:100%;margin:6px 0}}
+
+/* Unified navigation: hamburger on desktop and mobile */
+header{position:sticky!important;z-index:15!important}header nav{display:none!important}header .menu{display:block!important;order:3!important;margin-left:auto!important}header .cartbtn{order:4!important}header .menu{padding:8px 10px!important;line-height:1!important}@media(min-width:851px){header{gap:24px!important}header .menu{margin-left:0!important}}
