@@ -156,3 +156,7 @@ header{backdrop-filter:blur(16px)!important}
 .showcaseCard span{width:max-content!important;max-width:100%!important}
 .showcaseCard b{cursor:pointer!important;}
 @media(max-width:700px){.showcaseCard strong{max-width:84%!important}}
+
+/* CTA: no arrows or arrow decorations; card link remains clickable */
+.showcaseCard b:after{content:none!important;display:none!important}
+.showcaseCard b{cursor:pointer!important}
