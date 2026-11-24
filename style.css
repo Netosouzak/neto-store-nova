@@ -305,3 +305,6 @@ footer#contato>.brand .logo{width:155px!important;max-width:65vw!important;heigh
 
 /* Header hierarchy: discreet admin shield immediately beside store logo */
 header .brand{order:1!important}header .adminAccess{order:2!important}header .headerMotto{order:3!important}header nav{order:4!important}header .themeToggle{order:5!important}header .cartbtn{order:6!important}header .menu{order:7!important}@media(max-width:700px){header .brand{order:1!important}header .adminAccess{order:2!important}header .themeToggle{order:3!important}header .menu{order:4!important}header .cartbtn{order:5!important}}
+
+/* Explicit header access layout refresh */
+header>a.brand{order:1!important}header>a.adminAccess{order:2!important;display:inline-flex!important;visibility:visible!important;opacity:.72!important}header>a.adminAccess svg{display:block!important;width:18px!important;height:18px!important}header .headerMotto{order:3!important}@media(max-width:700px){header>a.brand{order:1!important}header>a.adminAccess{order:2!important;flex:0 0 30px!important;width:30px!important;height:30px!important}header .themeToggle{order:3!important}header .menu{order:4!important}header .cartbtn{order:5!important}}
