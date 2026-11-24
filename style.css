@@ -284,3 +284,6 @@ footer#contato{display:flex!important;flex-direction:column!important;align-item
 
 /* Minimal back-to-top footer link */
 footer#contato .backTopMinimal{display:inline-flex!important;align-items:center!important;gap:5px!important;margin:2px 0 0!important;color:#999!important;font-size:11px!important;letter-spacing:1.5px!important;text-decoration:none!important;transition:color .2s ease!important}footer#contato .backTopMinimal span{font-size:16px!important;color:var(--lime)!important}footer#contato .backTopMinimal:hover{color:#fff!important}footer#contato{gap:18px!important}
+
+/* Footer logo: standalone emblem only */
+footer#contato>.brand{display:flex!important;justify-content:center!important;align-items:center!important;width:auto!important;margin:0 auto!important}footer#contato>.brand .logo{width:142px!important;height:142px!important;margin:0!important;border-radius:50%!important;overflow:hidden!important}footer#contato>.brand .logo img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}footer#contato>.brand .brandname{display:none!important}@media(max-width:600px){footer#contato>.brand .logo{width:126px!important;height:126px!important}}
