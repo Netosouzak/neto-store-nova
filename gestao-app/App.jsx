@@ -568,7 +568,7 @@ async function registerStockEntry(e) {
 
   if (!isConfigured) return <SetupScreen />;
   if (!session) return <div className="login-wrap"><div className="login-card">
-    <img className="brand-logo login-logo" src="/neto-store-logo.svg" alt="Neto Store" /><p className="eyebrow">PAINEL ADMINISTRATIVO</p>
+    <img className="brand-logo login-logo" src="/71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store" /><p className="eyebrow">PAINEL ADMINISTRATIVO</p>
     <h1>Neto Store <span>Gestão</span></h1><p className="muted">Entre para administrar seus produtos, estoque e vendas.</p>
     <form onSubmit={signIn} className="stack">
       <label>E-mail<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required placeholder="seu@email.com" /></label>
