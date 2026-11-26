@@ -36,7 +36,7 @@ export default async function handler(req, res) {
 
   if (pe) {
     console.error("checkout product lookup", pe);
-    return res.status(500).json({ error: "Falha ao consultar os produtos da loja." });
+    return res.status(500).json({ error: "Falha Supabase: " + (pe.message || "erro desconhecido") + (pe.code ? " [" + pe.code + "]" : "") });
   }
   if (!products || products.length !== ids.length)
     return res.status(400).json({ error: "Não foi possível confirmar os produtos do carrinho." });
