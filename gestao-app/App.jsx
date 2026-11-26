@@ -212,7 +212,7 @@ export default function App() {
     if (error) setAuthError("Não foi possível entrar. Confira seu e-mail e senha.");
   }
 
-  async function signOut() { if (supabase) await supabase.auth.signOut(); setSession(null); setProducts([]); setSales([]); setMember(null); setTeamMembers([]); setOnlineOrders([]); setTab("dashboard"); setTabHistory([]); }
+  async function signOut() { if (supabase) await supabase.auth.signOut({ scope: "global" }); setSession(null); setProducts([]); setSales([]); setMember(null); setTeamMembers([]); setOnlineOrders([]); setTab("dashboard"); setTabHistory([]); }
   async function exitToStore() { await signOut(); window.location.href = "https://netostore.com.br/"; }
 
   async function createCollaborator(e) {
