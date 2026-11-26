@@ -208,8 +208,11 @@ export default function App() {
 
   async function signIn(e) {
     e.preventDefault(); setAuthError("");
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setAuthError("Não foi possível entrar. Confira seu e-mail e senha.");
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) {
+      console.error("Supabase sign-in error:", error);
+      setAuthError(`Falha no login: ${error.message || "Erro desconhecido do Supabase."}`);
+    }
   }
 
   async function signOut() { await supabase.auth.signOut(); setProducts([]); setSales([]); setMember(null); }
