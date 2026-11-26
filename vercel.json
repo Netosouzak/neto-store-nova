@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "outputDirectory": "public",
+  "rewrites": [
+    { "source": "/gestao", "destination": "/gestao/index.html" },
+    { "source": "/gestao/loja", "destination": "/gestao/index.html" }
+  ]
+}

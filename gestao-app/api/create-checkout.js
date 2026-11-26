@@ -33,7 +33,7 @@ export default async function handler(req,res){
  if(insertError) return res.status(500).json({error:"Não foi possível registrar o pedido."});
  const {error:itemError}=await db.from("web_order_items").insert(lines.map(x=>({...x,order_id:order.id})));
  if(itemError){await db.from("web_orders").delete().eq("id",order.id);return res.status(500).json({error:"Não foi possível registrar os itens."});}
- const rawSite=process.env.PUBLIC_APP_URL||"https://neto-store-gestao-app.vercel.app";
+ const rawSite=process.env.PUBLIC_APP_URL||"https://netostore.com.br/gestao";
  const site=rawSite.endsWith("/")?rawSite.slice(0,-1):rawSite;
  const mpBody={
   type:"online",processing_mode:"manual",

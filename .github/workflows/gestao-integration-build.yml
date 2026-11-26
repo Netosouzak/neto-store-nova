@@ -1,0 +1,39 @@
+name: Validar integração Neto Store Gestão
+on:
+  push:
+    branches: [integracao-gestao-preview]
+  pull_request:
+    branches: [main]
+    paths:
+      - "gestao-app/**"
+      - "api/**"
+      - "scripts/**"
+      - "package.json"
+      - "vercel.json"
+      - "index.html"
+      - "gestao.html"
+      - "assets/**"
+      - "style.css"
+      - "app.js"
+      - "supabase-config.js"
+      - ".github/workflows/gestao-integration-build.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build
+      - run: |
+          test -f public/index.html
+          test -f public/gestao/index.html
+          test -f public/gestao/neto-store-logo.svg
+          test -f api/catalog.js
+          test -f api/mercadopago-webhook.js
+          grep -q "/gestao/" public/index.html
+          ! grep -q "neto-store-gestao-app.vercel.app" public/gestao.html
