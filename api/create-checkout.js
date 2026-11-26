@@ -41,7 +41,7 @@ export default async function handler(req, res) {
 
   // Proprietário fixo da Neto Store
   const owner = {
-    owner_id: "62aaeb91-84a0-4933-bb5b-b203028888e07"
+    owner_id: "62aaeb91-84a0-4933-bb5b-b20302888e07"
   };
 
   const ids = [...new Set(items.map(x => String(x.id || "")))];
