@@ -27,20 +27,7 @@ export default async function handler(req, res) {
   if (ids.length !== items.length || ids.some(x => !x))
     return res.status(400).json({ error: "Itens inválidos." });
 
-  // A view é a lista oficial de produtos publicados na vitrine.
-  const { data: published, error: catalogError } = await db
-    .from("storefront_products")
-    .select("id")
-    .in("id", ids);
-
-  if (catalogError) {
-    console.error("checkout catalog lookup", catalogError);
-    return res.status(500).json({ error: "Não foi possível validar o catálogo da loja." });
-  }
-  if (!published || published.length !== ids.length)
-    return res.status(400).json({ error: "Um ou mais produtos não estão mais disponíveis na loja." });
-
-  // Busca preços e estoque reais (não os valores normalizados da view pública).
+  // Valida diretamente na tabela products, evitando depender da view storefront_products.
   const { data: products, error: pe } = await db
     .from("products")
     .select("id,name,price,stock,user_id")
