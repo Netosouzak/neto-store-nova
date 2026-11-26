@@ -93,7 +93,7 @@ export default async function handler(req, res) {
     payer: { email: e },
     items: lines.map(x => ({ title: x.product_name, quantity: x.quantity, unit_price: x.unit_price.toFixed(2) })),
     config: { online: {
-      success_url: site + "/?pagamento=sucesso&pedido=" + encodeURIComponent(order.id),
+      success_url: site + "/pagamento-confirmado.html?pedido=" + encodeURIComponent(order.id),
       failure_url: site + "/?pagamento=erro",
       pending_url: site + "/?pagamento=pendente",
       auto_return: "approved"
