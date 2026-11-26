@@ -585,7 +585,7 @@ async function registerStockEntry(e) {
       <div className="brand"><img className="brand-logo sidebar-logo" src="/71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store" /><div><b>Neto Store</b><small>GESTÃO</small></div><button className="icon-btn close-menu" onClick={()=>setMobileMenu(false)}><X /></button></div>
       <div className="nav-label">MENU PRINCIPAL</div>
       <nav>{nav.map(([id,label,Icon])=><button key={id} className={`nav-item ${tab===id?"active":""}`} onClick={()=>{navigate(id);setMobileMenu(false)}}><Icon size={18}/>{label}</button>)}</nav>
-      <a className="nav-item" href="https://neto-store-gestao-app.vercel.app/loja" target="_blank" rel="noreferrer" onClick={()=>setMobileMenu(false)}><Store size={18}/>Loja online</a>
+      <a className="nav-item" href="https://netostore.com.br/" target="_blank" rel="noreferrer" onClick={()=>setMobileMenu(false)}><Store size={18}/>Loja online</a>
       <div className="sidebar-bottom">
         <form className="profile-box" onSubmit={saveProfile}>
           <label className="profile-photo-control" title="Alterar foto de perfil">
