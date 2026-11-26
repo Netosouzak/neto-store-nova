@@ -209,3 +209,8 @@ body{background:#090b09}.sidebar{background:#0d100d;border-right-color:#263321}
 .login-card img.brand-logo.login-logo{display:block;width:min(220px,62vw);height:auto;max-height:220px;object-fit:contain;margin:0 auto 26px;border-radius:0;border:0;box-shadow:none;filter:drop-shadow(0 0 14px #39ff1430)}
 
 .topbar-brand img{border:1px solid #2d3e25;padding:3px}@media(max-width:700px){.topbar{height:72px}.topbar-brand{gap:8px}.topbar-brand img{width:36px;height:36px}.topbar h2{font-size:16px}.topbar .eyebrow{font-size:8px}.main{padding:0 16px 20px}}
+
+/* Botão de saída sempre visível no cabeçalho da Gestão */
+.exit-store{display:inline-flex!important;align-items:center;gap:7px;color:#a6ff76!important;background:#18310d!important;border:1px solid #355526!important;border-radius:8px;padding:8px 10px!important;flex-shrink:0;font-size:11px;font-weight:700}
+.exit-store span{display:inline!important;color:#a6ff76!important}
+.exit-store:hover{background:#244816!important;color:#fff!important}
