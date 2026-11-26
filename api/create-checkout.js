@@ -1,22 +1,198 @@
+
 import { createClient } from "@supabase/supabase-js";
-export default async function handler(req,res){
- if(req.method!=="POST")return res.status(405).json({error:"Método não permitido."});
- const url=process.env.SUPABASE_URL||process.env.VITE_SUPABASE_URL,service=process.env.SUPABASE_SERVICE_ROLE_KEY,mpToken=process.env.MERCADOPAGO_ACCESS_TOKEN;
- if(!url||!service||!mpToken)return res.status(500).json({error:"Configuração do pagamento pendente na Vercel."});
- const {name,phone,email,items}=req.body||{},n=String(name||"").trim(),p=String(phone||"").trim(),e=String(email||"").trim().toLowerCase();
- if(n.length<2||p.length<8||!e.includes("@")||!Array.isArray(items)||!items.length||items.length>30)return res.status(400).json({error:"Informe nome, WhatsApp, e-mail e itens válidos."});
- const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data:owner,error:oe}=await db.from("store_members").select("owner_id").eq("role","owner").limit(1).maybeSingle();
- if(oe||!owner)return res.status(500).json({error:"Loja não encontrada."});
- const ids=[...new Set(items.map(x=>String(x.id||"")))];if(ids.length!==items.length||ids.some(x=>!x))return res.status(400).json({error:"Itens inválidos."});
- const {data:products,error:pe}=await db.from("products").select("id,name,price,stock").eq("user_id",owner.owner_id).in("id",ids);
- if(pe||!products||products.length!==ids.length)return res.status(400).json({error:"Produto indisponível."});
- const lines=[];for(const x of items){const product=products.find(y=>String(y.id)===String(x.id)),q=Number(x.quantity);if(!Number.isInteger(q)||q<1||q>20)return res.status(400).json({error:"Quantidade inválida."});if(Number(product.stock)<q)return res.status(409).json({error:"Estoque insuficiente: "+product.name});lines.push({product_id:product.id,product_name:product.name,quantity:q,unit_price:Number(product.price)});}
- const total=lines.reduce((s,x)=>s+x.quantity*Math.round(x.unit_price*100),0)/100;if(!Number.isFinite(total)||total<=0)return res.status(400).json({error:"Total inválido."});
- const {data:order,error:ie}=await db.from("web_orders").insert({owner_id:owner.owner_id,customer_name:n,customer_phone:p,customer_email:e,total,status:"pending_payment"}).select("id").single();
- if(ie)return res.status(500).json({error:"Não foi possível registrar o pedido."});
- const {error:itemError}=await db.from("web_order_items").insert(lines.map(x=>({...x,order_id:order.id})));if(itemError){await db.from("web_orders").delete().eq("id",order.id);return res.status(500).json({error:"Falha ao salvar itens do pedido."});}
- const site="https://netostore.com.br",body={type:"online",processing_mode:"manual",total_amount:total.toFixed(2),external_reference:order.id,payer:{email:e},items:lines.map(x=>({title:x.product_name,quantity:x.quantity,unit_price:(Math.round(x.unit_price*100)/100).toFixed(2)})),config:{online:{success_url:site+"/?pagamento=sucesso",failure_url:site+"/?pagamento=erro",pending_url:site+"/?pagamento=pendente",auto_return:"approved"}}};
- try{const response=await fetch("https://api.mercadopago.com/v1/orders",{method:"POST",headers:{"Authorization":"Bearer "+mpToken,"Content-Type":"application/json","X-Idempotency-Key":order.id},body:JSON.stringify(body)});const result=await response.json();if(!response.ok||!result.checkout_url)throw new Error(result.message||result.error||"Mercado Pago não retornou checkout.");await db.from("web_orders").update({mp_order_id:result.id}).eq("id",order.id);return res.status(200).json({checkout_url:result.checkout_url,order_id:order.id});}
- catch(err){await db.from("web_order_items").delete().eq("order_id",order.id);await db.from("web_orders").delete().eq("id",order.id);console.error("checkout Mercado Pago",err);return res.status(502).json({error:"Não foi possível gerar o pagamento. "+err.message});}
+
+export default async function handler(req, res) {
+  if (req.method !== "POST")
+    return res.status(405).json({ error: "Método não permitido." });
+
+  const url =
+    process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const service = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const mpToken = process.env.MERCADOPAGO_ACCESS_TOKEN;
+
+  if (!url || !service || !mpToken)
+    return res.status(500).json({
+      error: "Configuração do pagamento pendente na Vercel."
+    });
+
+  const { name, phone, email, items } = req.body || {};
+  const n = String(name || "").trim();
+  const p = String(phone || "").trim();
+  const e = String(email || "").trim().toLowerCase();
+
+  if (
+    n.length < 2 ||
+    p.length < 8 ||
+    !e.includes("@") ||
+    !Array.isArray(items) ||
+    !items.length ||
+    items.length > 30
+  )
+    return res.status(400).json({
+      error: "Informe nome, WhatsApp, e-mail e itens válidos."
+    });
+
+  const db = createClient(url, service, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false
+    }
+  });
+
+  // Proprietário fixo da Neto Store
+  const owner = {
+    owner_id: "62aaeb91-84a0-4933-bb5b-b203028888e07"
+  };
+
+  const ids = [...new Set(items.map(x => String(x.id || "")))];
+
+  if (ids.length !== items.length || ids.some(x => !x))
+    return res.status(400).json({ error: "Itens inválidos." });
+
+  const { data: products, error: pe } = await db
+    .from("products")
+    .select("id,name,price,stock")
+    .eq("user_id", owner.owner_id)
+    .in("id", ids);
+
+  if (pe || !products || products.length !== ids.length)
+    return res.status(400).json({ error: "Produto indisponível." });
+
+  const lines = [];
+
+  for (const x of items) {
+    const product = products.find(
+      y => String(y.id) === String(x.id)
+    );
+    const q = Number(x.quantity);
+
+    if (!Number.isInteger(q) || q < 1 || q > 20)
+      return res.status(400).json({ error: "Quantidade inválida." });
+
+    if (Number(product.stock) < q)
+      return res.status(409).json({
+        error: "Estoque insuficiente: " + product.name
+      });
+
+    lines.push({
+      product_id: product.id,
+      product_name: product.name,
+      quantity: q,
+      unit_price: Number(product.price)
+    });
+  }
+
+  const total =
+    lines.reduce(
+      (s, x) => s + x.quantity * Math.round(x.unit_price * 100),
+      0
+    ) / 100;
+
+  if (!Number.isFinite(total) || total <= 0)
+    return res.status(400).json({ error: "Total inválido." });
+
+  const { data: order, error: ie } = await db
+    .from("web_orders")
+    .insert({
+      owner_id: owner.owner_id,
+      customer_name: n,
+      customer_phone: p,
+      customer_email: e,
+      total,
+      status: "pending_payment"
+    })
+    .select("id")
+    .single();
+
+  if (ie)
+    return res.status(500).json({
+      error: "Não foi possível registrar o pedido."
+    });
+
+  const { error: itemError } = await db
+    .from("web_order_items")
+    .insert(lines.map(x => ({ ...x, order_id: order.id })));
+
+  if (itemError) {
+    await db.from("web_orders").delete().eq("id", order.id);
+    return res.status(500).json({
+      error: "Falha ao salvar itens do pedido."
+    });
+  }
+
+  const site = "https://netostore.com.br";
+
+  const body = {
+    type: "online",
+    processing_mode: "manual",
+    total_amount: total.toFixed(2),
+    external_reference: order.id,
+    payer: { email: e },
+    items: lines.map(x => ({
+      title: x.product_name,
+      quantity: x.quantity,
+      unit_price: (
+        Math.round(x.unit_price * 100) / 100
+      ).toFixed(2)
+    })),
+    config: {
+      online: {
+        success_url: site + "/?pagamento=sucesso",
+        failure_url: site + "/?pagamento=erro",
+        pending_url: site + "/?pagamento=pendente",
+        auto_return: "approved"
+      }
+    }
+  };
+
+  try {
+    const response = await fetch(
+      "https://api.mercadopago.com/v1/orders",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + mpToken,
+          "Content-Type": "application/json",
+          "X-Idempotency-Key": order.id
+        },
+        body: JSON.stringify(body)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.checkout_url)
+      throw new Error(
+        result.message ||
+        result.error ||
+        "Mercado Pago não retornou checkout."
+      );
+
+    await db
+      .from("web_orders")
+      .update({ mp_order_id: result.id })
+      .eq("id", order.id);
+
+    return res.status(200).json({
+      checkout_url: result.checkout_url,
+      order_id: order.id
+    });
+  } catch (err) {
+    await db
+      .from("web_order_items")
+      .delete()
+      .eq("order_id", order.id);
+
+    await db
+      .from("web_orders")
+      .delete()
+      .eq("id", order.id);
+
+    console.error("checkout Mercado Pago", err);
+
+    return res.status(502).json({
+      error:
+        "Não foi possível gerar o pagamento. " + err.message
+    });
+  }
 }
