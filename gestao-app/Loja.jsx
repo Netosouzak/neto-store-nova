@@ -15,13 +15,17 @@ export default function Loja(){
  const change=(id,delta)=>setCart(old=>{const next={...old},value=(next[id]||0)+delta;if(value<=0)delete next[id];else next[id]=value;return next});
  const addToCart=id=>{change(id,1);setCheckout(false);setCartPage(true)};
  async function pay(e){
-  e.preventDefault();if(!cartItems.length)return;
+  e.preventDefault();if(!cartItems.length||busy)return;
   setBusy(true);setError("");
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),30000);
   try{
-   const r=await fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,email,items:cartItems.map(x=>({id:x.product.id,quantity:x.quantity}))})});
+   const r=await fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,phone,email,items:cartItems.map(x=>({id:x.product.id,quantity:x.quantity}))}),signal:controller.signal});
    const data=await r.json();if(!r.ok)throw new Error(data.error||"Não foi possível iniciar o pagamento.");
-   window.location.href=data.checkout_url;
-  }catch(e){setError(e.message||"Erro ao iniciar pagamento.");setBusy(false)}
+   if(!data.checkout_url)throw new Error("O Mercado Pago não retornou o link de pagamento.");
+   window.location.assign(data.checkout_url);
+  }catch(e){setError(e.name==="AbortError"?"A solicitação demorou demais. Nenhuma nova tentativa de pagamento foi iniciada automaticamente. Confira o pedido antes de tentar novamente.":e.message||"Erro ao iniciar pagamento.");setBusy(false)}
+  finally{clearTimeout(timeout)}
  }
  const payment=new URLSearchParams(window.location.search).get("pagamento");
  return <div className="storefront">
