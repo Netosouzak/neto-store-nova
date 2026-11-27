@@ -1,3 +1,6 @@
+-- Promo price migration and public catalog view
+alter table public.products add column if not exists promo_price numeric(10,2) null;
+
 -- Neto Store Nova: public, read-only catalog projection
 -- Run in Supabase SQL Editor. Only public display fields and products currently in stock are exposed.
 -- The stock column is deliberately normalized to 1 so the public view does not reveal exact inventory quantities.
@@ -8,6 +11,7 @@ select
   id,
   name,
   price,
+  promo_price,
   image_url,
   additional_images,
   1::integer as stock
