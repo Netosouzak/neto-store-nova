@@ -4,6 +4,22 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 }[char]));
 
+async function sendOwnerWhatsAppSaleAlert(db, orderId, requestId) {
+  const token=process.env.WA_ACCESS_TOKEN, phoneId=process.env.WA_PHONE_NUMBER_ID, to=process.env.WA_ALERT_TO;
+  if(!token||!phoneId||!to){console.info("[mp-webhook] owner WhatsApp alert not configured",{requestId,orderId});return;}
+  try{
+    const {data:order,error}=await db.from("web_orders").select("id,customer_name,customer_phone,total").eq("id",orderId).maybeSingle();
+    if(error||!order)throw error||new Error("Order missing");
+    const {data:items,error:itemsError}=await db.from("web_order_items").select("product_name,quantity,unit_price").eq("order_id",orderId);
+    if(itemsError)throw itemsError;
+    const lines=(items||[]).map(i=>i.quantity+"x "+i.product_name+" (R$ "+Number(i.unit_price).toFixed(2).replace(".",",")+")").join("\\n");
+    const message="🛒 NOVA VENDA CONFIRMADA — NETO STORE\\nPedido: "+order.id+"\\nCliente: "+order.customer_name+"\\nTelefone: "+order.customer_phone+"\\nItens:\\n"+lines+"\\nTotal: R$ "+Number(order.total).toFixed(2).replace(".",",")+"\\nPagamento confirmado pelo Mercado Pago.";
+    const response=await fetch("https://graph.facebook.com/v22.0/"+encodeURIComponent(phoneId)+"/messages",{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({messaging_product:"whatsapp",to, type:"template",template:{name:process.env.WA_ALERT_TEMPLATE||"neto_store_sale_alert",language:{code:"pt_BR"},components:[{type:"body",parameters:[{type:"text",text:order.id},{type:"text",text:order.customer_name},{type:"text",text:order.customer_phone},{type:"text",text:lines||"—"},{type:"text",text:"R$ "+Number(order.total).toFixed(2).replace(".",",")}] }]}})});
+    if(!response.ok)throw new Error("WhatsApp API HTTP "+response.status);
+    console.info("[mp-webhook] owner WhatsApp sale alert sent",{requestId,orderId});
+  }catch(error){console.error("[mp-webhook] owner WhatsApp sale alert failed",{requestId,orderId,message:error?.message});}
+}
+
 async function sendOrderConfirmation(db, orderId, requestId) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM_EMAIL;
@@ -176,7 +192,7 @@ export default async function handler(req, res) {
       console.info("[mp-webhook] order already fulfilled; checking confirmation email", { requestId, localOrderId:local.id });
     }
 
-    await sendOrderConfirmation(db, local.id, requestId);
+    await sendOrderConfirmation(db, local.id, requestId);\n    await sendOwnerWhatsAppSaleAlert(db, local.id, requestId);
     return res.status(200).send("ok");
   } catch (error) {
     console.error("[mp-webhook] unexpected error", {
