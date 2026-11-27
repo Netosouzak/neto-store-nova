@@ -14,7 +14,7 @@ export default async function handler(req,res){
  if(ownerError||!owner) return res.status(500).json({error:"Loja não encontrada."});
  const ids=[...new Set(items.map(x=>String(x.id||"")))];
  if(ids.length!==items.length||ids.some(x=>!x)) return res.status(400).json({error:"Itens inválidos."});
- const {data:products,error:productsError}=await db.from("products").select("id,name,price,stock,image_url").eq("user_id",owner.owner_id).in("id",ids);
+ const {data:products,error:productsError}=await db.from("products").select("id,name,price,promo_price,stock,image_url").eq("user_id",owner.owner_id).in("id",ids);
  if(productsError||!products||products.length!==ids.length) return res.status(400).json({error:"Um ou mais produtos não estão disponíveis."});
  const lines=[];
  for(const input of items){
@@ -22,7 +22,8 @@ export default async function handler(req,res){
   const quantity=Number(input.quantity);
   if(!Number.isInteger(quantity)||quantity<1||quantity>20) return res.status(400).json({error:"Quantidade inválida."});
   if(product.stock<quantity) return res.status(409).json({error:"Estoque insuficiente para "+product.name+"."});
-  lines.push({product_id:product.id,product_name:product.name,quantity,unit_price:Number(product.price)});
+  const salePrice=Number(product.promo_price)>0&&Number(product.promo_price)<Number(product.price)?Number(product.promo_price):Number(product.price);
+  lines.push({product_id:product.id,product_name:product.name,quantity,unit_price:salePrice});
  }
  const totalCents=lines.reduce((sum,x)=>sum+x.quantity*Math.round(x.unit_price*100),0);
  const total=totalCents/100;
