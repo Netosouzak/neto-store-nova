@@ -313,3 +313,14 @@ header>a.brand{order:1!important}header>a.adminAccess{order:2!important;display:
 
 /* Promotional price display */
 .oldPrice{display:inline-block!important;color:#888!important;text-decoration:line-through!important;font-size:.78em!important;margin-right:8px!important;font-weight:500!important}.promoPrice{display:inline-block!important;color:var(--lime,#b8ff00)!important;font-weight:900!important}.promoBadge{display:inline-block!important;margin-left:8px!important;padding:3px 7px!important;background:var(--lime,#b8ff00)!important;color:#080808!important;font-size:9px!important;font-weight:900!important;letter-spacing:1px!important;border-radius:2px!important}
+
+/* TEMPORARY BLACK FRIDAY THEME */
+.announcement{background:#d41420!important;color:#fff!important;letter-spacing:2.2px!important;text-transform:uppercase!important}
+.blackFridayStrip{position:relative;overflow:hidden;background:linear-gradient(110deg,#130506 0%,#30070b 48%,#090909 100%);border-top:1px solid #b60e19;border-bottom:1px solid #b60e19;padding:clamp(36px,7vw,84px) 6%;margin:0;color:#fff;min-height:240px}
+.blackFridayStrip:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,#ffffff05 22px 24px);pointer-events:none}
+.bfKicker{font-size:11px;letter-spacing:4px;font-weight:900;color:#ff4652;position:relative}.bfKicker span{padding:0 10px;color:#fff}
+.blackFridayStrip h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,7vw,82px);line-height:.95;font-weight:900;letter-spacing:-1px;margin:18px 0;position:relative}.blackFridayStrip h2 em{font-style:normal;color:#ff2938;text-shadow:0 0 24px #ff293833}
+.blackFridayStrip p{color:#c8c8c8;letter-spacing:.4px;font-size:13px;position:relative}.blackFridayStrip>a{display:inline-flex;margin-top:18px;background:#e31927;color:#fff;padding:14px 24px;font-size:11px;font-weight:900;letter-spacing:2px;border-radius:2px;position:relative;transition:.2s}.blackFridayStrip>a:hover{background:#ff2938;transform:translateY(-2px)}.blackFridayStrip>a span{margin-left:14px}
+.bfDecor{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-10deg);font-family:'Barlow Condensed',sans-serif;font-size:clamp(45px,9vw,120px);line-height:.8;font-weight:900;color:#fff0; -webkit-text-stroke:1px #ff293833;letter-spacing:-3px;pointer-events:none}
+.product .promoBadge,.promoBadge{background:#e31927!important;color:#fff!important}.promoPrice{color:#ff3946!important}.oldPrice{opacity:.8}
+@media(max-width:650px){.blackFridayStrip{padding:38px 22px;min-height:230px}.bfDecor{right:-7%;font-size:64px;opacity:.5}.blackFridayStrip h2{font-size:44px}.blackFridayStrip p{max-width:80%}}
