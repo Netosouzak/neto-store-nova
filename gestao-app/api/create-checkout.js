@@ -34,14 +34,15 @@ export default async function handler(req,res){
  if(insertError) return res.status(500).json({error:"Não foi possível registrar o pedido."});
  const {error:itemError}=await db.from("web_order_items").insert(lines.map(x=>({...x,order_id:order.id})));
  if(itemError){await db.from("web_orders").delete().eq("id",order.id);return res.status(500).json({error:"Não foi possível registrar os itens."});}
- const rawSite=process.env.PUBLIC_APP_URL||"https://neto-store-gestao-app.vercel.app";
+ const rawSite=process.env.PUBLIC_APP_URL||"https://netostore.com.br";
  const site=rawSite.endsWith("/")?rawSite.slice(0,-1):rawSite;
+ const returnUrl=site+"/pagamento-confirmado.html?pedido="+encodeURIComponent(order.id);
  const mpBody={
   type:"online",processing_mode:"manual",
   total_amount:total.toFixed(2),external_reference:order.id,
   payer:{email:customerEmail},
   items:lines.map(x=>({title:x.product_name,quantity:x.quantity,unit_price:(Math.round(x.unit_price*100)/100).toFixed(2)})),
-  config:{online:{success_url:site+"/loja?pagamento=sucesso",failure_url:site+"/loja?pagamento=erro",pending_url:site+"/loja?pagamento=pendente",auto_return:"approved"}}
+  config:{online:{success_url:returnUrl,failure_url:returnUrl+"&retorno=erro",pending_url:returnUrl+"&retorno=pendente",auto_return:"approved"}}
  };
  let mpResponse;
  try{
