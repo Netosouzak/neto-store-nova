@@ -3,22 +3,15 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#050505;color:#f4f4f4;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:22px}.card{width:min(100%,460px);border:1px solid #303a29;border-radius:24px;background:linear-gradient(145deg,#111811,#090909);padding:30px;text-align:center;box-shadow:0 20px 70px #000}.mark{color:#a3ff00;font-size:48px}h1{font-size:27px;margin:12px 0}p{color:#bbb;line-height:1.65}.btn{display:block;margin-top:20px;padding:16px;border-radius:12px;background:#a3ff00;color:#050505;font-weight:800;text-decoration:none}.muted{font-size:12px;color:#777}</style></head><body><main class="card"><div class="mark">✓</div><h1 id="heading">Confirmando seu pedido</h1><p id="message">Estamos verificando a confirmação do pagamento. Aguarde um instante.</p><div id="actions"></div></main><script>
 (async()=>{
  const qp=new URLSearchParams(location.search),id=qp.get("pedido")||qp.get("external_reference"),m=document.getElementById("message"),h=document.getElementById("heading"),a=document.getElementById("actions"),wa="5532998249327";
- const home='<a class="btn" style="background:transparent;color:#a3ff00;border:1px solid #40502c" href="https://netostore.com.br/">VOLTAR À LOJA</a>';
- if(!id){h.textContent="Pedido não identificado";m.textContent="Não conseguimos localizar seu pedido. Entre em contato com a Neto Store.";a.innerHTML='<a class="btn" href="https://wa.me/'+wa+'">CONTATAR PELO WHATSAPP</a>'+home;return}
- const pending=()=>{h.textContent="Pagamento ainda não confirmado";m.textContent="Ainda não recebemos a confirmação do pagamento. Não faça outro pagamento. Se você não concluiu o Pix, pode voltar à loja. Se concluiu, aguarde alguns instantes enquanto verificamos.";a.innerHTML=home+'<p class="muted">Pedido '+id+'</p>'};
+ const home='<a class="btn" style="background:transparent;color:#a3ff00;border:1px solid #40502c" href="https://netostore.com.br/">VOLTAR À LOJA / TENTAR NOVAMENTE</a>';
+ if(!id){h.textContent="Pedido não identificado";m.textContent="Não conseguimos localizar seu pedido.";a.innerHTML='<a class="btn" href="https://wa.me/'+wa+'">CONTATAR PELO WHATSAPP</a>'+home;return}
+ const pending=()=>{h.textContent="Pagamento ainda não confirmado";m.textContent="Ainda não recebemos a confirmação do pagamento. Se você não concluiu o Pix, pode tentar novamente. Se já pagou, aguarde e não pague novamente.";a.innerHTML=home+'<p class="muted">Pedido '+id+'</p>'};
  const paid=()=>{h.textContent="Pagamento confirmado!";m.textContent="Seu pagamento foi confirmado pela nossa integração. Em breve entraremos em contato para combinar a entrega.";const msg="Olá! Meu pagamento foi confirmado. Meu pedido: "+id+". Gostaria de combinar a entrega.";a.innerHTML='<a class="btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">FALAR COM A NETO STORE</a>'+home+'<p class="muted">Pedido '+id+'</p>'};
- const failed=()=>{h.textContent="Pagamento não aprovado";m.textContent="O pagamento não foi confirmado. Você pode voltar à loja e tentar novamente.";a.innerHTML=home+'<p class="muted">Pedido '+id+'</p>'};
+ const failed=()=>{h.textContent="Pagamento não aprovado";m.textContent="O Mercado Pago informou que este pagamento não foi aprovado. Você pode voltar à loja e tentar novamente.";a.innerHTML=home+'<p class="muted">Pedido '+id+'</p>'};
  pending();
- for(let i=0;i<30;i++){
-  try{
-   const r=await fetch("/api/order-status?order_id="+encodeURIComponent(id));
-   if(r.ok){const d=await r.json();if(d.status==="paid"){paid();return}if(d.status==="not_paid"){failed();return}}
-  }catch{}
-  await new Promise(r=>setTimeout(r,2000));
- }
- h.textContent="Não conseguimos confirmar o pagamento";
- m.textContent="Até agora, não recebemos confirmação de pagamento deste pedido. Não considere a compra paga. Se você já fez o Pix, entre em contato para verificarmos.";
- const msg="Olá! Meu pedido "+id+" ainda não foi confirmado. Gostaria de verificar o pagamento.";
- a.innerHTML='<a class="btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">FALAR COM A NETO STORE</a>'+home+'<p class="muted">Pedido '+id+'</p>';
+ for(let i=0;i<15;i++){try{const r=await fetch("/api/order-status?order_id="+encodeURIComponent(id));if(r.ok){const d=await r.json();if(d.status==="paid"){paid();return}if(d.status==="not_paid"){failed();return}}}catch{}await new Promise(r=>setTimeout(r,2000))}
+ h.textContent="Pagamento não confirmado";m.textContent="Não conseguimos confirmar este pagamento. Se você não concluiu o Pix, volte à loja e tente novamente. Se já fez o pagamento, não pague de novo: fale conosco para verificarmos.";
+ const msg="Olá! Meu pedido "+id+" não teve confirmação. Gostaria de verificar o pagamento.";
+ a.innerHTML='<a class="btn" href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'">VERIFICAR PAGAMENTO PELO WHATSAPP</a>'+home+'<p class="muted">Pedido '+id+'</p>';
 })();
 </script></body></html>
