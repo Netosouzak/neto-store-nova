@@ -46,9 +46,14 @@ export default async function handler(req,res){
  };
  let mpResponse;
  try{
-  const response=await fetch("https://api.mercadopago.com/v1/orders",{
-   method:"POST",headers:{"Authorization":"Bearer "+mpToken,"Content-Type":"application/json","X-Idempotency-Key":order.id},body:JSON.stringify(mpBody)
-  });
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  let response;
+  try {
+   response=await fetch("https://api.mercadopago.com/v1/orders",{
+    method:"POST",headers:{"Authorization":"Bearer "+mpToken,"Content-Type":"application/json","X-Idempotency-Key":order.id},body:JSON.stringify(mpBody),signal:controller.signal
+   });
+  } finally { clearTimeout(timeout); }
   mpResponse=await response.json();
   if(!response.ok||!mpResponse.checkout_url){
    const safeCause=Array.isArray(mpResponse?.cause)?mpResponse.cause.map(item=>({
@@ -89,8 +94,10 @@ export default async function handler(req,res){
   });
   await db.from("web_order_items").delete().eq("order_id",order.id);
   await db.from("web_orders").delete().eq("id",order.id);
-  return res.status(502).json({error:"Não foi possível iniciar o pagamento. "+error.message});
+  const message=error?.name==="AbortError"?"O Mercado Pago demorou para responder. Tente novamente.":"Não foi possível iniciar o pagamento. "+error.message;
+  return res.status(502).json({error:message});
  }
- await db.from("web_orders").update({mp_order_id:mpResponse.id}).eq("id",order.id);
+ const {error:updateError}=await db.from("web_orders").update({mp_order_id:mpResponse.id}).eq("id",order.id);
+ if(updateError){console.error("[mercadopago-checkout] failed saving MP order id",{order_id:order.id,error:updateError.message});return res.status(500).json({error:"Pagamento criado, mas não conseguimos vincular o pedido. Entre em contato com a loja."});}
  return res.status(200).json({checkout_url:mpResponse.checkout_url,order_id:order.id});
 }
