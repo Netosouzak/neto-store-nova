@@ -42,7 +42,7 @@ export default async function handler(req,res){
   total_amount:total.toFixed(2),external_reference:order.id,
   payer:{email:customerEmail},
   items:lines.map(x=>({title:x.product_name,quantity:x.quantity,unit_price:(Math.round(x.unit_price*100)/100).toFixed(2)})),
-  config:{online:{success_url:returnUrl,failure_url:returnUrl+"&retorno=erro",pending_url:returnUrl+"&retorno=pendente",auto_return:"approved"}}
+  config:{online:{success_url:returnUrl,failure_url:returnUrl+"&retorno=erro",pending_url:returnUrl+"&retorno=pendente",auto_return:"all"}}
  };
  let mpResponse;
  try{
