@@ -20,8 +20,9 @@ function openCheckoutForm(){let box=document.getElementById("checkoutForm");if(!
 const menu=document.getElementById("menuToggle");const nav=document.querySelector("header nav");if(menu&&nav){menu.setAttribute("aria-expanded","false");menu.onclick=()=>{const open=nav.classList.toggle("menu-open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Fechar menu":"Abrir menu");menu.textContent=open?"×":"☰";};nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("menu-open");menu.setAttribute("aria-expanded","false");menu.setAttribute("aria-label","Abrir menu");menu.textContent="☰";}));}
 // Retorno do checkout: verifica confirmação real e oferece contato pelo WhatsApp.
 (async()=>{
- const params=new URLSearchParams(window.location.search), paidReturn=params.get("pagamento"), orderId=params.get("pedido");
- if(paidReturn!=="sucesso"||!orderId)return;
+ const params=new URLSearchParams(window.location.search), paidReturn=params.get("pagamento"), orderId=params.get("pedido")||params.get("external_reference");
+ if(!orderId || (paidReturn && paidReturn!=="sucesso" && params.get("status")!=="approved" && params.get("collection_status")!=="approved"))return;
+ if(params.get("external_reference") && !params.get("pedido")){window.location.replace("/pagamento-confirmado.html?pedido="+encodeURIComponent(orderId));return;}
  const screen=document.createElement("div");screen.id="paymentReturnScreen";screen.style.cssText="position:fixed;inset:0;z-index:99999;background:#050605;color:#fff;display:flex;align-items:center;justify-content:center;padding:22px;font-family:inherit";
  screen.innerHTML='<div style="width:min(100%,440px);border:1px solid #333;border-radius:22px;background:#111;padding:28px;text-align:center;box-shadow:0 20px 70px #000"><div style="font-size:42px;color:#a3ff00;margin-bottom:12px">✓</div><h1 style="font-size:26px;margin:0 0 10px">Verificando pagamento</h1><p id="paymentReturnText" style="color:#bbb;line-height:1.6">Estamos confirmando seu pagamento com segurança. Aguarde alguns instantes.</p><div id="paymentReturnActions"></div></div>';
  document.body.appendChild(screen);
