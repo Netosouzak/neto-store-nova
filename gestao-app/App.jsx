@@ -8,7 +8,7 @@ import { supabase, isConfigured } from "./supabase";
 
 const money = n => new Intl.NumberFormat("pt-BR", { style:"currency", currency:"BRL" }).format(Number(n || 0));
 const dateLabel = d => new Date(d).toLocaleDateString("pt-BR");
-const emptyProduct = { name:"", sku:"", cost:"", price:"", stock:"", min_stock:"1" };
+const emptyProduct = { name:"", sku:"", cost:"", price:"", promo_price:"", stock:"", min_stock:"1" };
 const CARD_FEES = {
   Point: { Debito:[1.99], Credito:[4.98,9.90,11.28,12.64,13.97] },
   Tap: { Debito:[0.89], Credito:[3.09,5.79,6.09,7.99,8.09] }
@@ -269,6 +269,7 @@ export default function App() {
 async function saveProduct(e) {
   e.preventDefault();
   if (!productForm.name.trim() || Number(productForm.price) <= 0) return setNotice("Informe nome e preço de venda válido.");
+  if (productForm.promo_price !== "" && (Number(productForm.promo_price) <= 0 || Number(productForm.promo_price) >= Number(productForm.price))) return setNotice("O preço promocional deve ser maior que zero e menor que o preço normal.");
   if (existingAdditionalImages.length + additionalImageFiles.length > 3) return setNotice("Use no máximo 3 fotos complementares.");
   setSaving(true);
   try {
@@ -285,7 +286,7 @@ async function saveProduct(e) {
     for (const file of additionalImageFiles) uploadedAdditional.push(await uploadImage(file));
     const payload = {
       name: productForm.name.trim(), sku: productForm.sku.trim() || null,
-      cost: Number(productForm.cost || 0), price: Number(productForm.price),
+      cost: Number(productForm.cost || 0), price: Number(productForm.price), promo_price: productForm.promo_price === "" ? null : Number(productForm.promo_price),
       stock: Number(productForm.stock || 0), min_stock: Number(productForm.min_stock || 0),
       image_url: imageUrl, additional_images: [...existingAdditionalImages, ...uploadedAdditional],
       user_id: member?.owner_id || session.user.id
@@ -699,6 +700,7 @@ async function registerStockEntry(e) {
                             sku:p.sku || "",
                             cost:String(p.cost),
                             price:String(p.price),
+                            promo_price:p.promo_price == null ? "" : String(p.promo_price),
                             stock:String(p.stock),
                             min_stock:String(p.min_stock),
                             image_url:p.image_url || null
@@ -802,6 +804,11 @@ async function registerStockEntry(e) {
             <label>
               Preço de venda (R$)
               <input type="number" min="0.01" step="0.01" value={productForm.price} onChange={e=>setProductForm({...productForm,price:e.target.value})} required />
+            </label>
+            <label>
+              Preço promocional (R$)
+              <input type="number" min="0" step="0.01" value={productForm.promo_price ?? ""} onChange={e=>setProductForm({...productForm,promo_price:e.target.value})} placeholder="Opcional" />
+              <small className="muted">Deixe vazio para não aplicar promoção. Deve ser menor que o preço normal.</small>
             </label>
             <label>
               Estoque
