@@ -214,3 +214,6 @@ body{background:#090b09}.sidebar{background:#0d100d;border-right-color:#263321}
 .exit-store{display:inline-flex!important;align-items:center;gap:7px;color:#a6ff76!important;background:#18310d!important;border:1px solid #355526!important;border-radius:8px;padding:8px 10px!important;flex-shrink:0;font-size:11px;font-weight:700}
 .exit-store span{display:inline!important;color:#a6ff76!important}
 .exit-store:hover{background:#244816!important;color:#fff!important}
+
+/* Promo prices storefront */
+.storefront-old-price{display:block;color:#929b8e!important;font-size:12px!important;text-decoration:line-through;margin:5px 0 0!important}.storefront-sale-price{color:#a6ff76!important;font-size:20px!important;margin:2px 0!important}.storefront-discount-badge{display:inline-flex;width:max-content;background:#a6ff76;color:#101710;font-size:9px;font-weight:900;letter-spacing:1px;padding:4px 7px;border-radius:5px;margin:4px 0 8px}.storefront-card-body .storefront-old-price{font-size:11px!important}
