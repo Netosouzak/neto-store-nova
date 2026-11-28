@@ -673,7 +673,7 @@ async function registerStockEntry(e) {
                 </tr>
               </thead>
               <tbody>
-                {filteredProducts.map(p=><tr key={p.id}>
+                {filteredProducts.map(p=><tr key={p.id} className="product-edit-row" role="button" tabIndex={0} title="Toque para editar produto" onClick={()=>{setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}}}>
                   <td>
                     <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
                       {p.image_url ? (
@@ -693,7 +693,7 @@ async function registerStockEntry(e) {
                     <div style={{display:"flex",gap:"6px"}}>
                       <button
                         className="icon-btn"
-                        onClick={()=>{
+                        onClick={e=>{e.stopPropagation();
                           setEditProductId(p.id);
                           setProductForm({
                             name:p.name,
