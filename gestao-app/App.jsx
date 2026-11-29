@@ -677,7 +677,7 @@ async function registerStockEntry(e) {
                   <td>
                     <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
                       {p.image_url ? (
-                        <img src={p.image_url} alt={p.name} style={{width:"48px",height:"48px",objectFit:"cover",borderRadius:"8px"}} />
+                        <img src={p.image_url} alt={p.name} loading="lazy" decoding="async" style={{width:"48px",height:"48px",objectFit:"cover",borderRadius:"8px"}} />
                       ) : (
                         <div className="product-dot">{p.name.slice(0,1).toUpperCase()}</div>
                       )}
@@ -843,7 +843,7 @@ async function registerStockEntry(e) {
         <div className="panel">
           <h3>Usuários da loja</h3><p className="muted tiny">Todos os membros compartilham produtos, estoque, vendas, financeiro e relatórios.</p>
           {teamMembers.map(person=><div className="team-row" key={person.user_id}>
-            {person.avatar_url ? <img className="avatar" src={person.avatar_url} alt="" /> : <div className="avatar">{(person.display_name || "U").slice(0,1).toUpperCase()}</div>}
+            {person.avatar_url ? <img className="avatar" src={person.avatar_url} alt="" loading="lazy" decoding="async" /> : <div className="avatar">{(person.display_name || "U").slice(0,1).toUpperCase()}</div>}
             <div className="grow"><b>{person.display_name || "Usuário"}</b><small>{person.user_id === session.user.id ? session.user.email : "Conta vinculada"}</small></div>
             {person.role === "owner" ? <span className="pill">Administrador principal</span> :
               member.role === "owner" ? <select aria-label={"Nível de acesso de "+(person.display_name||"usuário")} value={person.role} disabled={teamRoleSaving===person.user_id} onChange={e=>changeMemberRole(person,e.target.value)}><option value="admin">Administrador</option><option value="collaborator">Usuário comum</option></select> :
@@ -916,7 +916,7 @@ async function registerStockEntry(e) {
           : <div className="catalog-grid">{products.filter(p=>Number(p.stock)>0).slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")).map(p=>
               <article className="catalog-card" key={p.id}>
                 {p.image_url
-                  ? <img className="catalog-image" src={p.image_url} alt={p.name}/>
+                  ? <img className="catalog-image" src={p.image_url} alt={p.name} loading="lazy" decoding="async"/>
                   : <div className="catalog-image catalog-placeholder"><Package size={30}/><span>NETO STORE</span></div>}
                 <div className="catalog-card-info">
                   <h3>{p.name}</h3>
