@@ -561,3 +561,30 @@ body.light-theme .announcement.christmasAnnouncement{background:#17442b!importan
 .quickSearchBar{background:#030503;padding:17px 3.5% 20px;display:flex;flex-direction:column;gap:17px;border-bottom:1px solid #172117}.quickSearchFake{width:100%;height:64px;border-radius:14px;background:#f4f4f4;color:#777;display:flex;align-items:center;gap:18px;padding:0 23px;border:0;text-align:left;font:inherit;font-size:17px;cursor:pointer}.quickSearchFake>span:first-child{font-size:29px;color:#111}.deliveryPrompt{display:flex;align-items:center;gap:9px;font-size:14px;color:#eee;padding:0 10px}.deliveryPrompt>span{font-size:25px;color:#b8ff00}.deliveryPrompt strong{font-family:Manrope,sans-serif;font-weight:800}.deliveryPrompt u{color:#eee}.deliveryPrompt b{margin-left:auto;color:#b8ff00;font-size:30px}
 @media(min-width:700px){.storeHeader{height:115px}.storeHeader .logo{width:92px;height:92px}.quickSearchBar{padding:18px 5% 20px}.quickSearchFake{height:60px}.deliveryPrompt{font-size:16px}}
 @media(max-width:390px){.storeHeader{padding:0 4%;gap:6px}.storeHeader .logo{width:76px;height:76px}.headerActions{gap:10px}.headerSearch{font-size:27px}.adminAccess svg{width:26px;height:26px}.bagIcon{width:27px}.quickSearchFake{height:58px;padding:0 17px;font-size:15px}}
+
+/* AJUSTE COMPARATIVO AO PREVIEW ORIGINAL ENVIADO PELO CLIENTE */
+@media(max-width:650px){
+ .storeHeader{height:116px!important;min-height:116px!important;padding:0 18px!important;grid-template-columns:38px minmax(0,1fr) auto!important;gap:8px!important;background:#030503!important;}
+ .storeHeader>.menu{font-size:25px!important;font-weight:300!important;letter-spacing:-2px!important;width:30px!important;height:36px!important;}
+ .storeHeader .brandCentered .logo{width:112px!important;height:112px!important;max-width:112px!important;max-height:112px!important;border:2px solid #b8ff00!important;border-radius:50%!important;background:#030503!important;box-shadow:0 0 10px #b8ff0040!important;overflow:hidden!important;}
+ .storeHeader .brandCentered .logo img{width:100%!important;height:100%!important;object-fit:contain!important;padding:0!important;}
+ .storeHeader .headerActions{gap:clamp(10px,3vw,17px)!important;}
+ .storeHeader .headerSearch{width:27px!important;height:30px!important;font-size:0!important;display:grid!important;place-items:center!important;}
+ .storeHeader .headerSearch svg{width:27px!important;height:27px!important;fill:none!important;stroke:#f5f5f5!important;stroke-width:1.8!important;}
+ .storeHeader .adminAccess{width:26px!important;flex-basis:26px!important;height:31px!important;}
+ .storeHeader .adminAccess svg{width:27px!important;height:27px!important;stroke:#f5f5f5!important;stroke-width:1.7!important;}
+ .storeHeader .cartbtn{height:34px!important;min-height:34px!important;max-height:34px!important;width:32px!important;min-width:32px!important;padding:0!important;background:transparent!important;border-radius:0!important;display:grid!important;place-items:center!important;}
+ .storeHeader .cartbtn .bagIcon{width:30px!important;height:33px!important;stroke:#f5f5f5!important;stroke-width:1.6!important;}
+ .storeHeader .cartbtn b{right:-6px!important;top:12px!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#b8ff00!important;color:#050505!important;font-size:9px!important;}
+ .storeHeader:after{height:27px!important;bottom:0!important;background:linear-gradient(90deg,#b8ff00 0%,#203900 25%,transparent 48%,transparent 52%,#203900 75%,#b8ff00 100%)!important;clip-path:polygon(0 45%,30% 45%,34% 100%,66% 100%,70% 45%,100% 45%,100% 70%,72% 70%,68% 100%,32% 100%,28% 70%,0 70%)!important;}
+ .quickSearchBar{padding:17px 3.5% 19px!important;gap:17px!important;background:#030503!important;}
+ .quickSearchFake{height:62px!important;min-height:62px!important;border-radius:13px!important;padding:0 20px!important;gap:16px!important;background:#f3f3f3!important;color:#777!important;font-size:clamp(20px,6vw,25px)!important;font-family:Manrope,Arial,sans-serif!important;font-weight:400!important;line-height:1.1!important;}
+ .quickSearchFake .searchIcon{width:25px!important;height:25px!important;flex:0 0 25px!important;fill:none!important;stroke:#111!important;stroke-width:2!important;}
+ .quickSearchFake .searchPlaceholder{font-size:clamp(20px,6vw,25px)!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
+ .deliveryPrompt{font-size:clamp(13px,3.8vw,16px)!important;gap:9px!important;padding:0 9px!important;}
+ .deliveryPrompt>span{font-size:25px!important;color:#b8ff00!important;}
+ .deliveryPrompt strong{font-size:inherit!important;font-weight:800!important;}
+ .deliveryPrompt u{font-size:inherit!important;}
+ .deliveryPrompt b{font-size:28px!important;margin-left:auto!important;}
+}
+@media(max-width:390px){.storeHeader{padding:0 12px!important;grid-template-columns:31px minmax(0,1fr) auto!important;}.storeHeader .brandCentered .logo{width:102px!important;height:102px!important;max-width:102px!important;max-height:102px!important;}.storeHeader .headerActions{gap:9px!important;}.storeHeader .headerSearch svg{width:24px!important;height:24px!important;}.storeHeader .adminAccess svg{width:24px!important;height:24px!important;}.storeHeader .cartbtn .bagIcon{width:27px!important;height:30px!important;}}
