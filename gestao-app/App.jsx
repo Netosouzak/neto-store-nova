@@ -209,7 +209,8 @@ export default function App() {
     if (!c.error) setCustomers(c.data || []);
     if (!m.error) setFinancialMovements(m.data || []);
     if (!fc.error) setFinancialCategories(fc.data || []);
-    if (!cp.error) setCreditPayments(cp.data || []);\n    if (!cu.error) setCoupons(cu.data || []);
+    if (!cp.error) setCreditPayments(cp.data || []);
+    if (!cu.error) setCoupons(cu.data || []);
     setLoading(false);
   }
 
@@ -530,7 +531,9 @@ async function registerStockEntry(e) {
   const saleManualAmount=saleDiscountMode==="percent"?saleCartSubtotal*Math.min(100,Math.max(0,Number(saleManualDiscount)||0))/100:Math.min(saleCartSubtotal,Math.max(0,Number(saleManualDiscount)||0));
   const activeCoupon=coupons.find(c=>c.code.toUpperCase()===saleCouponCode.trim().toUpperCase()&&c.active);
   const couponAmount=activeCoupon?(activeCoupon.discount_type==="percent"?Math.min(saleCartSubtotal-saleManualAmount,Math.max(0,saleCartSubtotal-saleManualAmount)*Number(activeCoupon.value)/100):Math.min(saleCartSubtotal-saleManualAmount,Number(activeCoupon.value))):0;
-  const saleGross=Math.max(0,saleCartSubtotal-saleManualAmount-couponAmount);\n  const saleFeeAmount=saleFeeRate==null?0:Math.round(saleGross*saleFeeRate)/100;\n  const saleNetAmount=saleGross-saleFeeAmount;
+  const saleGross=Math.max(0,saleCartSubtotal-saleManualAmount-couponAmount);
+  const saleFeeAmount=saleFeeRate==null?0:Math.round(saleGross*saleFeeRate)/100;
+  const saleNetAmount=saleGross-saleFeeAmount;
   async function saveCoupon(e){e.preventDefault();const code=couponForm.code.trim().toUpperCase(),value=Number(couponForm.value);if(!code||value<=0||(couponForm.discount_type==="percent"&&value>100))return setNotice("Informe código e desconto válido.");setSaving(true);const payload={...couponForm,code,value,min_purchase:Number(couponForm.min_purchase||0),max_uses:couponForm.max_uses===""?null:Number(couponForm.max_uses),starts_at:couponForm.starts_at||null,ends_at:couponForm.ends_at||null,owner_id:member?.owner_id||session.user.id};const result=editingCouponId?await supabase.from("discount_coupons").update(payload).eq("id",editingCouponId):await supabase.from("discount_coupons").insert(payload);setSaving(false);if(result.error)return setNotice("Erro ao salvar cupom: "+result.error.message);setCouponForm({code:"",discount_type:"percent",value:"10",min_purchase:"0",starts_at:"",ends_at:"",max_uses:"",active:true});setEditingCouponId(null);setNotice("Cupom salvo.");await refreshData();}
   async function toggleCoupon(c){const {error}=await supabase.from("discount_coupons").update({active:!c.active}).eq("id",c.id);if(error)return setNotice("Não foi possível alterar cupom: "+error.message);await refreshData();}
   const filteredProducts = products.filter(p => `${p.name} ${p.sku || ""}`.toLowerCase().includes(query.toLowerCase()));
