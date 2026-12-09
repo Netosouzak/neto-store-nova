@@ -666,3 +666,9 @@ body.light-theme .announcement.christmasAnnouncement{background:#17442b!importan
 .storeHeader{grid-template-columns:30px minmax(0,1fr) auto!important;}
 .storeHeader>.menu{grid-column:1!important;justify-self:start!important;}
 .storeHeader .headerActions{grid-column:3!important;justify-self:end!important;}
+
+/* Official logo centered in the header, image only: no background, oval, border or frame */
+.storeHeader{position:relative!important;}
+.storeHeader>.headerCenterLogo{display:block!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:112px!important;height:92px!important;max-width:112px!important;max-height:92px!important;min-width:0!important;min-height:0!important;object-fit:contain!important;object-position:center!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;visibility:visible!important;opacity:1!important;z-index:2!important;}
+@media(max-width:650px){.storeHeader>.headerCenterLogo{width:96px!important;height:82px!important;max-width:96px!important;max-height:82px!important;}}
+@media(max-width:390px){.storeHeader>.headerCenterLogo{width:84px!important;height:76px!important;max-width:84px!important;max-height:76px!important;}}
