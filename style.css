@@ -523,3 +523,30 @@ body.light-theme .announcement.christmasAnnouncement{background:#17442b!importan
 .storeHeader .cartbtn{border-radius:30px;padding:15px 22px;min-width:146px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:12px;white-space:nowrap;}
 .storeHeader .cartbtn .bag{font-size:15px;}
 @media(max-width:600px){.storeHeader{height:91px;padding:0 18px;grid-template-columns:34px minmax(70px,1fr) auto;gap:8px;}.storeHeader .brandCentered{grid-column:2;justify-self:center;}.storeHeader .brandCentered .logo{width:86px;height:55px;}.storeHeader .headerActions{grid-column:3;gap:12px;}.storeHeader .headerSearch{font-size:25px;}.storeHeader .adminAccess{width:22px;}.storeHeader .adminAccess svg{width:22px;height:22px;}.storeHeader .cartbtn{min-width:0;padding:13px 14px;font-size:10px;gap:6px;}.storeHeader .cartbtn .bag{font-size:13px;}.storeHeader:after{height:2px;}}
+
+
+/* Correção visual final do header mobile: compacto e equilibrado */
+@media(max-width:650px){
+ .storeHeader{height:78px!important;min-height:78px!important;padding:0 14px!important;grid-template-columns:34px minmax(0,1fr) auto!important;gap:6px!important;}
+ .storeHeader>.menu{width:30px!important;height:38px!important;font-size:22px!important;}
+ .storeHeader>.brandCentered{grid-column:2!important;justify-self:center!important;}
+ .storeHeader .brandCentered .logo{width:90px!important;height:52px!important;max-width:90px!important;max-height:52px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;}
+ .storeHeader .brandCentered .logo img{width:100%!important;height:100%!important;object-fit:contain!important;}
+ .storeHeader .headerActions{grid-column:3!important;gap:7px!important;}
+ .storeHeader .headerSearch{width:22px!important;height:30px!important;font-size:23px!important;}
+ .storeHeader .adminAccess{width:22px!important;flex-basis:22px!important;height:30px!important;}
+ .storeHeader .adminAccess svg{width:21px!important;height:21px!important;}
+ .storeHeader .cartbtn{height:38px!important;min-height:38px!important;max-height:38px!important;min-width:0!important;width:auto!important;padding:0 10px!important;border-radius:22px!important;font-size:8px!important;letter-spacing:.3px!important;gap:4px!important;}
+ .storeHeader .cartbtn .bag{font-size:11px!important;}
+ .storeHeader .cartbtn b{font-size:9px!important;}
+ .storeHeader:after{height:2px!important;}
+}
+@media(max-width:380px){
+ .storeHeader{padding:0 9px!important;grid-template-columns:27px minmax(0,1fr) auto!important;gap:3px!important;}
+ .storeHeader .brandCentered .logo{width:78px!important;height:46px!important;max-width:78px!important;max-height:46px!important;}
+ .storeHeader .headerActions{gap:5px!important;}
+ .storeHeader .headerSearch{width:19px!important;font-size:21px!important;}
+ .storeHeader .adminAccess{width:19px!important;flex-basis:19px!important;}
+ .storeHeader .adminAccess svg{width:19px!important;height:19px!important;}
+ .storeHeader .cartbtn{padding:0 8px!important;font-size:7px!important;letter-spacing:0!important;}
+}
