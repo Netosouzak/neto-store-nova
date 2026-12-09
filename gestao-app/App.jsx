@@ -162,7 +162,7 @@ export default function App() {
       setOnlineOrders(data);
     };
     loadOnlineOrders(true);
-    const timer = window.setInterval(() => loadOnlineOrders(false), 15000);
+    const timer = window.setInterval(() => loadOnlineOrders(false), 60000);
     return () => { active = false; window.clearInterval(timer); };
   }, [member?.owner_id, session?.user?.id]);
 
