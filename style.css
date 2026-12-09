@@ -659,3 +659,10 @@ body.light-theme .announcement.christmasAnnouncement{background:#17442b!importan
 .storeHeader>.brandCentered,.storeHeader .headerLogoImage,.storeHeader .brandCentered .logo{display:none!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:0!important;max-height:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;}
 .storeHeader>.menu{grid-column:1!important;grid-row:1!important;justify-self:start!important;}
 .storeHeader .headerActions{grid-column:2!important;grid-row:1!important;justify-self:end!important;}
+
+/* HARD OVERRIDE: remove centered logo/oval and neon bracket decoration from header */
+.storeHeader:before,.storeHeader:after{content:none!important;display:none!important;background:none!important;clip-path:none!important;filter:none!important;}
+.storeHeader .brand,.storeHeader .brandCentered,.storeHeader .logo,.storeHeader .logo img,.storeHeader .headerLogoImage{display:none!important;visibility:hidden!important;opacity:0!important;width:0!important;height:0!important;min-width:0!important;min-height:0!important;max-width:0!important;max-height:0!important;position:absolute!important;left:-9999px!important;top:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;overflow:hidden!important;}
+.storeHeader{grid-template-columns:30px minmax(0,1fr) auto!important;}
+.storeHeader>.menu{grid-column:1!important;justify-self:start!important;}
+.storeHeader .headerActions{grid-column:3!important;justify-self:end!important;}
