@@ -1,45 +1,30 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#050505"/><title>Neto Store | Tecnologia, Games & Estilo</title><meta name="description" content="Neto Store: tecnologia, acessórios, games e novidades."><link rel="stylesheet" href="style.css?v=header-clean-20261209-1"/>
 
-<style id="neto-header-reference-final">
-@media screen and (max-width:800px){
- body .announcement.christmasAnnouncement{height:14px!important;min-height:14px!important;max-height:14px!important;padding:0 4px!important;font-size:9px!important;line-height:14px!important;letter-spacing:.2px!important;gap:5px!important;}
- body .announcement.christmasAnnouncement span{padding:0 3px!important;}
- body .storeHeader{height:48px!important;min-height:48px!important;max-height:48px!important;padding:0 4.5%!important;grid-template-columns:24px minmax(0,1fr) auto!important;}
- body .storeHeader:before{height:10px!important;}
- body .storeHeader:after{clip-path:polygon(0 0,100% 0,100% 79%,77% 79%,73% 100%,27% 100%,23% 79%,0 79%)!important;}
- body .storeHeader>img.headerCenterLogo{width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important;border:1.5px solid #aaff00!important;border-radius:50%!important;box-shadow:0 0 3px #7cff00!important;padding:1px!important;}
- body .storeHeader>.menu{font-size:16px!important;}
- body .storeHeader .headerActions{gap:9px!important;}
- body .storeHeader .headerSearch,body .storeHeader .adminAccess{width:16px!important;height:19px!important;flex:0 0 16px!important;}
- body .storeHeader .headerSearch svg,body .storeHeader .adminAccess svg{width:15px!important;height:15px!important;}
- body .storeHeader .cartbtn{width:19px!important;min-width:19px!important;height:22px!important;flex:0 0 19px!important;}
- body .storeHeader .cartbtn .bagIcon{width:19px!important;height:21px!important;}
- body .storeHeader .cartbtn b{right:-4px!important;top:7px!important;width:10px!important;height:10px!important;font-size:7px!important;line-height:10px!important;}
- body .quickSearchBar{gap:5px!important;padding:6px 3.5% 5px!important;}
- body .quickSearchBar .quickSearchFake{height:22px!important;min-height:22px!important;max-height:22px!important;padding:0 8px!important;border-radius:5px!important;gap:8px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:13px!important;height:13px!important;flex:0 0 13px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:11px!important;line-height:16px!important;}
- body .quickSearchBar .deliveryPrompt{gap:6px!important;min-height:17px!important;padding:0 5px!important;font-size:10px!important;line-height:17px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:15px!important;line-height:17px!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:10px!important;line-height:17px!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:18px!important;line-height:17px!important;}
+<style id="neto-header-clean-rebuild">
+@media(max-width:800px){
+ body .announcement.christmasAnnouncement{height:25px!important;min-height:25px!important;padding:0 6px!important;font-size:9px!important;line-height:25px!important;letter-spacing:.8px!important;white-space:nowrap!important;overflow:hidden!important;}
+ body header.storeHeader{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;height:62px!important;min-height:62px!important;max-height:62px!important;padding:0 4%!important;gap:0!important;overflow:hidden!important;background:#050505!important;border-bottom:1px solid #222!important;}
+ body header.storeHeader:before{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:2px!important;background:#aaff00!important;opacity:.85!important;z-index:1!important;}
+ body header.storeHeader:after{content:none!important;display:none!important;}
+ body header.storeHeader>.menu{display:block!important;position:relative!important;z-index:2!important;background:none!important;border:0!important;color:#eee!important;font-size:21px!important;padding:0!important;width:27px!important;}
+ body header.storeHeader img.headerCenterLogo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;display:block!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important;border:1.5px solid #aaff00!important;border-radius:50%!important;background:#050505!important;padding:1px!important;box-shadow:0 0 8px #aaff0030!important;z-index:2!important;margin:0!important;}
+ body header.storeHeader .headerActions{display:flex!important;align-items:center!important;gap:12px!important;position:relative!important;z-index:2!important;}
+ body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{display:flex!important;align-items:center!important;justify-content:center!important;width:21px!important;height:24px!important;flex:0 0 21px!important;color:#eee!important;}
+ body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:20px!important;height:20px!important;stroke:currentColor!important;stroke-width:1.8!important;fill:none!important;}
+ body header.storeHeader .cartbtn{position:relative!important;width:25px!important;min-width:25px!important;height:27px!important;flex:0 0 25px!important;padding:0!important;background:transparent!important;color:#eee!important;border:0!important;border-radius:0!important;}
+ body header.storeHeader .cartbtn .bagIcon{width:24px!important;height:25px!important;stroke:currentColor!important;stroke-width:1.8!important;fill:none!important;}
+ body header.storeHeader .cartbtn b{position:absolute!important;right:-4px!important;top:-2px!important;margin:0!important;width:13px!important;height:13px!important;border-radius:50%!important;background:#aaff00!important;color:#050505!important;font-size:8px!important;line-height:13px!important;text-align:center!important;}
+ body .quickSearchBar{display:flex!important;flex-direction:column!important;gap:7px!important;padding:9px 4% 8px!important;background:#080808!important;}
+ body .quickSearchBar .quickSearchFake{display:flex!important;align-items:center!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:0 11px!important;border:1px solid #292929!important;border-radius:6px!important;background:#111!important;gap:9px!important;}
+ body .quickSearchBar .quickSearchFake .searchIcon{width:18px!important;height:18px!important;flex:0 0 18px!important;stroke:#aaa!important;fill:none!important;}
+ body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:12px!important;line-height:20px!important;color:#888!important;}
+ body .quickSearchBar .deliveryPrompt{display:flex!important;align-items:center!important;gap:6px!important;min-height:22px!important;padding:0 2px!important;font-size:10px!important;line-height:22px!important;color:#aaa!important;}
+ body .quickSearchBar .deliveryPrompt>span{font-size:16px!important;line-height:22px!important;color:#aaff00!important;}
+ body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:10px!important;line-height:22px!important;color:#aaa!important;}
+ body .quickSearchBar .deliveryPrompt b{font-size:18px!important;line-height:22px!important;color:#aaff00!important;}
 }
-@media screen and (max-width:390px){body .storeHeader .headerActions{gap:7px!important;}body .storeHeader>img.headerCenterLogo{width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important;}body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:10.5px!important;}}
-</style><style id="neto-header-hard-fix-20261209">
-@media screen and (max-width:800px){
- body header.storeHeader{height:78px!important;min-height:78px!important;max-height:78px!important;display:grid!important;grid-template-columns:28px 1fr auto!important;align-items:center!important;overflow:hidden!important;}
- body header.storeHeader img.headerCenterLogo{position:absolute!important;display:block!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:68px!important;height:68px!important;min-width:68px!important;min-height:68px!important;max-width:68px!important;max-height:68px!important;object-fit:contain!important;object-position:center!important;border:1.5px solid #aaff00!important;border-radius:50%!important;background:#020402!important;box-shadow:0 0 4px #7cff00!important;padding:1px!important;margin:0!important;z-index:8!important;}
- body header.storeHeader:before{height:12px!important;}
- body header.storeHeader:after{clip-path:polygon(0 0,100% 0,100% 79%,77% 79%,73% 100%,27% 100%,23% 79%,0 79%)!important;}
- body header.storeHeader>.menu{font-size:21px!important;z-index:9!important;}
- body header.storeHeader .headerActions{gap:13px!important;z-index:9!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:21px!important;height:24px!important;flex:0 0 21px!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:21px!important;height:21px!important;}
- body header.storeHeader .cartbtn{width:24px!important;min-width:24px!important;height:27px!important;flex:0 0 24px!important;}
- body header.storeHeader .cartbtn .bagIcon{width:24px!important;height:26px!important;}
- body header.storeHeader .cartbtn b{right:-4px!important;top:8px!important;width:12px!important;height:12px!important;font-size:8px!important;line-height:12px!important;}
-}
+@media(max-width:390px){body header.storeHeader .headerActions{gap:9px!important;}body header.storeHeader img.headerCenterLogo{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;}}
 </style></head><body>
 <div class="announcement christmasAnnouncement">🎄 NATAL ATIVADO NA NETO STORE <span>•</span> PRESENTES TECH & GEEK <span>•</span></div>
 <header class="storeHeader"><button class="menu" id="menuToggle" aria-label="Abrir menu">☰</button><img class="headerCenterLogo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store"/><div class="headerActions"><a class="headerSearch" href="#vitrine" aria-label="Buscar produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><a class="adminAccess" href="gestao.html" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.4-4 3.1-6 7-6s6.6 2 7 6"/></svg></a><button class="cartbtn" id="cartToggle" aria-label="Abrir sacola"><svg class="bagIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><b id="count">0</b></button></div></header><section class="quickSearchBar" aria-label="Busca e entrega"><button class="quickSearchFake" type="button" id="headerSearchFocus"><svg class="searchIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="searchPlaceholder">Busque na Neto Store...</span></button><a class="deliveryPrompt" href="#contato"><span>⌖</span><strong>Enviar para:</strong> <u>Digite o CEP</u> <b>›</b></a></section><nav class="categoryShortcuts" aria-label="Categorias rápidas"><a href="#categorias"><span>🎮</span> Games</a><a href="#vitrine"><span>⌨</span> Periféricos</a><a href="#vitrine"><span>🖥</span> Setup Gamer</a><a href="#vitrine"><span>⚔</span> Action Figures</a><a href="#vitrine"><span>🎧</span> Áudio</a><a href="#categorias"><span>＋</span> Mais</a></nav><section class="topShowcase" aria-label="Explore categorias Neto Store"><div class="showcaseHeading"><span class="pulse"></span><p>ESPECIAL DE NATAL · ENCONTRE SEU PRESENTE</p><small class="showcaseControls"><span>EXPLORE</span><button type="button" class="showcasePrev" aria-label="Categoria anterior">←</button><button type="button" class="showcaseNext" aria-label="Próxima categoria">→</button></small></div><div class="showcaseTrack"><a class="showcaseCard showcaseSetup" href="#vitrine"><img src="assets/D77AEBAC-AB87-49A6-BADE-8BD6F9CB86B0.png" alt="" loading="lazy"><span>01 / SETUP GAMER</span><strong>SEU SETUP.<br><em>SEU ESTILO.</em></strong><b>VER PRODUTOS</b></a><a class="showcaseCard showcaseFigures" href="#vitrine"><img src="./assets/8C6AF609-A584-4321-9700-869707D12CC8.png" alt="" loading="lazy"><span>02 / ACTION FIGURES</span><strong>COLECIONE<br><em>PERSONALIDADE.</em></strong><b>DESCOBRIR</b></a><a class="showcaseCard showcaseAudio" href="#vitrine"><img src="assets/8C615446-FEF8-4211-B1A3-A874BBEC7269.png" alt="" loading="lazy"><span>03 / FONES & CAIXAS BLUETOOTH</span><strong>ÁUDIO QUE<br><em>ACOMPANHA.</em></strong><b>EXPLORAR ÁUDIO</b></a><a class="showcaseCard showcaseCables" href="#vitrine"><img src="assets/3A2924CD-4F9A-491C-B42E-243F0D088C6E.png" alt="" loading="lazy"><span>04 / CABOS & CARREGADORES</span><strong>SEMPRE<br><em>CONECTADO.</em></strong><b>VER ACESSÓRIOS</b></a><a class="showcaseCard showcaseTools" href="#vitrine"><img src="E2EB8F43-BF61-4212-ABD6-404C84075103.png?v=20261124" alt="" loading="lazy"><span>05 / ACHADOS & UTILIDADES</span><strong>PRATICIDADE<br><em>PARA SUA ROTINA.</em></strong><b>EXPLORAR ACHADOS</b></a></div></section>
