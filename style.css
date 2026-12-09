@@ -333,3 +333,31 @@ header>a.brand{order:1!important}header>a.adminAccess{order:2!important;display:
 .product:before{background:linear-gradient(90deg,#b99a55,#b8ff00)!important}
 .viewBtn.active{border-color:#b99a55!important;color:#d8b86a!important;background:#b99a5510!important}
 body.light-theme .announcement.christmasAnnouncement{background:#17442b!important;color:#f4e7c1!important}
+
+
+/* NATAL GAMER — referência visual enviada pelo usuário */
+.christmasHero{min-height:520px!important;padding:46px 6%!important;display:flex!important;align-items:center!important;overflow:hidden!important;background:radial-gradient(ellipse at 75% 50%,#06351a 0%,#031008 36%,#030503 72%)!important;border-bottom:1px solid #173d20!important}
+.christmasHero .heroBg{background:radial-gradient(circle at 78% 46%,#b8ff0018 0%,transparent 36%),linear-gradient(90deg,#020402 10%,#02040235 65%,#02040215 100%),repeating-linear-gradient(135deg,transparent 0 65px,#b8ff0008 66px 67px)!important}
+.christmasHero .signatureContent{position:relative;z-index:2;width:min(100%,900px);display:grid;grid-template-columns:220px 1fr;grid-template-rows:auto auto auto auto;column-gap:35px;align-items:center}
+.christmasHero .signatureEyebrow{grid-column:1/-1;color:#d7c58a!important;letter-spacing:2.2px!important;margin:0 0 20px!important}
+.christmasHero .signatureLogo{grid-column:1;grid-row:2/5;width:100%;max-width:230px;align-self:center;filter:drop-shadow(0 0 25px #39ff1438)!important}
+.christmasHero h1{grid-column:2;grid-row:2;font-family:'Barlow Condensed',Impact,sans-serif!important;font-size:clamp(65px,9vw,112px)!important;line-height:.82!important;font-style:italic!important;font-weight:900!important;letter-spacing:-2px!important;margin:0 0 22px!important;color:#eee!important}
+.christmasHero h1 span{color:#39ff14!important;text-shadow:0 0 22px #39ff1445!important}
+.christmasHero h1 em{font-style:italic!important;color:#f6f6f6!important;font-size:.55em!important;display:inline-block!important;background:linear-gradient(90deg,#b50016,#ef162c)!important;padding:8px 22px!important;border:1px solid #ff5260!important;box-shadow:0 0 24px #ff002533!important;transform:skew(-8deg)!important}
+.christmasHero .signatureLead{grid-column:2;grid-row:3;font-size:clamp(16px,2vw,23px)!important;line-height:1.45!important;color:#eee!important;margin:0!important}
+.christmasHero .signatureLead strong{color:#b8ff00!important;font-family:Manrope,Arial,sans-serif!important;font-weight:800!important}
+.christmasHero .signatureCta{grid-column:2;grid-row:4;display:inline-flex!important;width:max-content!important;max-width:100%;margin-top:25px!important;padding:17px 30px!important;border-radius:40px!important;background:#39ff14!important;color:#061006!important;border:1px solid #9aff76!important;font-size:12px!important;font-weight:900!important;letter-spacing:1.2px!important;box-shadow:0 0 28px #39ff1440!important}
+.christmasHero .signatureCta b{font-size:25px!important;line-height:.7!important;margin-left:12px!important}
+.christmasDecor{position:absolute;z-index:1;pointer-events:none;color:#ffcf64;text-shadow:0 0 20px #ffcf6470;font-size:clamp(40px,8vw,100px);opacity:.8}
+.christmasLeft{left:3%;bottom:6%;color:#b8ff00}
+.christmasRight{right:4%;top:8%;font-size:clamp(45px,7vw,85px)}
+.topShowcase{background:#030603!important;border-bottom:1px solid #173d20!important}
+.showcaseHeading p{color:#d6c58b!important}
+.showcaseCard{border-color:#39ff1460!important;box-shadow:0 0 14px #39ff1410!important}
+.showcaseCard:hover{border-color:#39ff14!important;box-shadow:0 0 24px #39ff1425!important}
+.showcaseCard b{background:#39ff14!important;color:#050805!important}
+.shop .sectionHead h2,.shop .sectionHead h2 span{color:#f2f2f2!important}
+.product:before{background:linear-gradient(90deg,#39ff14,#d8b86a)!important}
+.product:hover,.product:focus-visible{border-color:#39ff14!important;box-shadow:0 10px 30px #39ff1420!important}
+.product .price{color:#b8ff00!important}
+@media(max-width:700px){.christmasHero{min-height:0!important;padding:34px 5% 42px!important}.christmasHero .signatureContent{grid-template-columns:105px minmax(0,1fr);column-gap:15px}.christmasHero .signatureEyebrow{font-size:8px!important;letter-spacing:1.3px!important;margin-bottom:15px!important}.christmasHero .signatureLogo{max-width:115px;width:100%}.christmasHero h1{font-size:clamp(42px,11vw,65px)!important;letter-spacing:-1px!important;margin-bottom:13px!important}.christmasHero h1 em{padding:5px 12px!important}.christmasHero .signatureLead{font-size:13px!important}.christmasHero .signatureCta{font-size:9px!important;padding:12px 15px!important;margin-top:15px!important;letter-spacing:.6px!important}.christmasHero .signatureCta b{font-size:18px!important;margin-left:5px!important}.christmasDecor{opacity:.35}.christmasRight{right:2%;top:2%;font-size:36px}}
