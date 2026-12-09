@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  LayoutDashboard, Package, ShoppingCart, Wallet, BarChart3, LogOut, ArrowLeft, Bell,
+  LayoutDashboard, Package, ShoppingCart, Wallet, BarChart3, LogOut, ArrowLeft, Bell, TicketPercent,
   Plus, Search, Menu, X, AlertTriangle, TrendingUp, Boxes, CircleDollarSign,
   Trash2, RefreshCw, ArrowDownToLine, UserPlus, Camera, ShieldCheck, BookOpen, FileDown, Contact, Store, ClipboardList, HandCoins
 } from "lucide-react";
@@ -93,6 +93,13 @@ export default function App() {
   const [editProductId, setEditProductId] = useState(null);
   const [imagePreview, setImagePreview] = useState("");
   const [saleProduct, setSaleProduct] = useState("");
+  const [saleCart, setSaleCart] = useState([]);
+  const [saleManualDiscount, setSaleManualDiscount] = useState("0");
+  const [saleDiscountMode, setSaleDiscountMode] = useState("fixed");
+  const [saleCouponCode, setSaleCouponCode] = useState("");
+  const [coupons, setCoupons] = useState([]);
+  const [couponForm, setCouponForm] = useState({ code:"", discount_type:"percent", value:"10", min_purchase:"0", starts_at:"", ends_at:"", max_uses:"", active:true });
+  const [editingCouponId, setEditingCouponId] = useState(null);
   const [saleCustomer, setSaleCustomer] = useState("");
   const [saleQty, setSaleQty] = useState("1");
   const [salePayment, setSalePayment] = useState("Pix");
@@ -189,7 +196,7 @@ export default function App() {
   async function refreshData(ownerId = member?.owner_id || session?.user?.id) {
     if (!supabase || !session || !ownerId) return;
     setLoading(true);
-    const [p, s, c, m, fc, cp] = await Promise.all([
+    const [p, s, c, m, fc, cp, cu] = await Promise.all([
       supabase.from("products").select("*").order("created_at", { ascending:false }),
       supabase.from("sales").select("*, customer:customers(name,phone,email), sale_items(*, products(name))").order("created_at", { ascending:false }).limit(100),
       supabase.from("customers").select("*").order("name", { ascending:true }),
@@ -202,7 +209,7 @@ export default function App() {
     if (!c.error) setCustomers(c.data || []);
     if (!m.error) setFinancialMovements(m.data || []);
     if (!fc.error) setFinancialCategories(fc.data || []);
-    if (!cp.error) setCreditPayments(cp.data || []);
+    if (!cp.error) setCreditPayments(cp.data || []);\n    if (!cu.error) setCoupons(cu.data || []);
     setLoading(false);
   }
 
@@ -562,7 +569,7 @@ async function registerStockEntry(e) {
   const inventoryCost = products.reduce((a,p) => a + Number(p.cost) * Number(p.stock), 0);
   const nav = [
     ["dashboard","Visão geral",LayoutDashboard], ["products","Produtos",Package],
-    ["sales","Nova venda",ShoppingCart], ["receivables","Contas a receber",HandCoins], ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store], ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
+    ["sales","Nova venda",ShoppingCart], ["coupons","Cupons de desconto",TicketPercent], ["receivables","Contas a receber",HandCoins], ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store], ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
     ...(member?.role === "owner" || member?.role === "admin" ? [["team","Equipe",UserPlus]] : [])
   ];
 
@@ -746,6 +753,312 @@ async function registerStockEntry(e) {
               <button type="button" className="secondary" onClick={()=>setShowStockEntry(false)}>Cancelar</button>
               <button className="primary" disabled={saving || products.length===0}>{saving ? "Registrando..." : "Confirmar entrada"}</button>
             </div>
+          </form>
+        </Modal>}
+        {showProduct && <Modal
+          title={editProductId ? "Editar produto" : "Cadastrar produto"}
+          onClose={()=>{
+            setShowProduct(false);
+            setEditProductId(null);
+            setProductForm(emptyProduct);
+            setProductImage(null);
+            setAdditionalImageFiles([]);
+            setExistingAdditionalImages([]);
+            setImagePreview("");
+          }}
+        >
+          <form className="form-grid" onSubmit={saveProduct}>
+            <label className="span-2">
+              Nome do produto
+              <input
+                value={productForm.name}
+                onChange={e=>setProductForm({...productForm,name:e.target.value})}
+                required
+                placeholder="Ex.: Adaptador Bluetooth"
+              />
+            </label>
+            <label className="span-2">
+              Foto principal do produto
+              <input type="file" accept="image/*" onChange={e=>{
+                const file=e.target.files?.[0]; if(!file)return;
+                setProductImage(file); setImagePreview(URL.createObjectURL(file));
+              }} />
+              {imagePreview && <img src={imagePreview} alt="Prévia da foto principal" style={{width:"120px",height:"120px",objectFit:"cover",borderRadius:"10px",marginTop:"8px"}} />}
+              <small className="muted">As imagens são reduzidas automaticamente antes do envio.</small>
+            </label>
+            <label className="span-2">
+              Fotos complementares (até 3)
+              <input type="file" accept="image/*" multiple onChange={e=>{
+                const files=Array.from(e.target.files || []);
+                const room=Math.max(0,3-existingAdditionalImages.length);
+                setAdditionalImageFiles(files.slice(0,room));
+                if(files.length>room)setNotice("Foram selecionadas apenas "+room+" foto(s) complementar(es), para manter o limite de 3.");
+              }} />
+              <small className="muted">{existingAdditionalImages.length + additionalImageFiles.length} de 3 fotos complementares</small>
+              {(existingAdditionalImages.length>0 || additionalImageFiles.length>0) && <div style={{display:"flex",gap:"8px",flexWrap:"wrap",marginTop:"8px"}}>
+                {existingAdditionalImages.map((url,i)=><img key={url} src={url} alt={"Foto complementar "+(i+1)} loading="lazy" style={{width:"64px",height:"64px",objectFit:"cover",borderRadius:"8px"}} />)}
+                {additionalImageFiles.map((file,i)=><img key={file.name+i} src={URL.createObjectURL(file)} alt={"Nova foto "+(i+1)} style={{width:"64px",height:"64px",objectFit:"cover",borderRadius:"8px"}} />)}
+              </div>}
+            </label>
+            <label>
+              Código / SKU
+              <input value={productForm.sku} onChange={e=>setProductForm({...productForm,sku:e.target.value})} placeholder="Opcional" />
+            </label>
+            <label>
+              Preço de custo (R$)
+              <input type="number" min="0" step="0.01" value={productForm.cost} onChange={e=>setProductForm({...productForm,cost:e.target.value})} />
+            </label>
+            <label>
+              Preço de venda (R$)
+              <input type="number" min="0.01" step="0.01" value={productForm.price} onChange={e=>setProductForm({...productForm,price:e.target.value})} required />
+            </label>
+            <label>
+              Preço promocional (R$)
+              <input type="number" min="0" step="0.01" value={productForm.promo_price ?? ""} onChange={e=>setProductForm({...productForm,promo_price:e.target.value})} placeholder="Opcional" />
+              <small className="muted">Deixe vazio para não aplicar promoção. Deve ser menor que o preço normal.</small>
+            </label>
+            <label>
+              Estoque
+              <input type="number" min="0" step="1" value={productForm.stock} onChange={e=>setProductForm({...productForm,stock:e.target.value})} />
+            </label>
+            <label>
+              Estoque mínimo
+              <input type="number" min="0" step="1" value={productForm.min_stock} onChange={e=>setProductForm({...productForm,min_stock:e.target.value})} />
+            </label>
+            <div className="span-2 modal-actions">
+              <button type="button" className="secondary" onClick={()=>{
+                setShowProduct(false);
+                setEditProductId(null);
+                setProductForm(emptyProduct);
+                setProductImage(null);
+                setAdditionalImageFiles([]);
+                setExistingAdditionalImages([]);
+                setImagePreview("");
+              }}>Cancelar</button>
+              <button className="primary" disabled={saving}>
+                {saving ? "Salvando..." : editProductId ? "Salvar alterações" : "Cadastrar produto"}
+              </button>
+            </div>
+          </form>
+        </Modal>}
+      </section>}
+
+      {tab==="team" && (member?.role === "owner" || member?.role === "admin") && <section className="content">
+        <div className="section-head"><div><h1>Equipe</h1><p className="muted">Gerencie quem tem acesso à Neto Store Gestão.</p></div>
+          <button className="primary" onClick={()=>setShowCollaborator(true)}><UserPlus size={17}/> Adicionar colaborador</button>
+        </div>
+        <div className="panel">
+          <h3>Usuários da loja</h3><p className="muted tiny">Todos os membros compartilham produtos, estoque, vendas, financeiro e relatórios.</p>
+          {teamMembers.map(person=><div className="team-row" key={person.user_id}>
+            {person.avatar_url ? <img className="avatar" src={person.avatar_url} alt="" /> : <div className="avatar">{(person.display_name || "U").slice(0,1).toUpperCase()}</div>}
+            <div className="grow"><b>{person.display_name || "Usuário"}</b><small>{person.user_id === session.user.id ? session.user.email : "Conta vinculada"}</small></div>
+            {person.role === "owner" ? <span className="pill">Administrador principal</span> :
+              member.role === "owner" ? <select aria-label={"Nível de acesso de "+(person.display_name||"usuário")} value={person.role} disabled={teamRoleSaving===person.user_id} onChange={e=>changeMemberRole(person,e.target.value)}><option value="admin">Administrador</option><option value="collaborator">Usuário comum</option></select> :
+              <span className="pill">{person.role === "admin" ? "Administrador" : "Usuário comum"}</span>}
+          </div>)}
+        </div>
+        {showCollaborator && <Modal title="Adicionar colaborador" onClose={()=>setShowCollaborator(false)}>
+          <form className="stack" onSubmit={createCollaborator}>
+            <label>Nome<input value={collaboratorForm.name} onChange={e=>setCollaboratorForm({...collaboratorForm,name:e.target.value})} placeholder="Nome da sua esposa" required /></label>
+            <label>E-mail<input type="email" value={collaboratorForm.email} onChange={e=>setCollaboratorForm({...collaboratorForm,email:e.target.value})} placeholder="email@exemplo.com" required /></label>
+            <label>Senha temporária<input type="password" minLength="8" value={collaboratorForm.password} onChange={e=>setCollaboratorForm({...collaboratorForm,password:e.target.value})} placeholder="Mínimo de 8 caracteres" required /></label>
+            {member.role === "owner" && <label>Nível de acesso<select value={collaboratorForm.role} onChange={e=>setCollaboratorForm({...collaboratorForm,role:e.target.value})}><option value="collaborator">Usuário comum</option><option value="admin">Administrador</option></select></label>}
+            <p className="tiny muted">O usuário comum acessa a operação da loja. O administrador também pode gerenciar os acessos da equipe.</p>
+            <div className="modal-actions"><button type="button" className="secondary" onClick={()=>setShowCollaborator(false)}>Cancelar</button><button className="primary" disabled={saving}>{saving ? "Criando acesso..." : "Criar acesso"}</button></div>
+          </form>
+        </Modal>}
+      </section>}
+
+      {tab==="customers" && <section className="content">
+        <div className="section-head">
+          <div><h1>Clientes</h1><p className="muted">Cadastre o nome e o telefone dos seus clientes.</p></div>
+          <button className="primary" onClick={()=>{setCustomerForm({name:"",phone:""});setEditCustomerId(null);setShowCustomer(true);}}>
+            <Plus size={17}/> Novo cliente
+          </button>
+        </div>
+        <div className="toolbar">
+          <div className="search"><Search size={17}/><input value={customerSearch} onChange={e=>setCustomerSearch(e.target.value)} placeholder="Buscar por nome ou telefone..."/></div>
+          <span className="muted small-text">{customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(customerSearch.toLowerCase())).length} cliente(s)</span>
+        </div>
+        <div className="panel table-panel">
+          <div className="table-scroll"><table>
+            <thead><tr><th>Nome</th><th>Telefone</th><th></th></tr></thead>
+            <tbody>
+              {customers.filter(c=>(c.name+" "+c.phone).toLowerCase().includes(customerSearch.toLowerCase())).map(c=>
+                <tr key={c.id}><td><b>{c.name}</b></td><td>{c.phone}</td><td><div className="customer-actions">
+                  <button className="secondary small-action" onClick={()=>{setCustomerForm({name:c.name,phone:c.phone});setEditCustomerId(c.id);setShowCustomer(true);}}>Editar</button>
+                  <button className="icon-btn danger" title="Excluir cliente" aria-label="Excluir cliente" onClick={()=>deleteCustomer(c)}><Trash2 size={16}/></button>
+                </div></td></tr>
+              )}
+            </tbody>
+          </table></div>
+          {customers.length===0 && <Empty text="Nenhum cliente cadastrado ainda."/>}
+        </div>
+        {showCustomer && <Modal title={editCustomerId ? "Editar cliente" : "Novo cliente"} onClose={()=>setShowCustomer(false)}>
+          <form className="stack" onSubmit={saveCustomer}>
+            <label>Nome<input value={customerForm.name} onChange={e=>setCustomerForm({...customerForm,name:e.target.value})} placeholder="Nome do cliente" required/></label>
+            <label>Telefone / WhatsApp<input type="tel" value={customerForm.phone} onChange={e=>setCustomerForm({...customerForm,phone:e.target.value})} placeholder="(00) 00000-0000" required/></label>
+            <div className="modal-actions"><button type="button" className="secondary" onClick={()=>setShowCustomer(false)}>Cancelar</button><button className="primary" disabled={saving}>{saving ? "Salvando..." : "Salvar cliente"}</button></div>
+          </form>
+        </Modal>}
+      </section>}
+
+      {tab==="catalog" && <section className="content catalog-content">
+        <div className="section-head catalog-heading">
+          <div>
+            <p className="eyebrow">NETO STORE</p>
+            <h1>Catálogo de produtos</h1>
+            <p className="muted">Produtos disponíveis para seus clientes.</p>
+          </div>
+          <button className="primary" onClick={()=>window.print()} disabled={products.filter(p=>Number(p.stock)>0).length===0}>
+            <FileDown size={17}/> Exportar catálogo em PDF
+          </button>
+        </div>
+        <div className="catalog-banner">
+          <div><b>NETO STORE</b><span>Produtos disponíveis</span></div>
+          <span className="catalog-count">{products.filter(p=>Number(p.stock)>0).length} produto(s)</span>
+        </div>
+        {products.filter(p=>Number(p.stock)>0).length===0
+          ? <div className="panel"><Empty text="Nenhum produto disponível no estoque para o catálogo."/></div>
+          : <div className="catalog-grid">{products.filter(p=>Number(p.stock)>0).slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR")).map(p=>
+              <article className="catalog-card" key={p.id}>
+                {p.image_url
+                  ? <img className="catalog-image" src={p.image_url} alt={p.name}/>
+                  : <div className="catalog-image catalog-placeholder"><Package size={30}/><span>NETO STORE</span></div>}
+                <div className="catalog-card-info">
+                  <h3>{p.name}</h3>
+                  {p.sku && <small>Código: {p.sku}</small>}
+                  <strong>{money(p.price)}</strong>
+                  <span className="catalog-available">Disponível</span>
+                </div>
+              </article>
+            )}</div>}
+        <p className="catalog-note">Para salvar em PDF, escolha “Salvar como PDF” na janela de impressão.</p>
+      </section>}
+
+      {tab==="sales" && <section className="content"><div className="section-head"><div><h1>Vendas</h1><p className="muted">Registre uma venda e atualize o estoque.</p></div></div>
+        <div className="two-col sales-layout"><div className="panel"><div className="panel-head"><div><h3>Registrar venda</h3><p className="muted">A quantidade será descontada do estoque.</p></div></div>
+          <form className="stack" onSubmit={registerSale}><label>Produto<select value={saleProduct} onChange={e=>setSaleProduct(e.target.value)} required><option value="">Selecione um produto</option>{products.map(p=><option key={p.id} value={p.id}>{p.name} — {p.stock} un. disponíveis</option>)}</select></label>
+            <div className="sale-customer-field"><label>Cliente (opcional)<select value={saleCustomer} onChange={e=>setSaleCustomer(e.target.value)}><option value="">Venda sem cliente identificado</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name} — {c.phone}</option>)}</select></label><button type="button" className="text-btn" onClick={()=>{setCustomerForm({name:"",phone:""});setEditCustomerId(null);setQuickCustomerMode(true);setShowCustomer(true);}}><Plus size={15}/> Cadastrar novo cliente</button></div>
+            {saleProduct && <div className="sale-preview"><span>Preço unitário</span><b>{money(products.find(p=>p.id===saleProduct)?.price)}</b></div>}
+            <label>Quantidade<input type="number" min="1" step="1" value={saleQty} onChange={e=>setSaleQty(e.target.value)} required /></label>
+            <label>Forma de pagamento<select value={salePayment} onChange={e=>setSalePayment(e.target.value)}><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outro</option><option>Crediário</option></select></label>
+            {salePayment==="Crediário" && <><label>Vencimento (opcional)<input type="date" value={creditDueDate} onChange={e=>setCreditDueDate(e.target.value)}/></label><p className="tiny muted">A venda ficará pendente até o cliente realizar os pagamentos. É necessário selecionar o cliente acima.</p></>}
+            {salePayment==="Cartão" && <><label>Maquininha<select value={saleMachine} onChange={e=>setSaleMachine(e.target.value)}><option value="Point">Point</option><option value="Tap">Tap</option></select></label><label>Tipo de cartão<select value={saleCardType} onChange={e=>{setSaleCardType(e.target.value);setSaleInstallments("1");}}><option value="Debito">Débito</option><option value="Credito">Crédito</option></select></label><label>Parcelas<select value={saleInstallments} onChange={e=>setSaleInstallments(e.target.value)}>{(saleCardType==="Debito"?[1]:[1,2,3,4,5]).map(n=><option key={n} value={String(n)}>{n}x</option>)}</select></label><div className="sale-preview"><span>Taxa ({saleFeeRate ?? "não cadastrada"}%)</span><b>{saleFeeRate==null?"Consulte a taxa":money(saleFeeAmount)}</b></div></>}
+            {saleProduct && <div className="sale-preview"><span>{salePayment==="Cartão"?"Valor líquido previsto":"Total da venda"}</span><b>{money(salePayment==="Cartão"?saleNetAmount:saleGross)}</b></div>}
+            <button className="primary full" disabled={saving || products.length===0}><ShoppingCart size={17}/>{saving?"Registrando...":"Confirmar venda"}</button>
+          </form>
+          {showCustomer && quickCustomerMode && <Modal title="Cadastrar cliente" onClose={()=>{setShowCustomer(false);setQuickCustomerMode(false);}}><form className="stack" onSubmit={saveCustomer}><label>Nome<input value={customerForm.name} onChange={e=>setCustomerForm({...customerForm,name:e.target.value})} placeholder="Nome do cliente" required/></label><label>Telefone / WhatsApp<input type="tel" value={customerForm.phone} onChange={e=>setCustomerForm({...customerForm,phone:e.target.value})} placeholder="(00) 00000-0000" required/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>{setShowCustomer(false);setQuickCustomerMode(false);}}>Cancelar</button><button className="primary" disabled={saving}>{saving ? "Salvando..." : "Salvar e selecionar"}</button></div></form></Modal>}
+        </div><div className="panel"><h3>Histórico de vendas</h3><p className="muted">Registros mais recentes</p>
+          {sales.length===0?<Empty text="Nenhuma venda registrada ainda."/>:sales.map(s=><div className="history-row" key={s.id}><div><b>{money(s.total)}</b><small>{dateLabel(s.created_at)} · {onlineOrders.some(order=>order.sale_id===s.id)?"Venda loja online":s.payment_method}{s.payment_method==="Cartão" && s.net_amount!=null ? " · Líquido: "+money(s.net_amount) : ""}</small></div><span className="pill">{s.sale_items?.length||1} item(ns)</span><button type="button" className="secondary small-action" disabled={saving} onClick={()=>openEditSale(s)}>Editar</button><button type="button" className="icon-btn danger" title="Excluir venda e devolver itens ao estoque" aria-label="Excluir venda" disabled={saving} onClick={()=>deleteSale(s)}><Trash2 size={17}/></button></div>)}
+        </div></div>
+      </section>}
+
+      {tab==="receivables" && <section className="content"><div className="section-head"><div><h1>Contas a receber</h1><p className="muted">Acompanhe vendas no crediário e registre pagamentos totais ou parciais.</p></div></div><div className="stat-grid"><Stat icon={HandCoins} label="Em aberto" value={money(creditSales.reduce((a,s)=>a+creditBalance(s),0))} hint="Saldo total dos clientes"/><Stat icon={TrendingUp} label="Recebido neste mês" value={money(creditReceivedThisMonth)} hint="Pagamentos do crediário"/><Stat icon={ClipboardList} label="Vendas no crediário" value={creditSales.length} hint="Registros realizados"/></div><div className="panel"><h3>Vendas a prazo</h3>{creditSales.length===0?<Empty text="Nenhuma venda no crediário ainda."/>:creditSales.map(s=>{const paid=Number(creditPaidBySale[s.id]||0), balance=creditBalance(s);return <div className="history-row" key={s.id}><div><b>{s.customer_name||"Cliente"} · {money(balance)} em aberto</b><small>Venda {dateLabel(s.created_at)} · Total {money(s.total)} · Recebido {money(paid)}{s.credit_due_date?" · Vence "+dateLabel(s.credit_due_date):""}</small></div><span className="pill">{balance<=0?"Quitado":paid>0?"Parcial":"Pendente"}</span>{balance>0&&<button className="primary small-action" type="button" onClick={()=>{setCreditPaymentSale(s);setCreditPaymentForm({...creditPaymentForm,amount:balance.toFixed(2)});}}>Receber</button>}</div>})}</div>{creditPaymentSale&&<Modal title="Registrar recebimento" onClose={()=>setCreditPaymentSale(null)}><form className="stack" onSubmit={saveCreditPayment}><p className="muted">{creditPaymentSale.customer_name||"Cliente"} · Saldo: {money(creditBalance(creditPaymentSale))}</p><label>Valor recebido<input type="number" min="0.01" step="0.01" max={creditBalance(creditPaymentSale)} value={creditPaymentForm.amount} onChange={e=>setCreditPaymentForm({...creditPaymentForm,amount:e.target.value})} required/></label><label>Forma de recebimento<select value={creditPaymentForm.payment_method} onChange={e=>setCreditPaymentForm({...creditPaymentForm,payment_method:e.target.value})}><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Outro</option></select></label><label>Data do recebimento<input type="date" value={creditPaymentForm.received_at} onChange={e=>setCreditPaymentForm({...creditPaymentForm,received_at:e.target.value})} required/></label><label>Observação (opcional)<input value={creditPaymentForm.notes} onChange={e=>setCreditPaymentForm({...creditPaymentForm,notes:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setCreditPaymentSale(null)}>Cancelar</button><button className="primary" disabled={saving}>Salvar recebimento</button></div></form></Modal>}</section>}
+
+      {tab==="sales-history" && <section className="content"><div className="section-head"><div><h1>Vendas realizadas</h1><p className="muted">Histórico das vendas registradas na Neto Store.</p></div><button className="primary" onClick={()=>navigate("sales")}><Plus size={17}/> Nova venda</button></div><div className="panel"><h3>Histórico de vendas</h3><p className="muted">Registros mais recentes</p>{sales.length===0?<Empty text="Nenhuma venda registrada ainda."/>:sales.map(s=>{const onlineOrder=onlineOrders.find(order=>order.sale_id===s.id);return <div className="history-row" key={s.id} role="button" tabIndex={0} style={{cursor:"pointer"}} onClick={()=>openSaleDetails(s)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openSaleDetails(s);}}}><div><b>{money(s.total)}</b><small>{dateLabel(s.created_at)} · {onlineOrder?"Venda loja online":s.payment_method}{s.customer_name ? " · "+s.customer_name : ""}{onlineOrder&&s.customer_phone ? " · "+s.customer_phone : ""}{s.payment_method==="Cartão" && s.net_amount!=null ? " · Líquido: "+money(s.net_amount) : ""}</small></div><span className="pill">{s.sale_items?.length||1} item(ns)</span><button type="button" className="secondary small-action" disabled={saving} onClick={e=>{e.stopPropagation();openEditSale(s);}}>Editar</button><button type="button" className="icon-btn danger" title="Excluir venda e devolver itens ao estoque" aria-label="Excluir venda" disabled={saving} onClick={e=>{e.stopPropagation();deleteSale(s);}}><Trash2 size={17}/></button></div>})}</div></section>}
+
+      {tab==="online-orders" && <section className="content">
+        <div className="section-head"><div><h1>Pedidos online</h1><p className="muted">Veja quem comprou na loja e entre em contato para combinar a entrega.</p></div><button type="button" className="secondary" onClick={async()=>{await refreshData();setNotice("Dados da gestão atualizados.");}}><RefreshCw size={16}/> Atualizar</button></div>
+        <div className="panel"><h3>Compras aprovadas</h3><p className="muted">Os pedidos aparecem aqui depois que o pagamento é confirmado.</p>
+          {onlineOrders.length===0?<Empty text="Nenhum pedido online aprovado ainda."/>:onlineOrders.map(order=>{
+            const digits=String(order.customer_phone||"").replace(/\D/g,"");
+            const whatsapp=digits?(digits.startsWith("55")?digits:"55"+digits):"";
+            return <div className="online-order-card" key={order.id}>
+              <div className="online-order-top"><div><b>{order.customer_name}</b><small>{dateLabel(order.created_at)} · Pedido pago</small></div><strong>{money(order.total)}</strong></div>
+              <div className="online-order-contact"><span><Contact size={15}/>{order.customer_phone||"Telefone não informado"}</span><span>{order.customer_email}</span></div>
+              <div className="online-order-items">{(order.web_order_items||[]).map((item,index)=><span key={index}>{item.quantity}x {item.product_name}</span>)}</div>
+              <div className="online-order-actions">{whatsapp&&<a className="primary online-order-whatsapp" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">Conversar pelo WhatsApp</a>}{order.customer_email&&<a className="secondary online-order-email" href={`mailto:${order.customer_email}`}>Enviar e-mail</a>}</div>
+            </div>;
+          })}
+        </div>
+      </section>}
+
+      {tab==="finance" && <section className="content"><div className="section-head"><div><h1>Financeiro</h1><p className="muted">Vendas, entradas, saídas e controle do dinheiro da loja.</p></div></div>
+        <div className="stat-grid"><Stat icon={TrendingUp} label="Total líquido do mês" value={money(revenue)} hint="Vendas após descontos das taxas"/><Stat icon={ShoppingCart} label="Vendas no mês" value={monthSales.length} hint="Quantidade de pedidos"/><Stat icon={Wallet} label="Entradas manuais" value={money(financialMovements.filter(m=>m.movement_type==="entrada" && new Date(m.movement_date+"T12:00:00").getMonth()===new Date().getMonth()).reduce((a,m)=>a+Number(m.amount),0))} hint="Outros recebimentos"/><Stat icon={Boxes} label="Saídas manuais" value={money(financialMovements.filter(m=>m.movement_type==="saida" && new Date(m.movement_date+"T12:00:00").getMonth()===new Date().getMonth()).reduce((a,m)=>a+Number(m.amount),0))} hint="Despesas e retiradas"/></div>
+        <div className="panel">
+          <div className="panel-head"><div><h3>Conta Mercado Pago</h3><p className="muted">Importe recebimentos, taxas, estornos, ajustes e saques da sua conta.</p></div></div>
+          <div className="form-grid">
+            <label>Data inicial<input type="date" value={mpStart} onChange={e=>setMpStart(e.target.value)}/></label>
+            <label>Data final<input type="date" value={mpEnd} onChange={e=>setMpEnd(e.target.value)}/></label>
+          </div>
+          <p className="tiny muted">A importação não altera o saldo das vendas da loja. Operações repetidas não serão duplicadas.</p>
+          <div className="modal-actions">
+            <button type="button" className="primary" disabled={mpBusy||!mpStart||!mpEnd||mpStart>mpEnd} onClick={()=>runMercadoPagoImport("start")}>{mpBusy?"Solicitando...":"Importar período"}</button>
+            <button type="button" className="secondary" disabled={mpBusy} onClick={()=>runMercadoPagoImport("status")}>{mpBusy?"Consultando...":"Consultar / importar relatórios"}</button>
+          </div>
+          {mpMovements.length>0 && <div className="category-list"><b>Movimentações importadas</b>{mpMovements.map(item=><div className="history-row" key={item.id}>
+            <div className="grow">
+              <b style={{color:item.movement_type==="entrada"?"#a6ff76":"#ff9b91"}}>{item.movement_type==="entrada"?"+ ":"− "}{money(item.net_amount)}</b>
+              <small>{item.movement_date?dateLabel(item.movement_date):"Data não informada"} · {item.operation_type||item.report_type} · {item.payment_method||"—"}{item.counterpart?" · "+item.counterpart:""}</small>
+              <input aria-label="Categoria da movimentação" value={item.category||""} onChange={e=>setMpMovements(list=>list.map(x=>x.id===item.id?{...x,category:e.target.value}:x))} placeholder="Categoria"/>
+              <input aria-label="Descrição da movimentação" value={item.description||""} onChange={e=>setMpMovements(list=>list.map(x=>x.id===item.id?{...x,description:e.target.value}:x))} placeholder="Descrição"/>
+              <button type="button" className="secondary small-action" onClick={()=>saveMercadoPagoMovement(item)}>Salvar classificação</button>
+            </div>
+          </div>)}</div>}
+        </div>
+        <div className="panel"><div className="panel-head"><div><h3>Minhas categorias</h3><p className="muted">Cadastre categorias próprias para entradas e saídas.</p></div></div>
+          <form className="stack" onSubmit={saveFinancialCategory}>
+            <label>Tipo de categoria<select value={newCategoryType} onChange={e=>setNewCategoryType(e.target.value)}><option value="saida">Saída</option><option value="entrada">Entrada</option></select></label>
+            <label>Nome da categoria<input value={newCategory} onChange={e=>setNewCategory(e.target.value)} placeholder="Ex.: Compra de action figures" maxLength={60} required/></label>
+            <button className="secondary full" disabled={saving || !newCategory.trim()}><Plus size={16}/> Cadastrar categoria</button>
+          </form>
+          <div className="category-list">{["saida","entrada"].map(type=><div key={type}><b>{type==="saida"?"Categorias de saída":"Categorias de entrada"}</b>{financialCategories.filter(c=>c.category_type===type).map(c=><div className="history-row" key={c.id}><span>{c.name}</span><button type="button" className="icon-btn danger" title="Excluir categoria" onClick={()=>deleteFinancialCategory(c)}><Trash2 size={15}/></button></div>)}</div>)}</div>
+        </div>
+        <div className="panel"><div className="panel-head"><div><h3>Nova movimentação</h3><p className="muted">Registre compras, Pix enviados, retiradas ou outros recebimentos.</p></div></div>
+          <form className="stack" onSubmit={saveMovement}>
+            <label>Tipo<select value={movementForm.movement_type} onChange={e=>{const type=e.target.value;const first=financialCategories.find(c=>c.category_type===type);setMovementForm({...movementForm,movement_type:type,category:first?.name||""});}}><option value="saida">Saída de dinheiro</option><option value="entrada">Entrada de dinheiro</option></select></label>
+            <label>Valor (R$)<input type="number" min="0.01" step="0.01" value={movementForm.amount} onChange={e=>setMovementForm({...movementForm,amount:e.target.value})} placeholder="0,00" required/></label>
+            <label>Categoria<select value={movementForm.category} onChange={e=>setMovementForm({...movementForm,category:e.target.value})} required>{financialCategories.filter(c=>c.category_type===movementForm.movement_type).map(c=><option key={c.id} value={c.name}>{c.name}</option>)}</select></label>
+            <label>Descrição<input value={movementForm.description} onChange={e=>setMovementForm({...movementForm,description:e.target.value})} placeholder="Ex.: compra de carrinhos para revenda" required/></label>
+            <label>Para quem? / De quem? (opcional)<input value={movementForm.recipient} onChange={e=>setMovementForm({...movementForm,recipient:e.target.value})} placeholder="Nome da pessoa ou fornecedor"/></label>
+            <label>Forma de pagamento<select value={movementForm.payment_method} onChange={e=>setMovementForm({...movementForm,payment_method:e.target.value})}><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Transferência</option><option>Outro</option></select></label>
+            <label>Data<input type="date" value={movementForm.movement_date} onChange={e=>setMovementForm({...movementForm,movement_date:e.target.value})} required/></label>
+            <button className="primary full" disabled={saving}><Plus size={16}/>{saving?"Salvando...":"Salvar movimentação"}</button>
+          </form>
+        </div>
+        <div className="panel"><h3>Movimentações recentes</h3><p className="muted">Últimos lançamentos manuais</p>{financialMovements.length===0?<Empty text="Nenhuma movimentação registrada ainda."/>:financialMovements.map(m=><div className="history-row" key={m.id}><div><b style={{color:m.movement_type==="entrada"?"#a6ff76":"#ff9b91"}}>{m.movement_type==="entrada"?"+ ":"− "}{money(m.amount)}</b><small>{m.movement_date.split("-").reverse().join("/")} · {m.category} · {m.payment_method}{m.recipient?" · "+m.recipient:""}<br/>{m.description}</small></div><button type="button" className="icon-btn danger" title="Excluir movimentação" onClick={()=>deleteMovement(m)}><Trash2 size={16}/></button></div>)}</div>
+        <div className="panel"><h3>Vendas por forma de pagamento</h3>{["Pix","Dinheiro","Cartão","Venda loja online","Outro"].map(method=>{const total=monthSales.filter(s=>method==="Venda loja online"?onlineOrders.some(order=>order.sale_id===s.id):s.payment_method===method&&!onlineOrders.some(order=>order.sale_id===s.id)).reduce((a,s)=>a+saleNet(s),0);return <div className="payment-row" key={method}><span>{method}</span><b>{money(total)}</b></div>})}</div>
+        <p className="tiny muted">Transferências entre suas próprias contas não devem ser lançadas como despesas. Taxas de cartão e conciliação Mercado Pago serão adicionadas na próxima etapa.</p>
+      </section>}
+
+      {tab==="reports" && <section className="content"><div className="section-head"><div><h1>Relatórios</h1><p className="muted">Resumo dos dados disponíveis.</p></div></div>
+        <div className="panel"><h3>Desempenho dos produtos</h3><p className="muted">Margem bruta estimada por unidade, com base nos valores cadastrados.</p>
+          {products.length===0?<Empty text="Cadastre produtos para gerar o relatório."/>:products.slice().sort((a,b)=>(b.price-b.cost)-(a.price-a.cost)).map(p=><div className="report-row" key={p.id}><div className="grow"><b>{p.name}</b><small>{p.stock} unidade(s) em estoque</small></div><div className="report-value"><b>{money(Number(p.price)-Number(p.cost))}</b><small>por unidade</small></div></div>)}
+        </div>
+        <div className="panel"><h3>Vendas recentes</h3>{sales.length===0?<Empty text="Nenhuma venda para exibir."/>:sales.map(s=><div className="history-row" key={s.id}><div><b>{money(s.total)}</b><small>{dateLabel(s.created_at)} · {onlineOrders.some(order=>order.sale_id===s.id)?"Venda loja online":s.payment_method}</small></div><span className="muted tiny">#{String(s.id).slice(0,8)}</span></div>)}</div>
+      </section>}
+      {selectedSale && (()=>{const onlineOrder=onlineOrders.find(order=>order.sale_id===selectedSale.id);return <Modal title="Detalhes da venda" onClose={()=>setSelectedSale(null)}><div className="stack"><div className="panel"><h3>Informações do cliente</h3><p><b>{selectedSale.customer_name||"Cliente não identificado"}</b></p><p className="muted">{selectedSale.customer_phone||"Telefone não informado"}</p><p className="muted">{selectedSale.customer_email||"E-mail não informado"}</p></div><div className="panel"><h3>Resumo da compra</h3>{(selectedSale.sale_items||[]).map((item,index)=><div className="history-row" key={item.id||index}><div><b>{item.quantity||1}x {item.products?.name||"Produto"}</b><small>Unitário: {money(item.unit_price)}</small></div><strong>{money(Number(item.unit_price||0)*Number(item.quantity||1))}</strong></div>)}<div className="payment-row"><span>Total</span><b>{money(selectedSale.total)}</b></div><div className="payment-row"><span>Data</span><b>{dateLabel(selectedSale.created_at)}</b></div><div className="payment-row"><span>Forma de pagamento</span><b>{onlineOrder?"Venda loja online":selectedSale.payment_method}</b></div><div className="payment-row"><span>Status do pagamento</span><b>{onlineOrder?.status==="paid"?"Aprovado":onlineOrder?"Pendente":"Registrado"}</b></div></div>{onlineOrder&&<div className="panel"><h3>Confirmação por e-mail</h3><p className="muted">{onlineOrder.confirmation_email_status==="sent"?"Enviado em "+(onlineOrder.confirmation_email_sent_at?new Date(onlineOrder.confirmation_email_sent_at).toLocaleString("pt-BR"):"") : onlineOrder.confirmation_email_status==="sending"?"Envio em andamento":"Ainda não enviado ou envio pendente"}</p><button type="button" className="secondary full" disabled={resendingOrderEmail||!onlineOrder.customer_email} onClick={()=>resendOrderConfirmation(onlineOrder)}>{resendingOrderEmail?"Enviando...":"Reenviar confirmação por e-mail"}</button></div>}<div className="modal-actions"><button type="button" className="secondary" onClick={()=>setSelectedSale(null)}>Fechar</button><button type="button" className="primary" onClick={()=>{setSelectedSale(null);openEditSale(selectedSale);}}>Editar venda</button></div></div></Modal>})()}
+      {editingSale && <Modal title="Editar venda" onClose={()=>setEditingSale(null)}><form className="stack" onSubmit={saveSaleEdit}>
+        <p className="tiny muted">Altere os valores financeiros e os dados do pagamento. Os produtos e o estoque permanecem iguais.</p>{editingSale.customer_name && <div className="panel"><b>Cliente: {editingSale.customer_name}</b>{editingSale.customer_phone && <p className="muted">Telefone: {editingSale.customer_phone}</p>}{editingSale.customer_email && <p className="muted">E-mail: {editingSale.customer_email}</p>}{editingSale.sale_items?.length>0 && <p className="muted">Produtos: {editingSale.sale_items.map(item=>(item.quantity||1)+"x "+(item.products?.name||"Produto")).join(", ")}</p>}{onlineOrders.some(order=>order.sale_id===editingSale.id) && <span className="pill">Venda realizada pela loja online</span>}</div>}
+        <label>Valor bruto da venda (R$)<input type="number" min="0.01" step="0.01" value={saleEditForm.total} onChange={e=>setSaleEditForm({...saleEditForm,total:e.target.value})} required/></label>
+        {onlineOrders.some(order=>order.sale_id===editingSale.id)?<label>Origem do pagamento<input value="Venda loja online" readOnly/></label>:<label>Forma de pagamento<select value={saleEditForm.payment_method} onChange={e=>setSaleEditForm({...saleEditForm,payment_method:e.target.value})}><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outro</option></select></label>}
+        {saleEditForm.payment_method==="Cartão" && <><label>Maquininha<select value={saleEditForm.card_machine} onChange={e=>setSaleEditForm({...saleEditForm,card_machine:e.target.value})}><option>Point</option><option>Tap</option></select></label><label>Tipo<select value={saleEditForm.card_type} onChange={e=>setSaleEditForm({...saleEditForm,card_type:e.target.value})}><option>Débito</option><option>Crédito</option></select></label><label>Parcelas<input type="number" min="1" max="18" step="1" value={saleEditForm.installments} onChange={e=>setSaleEditForm({...saleEditForm,installments:e.target.value})}/></label><label>Taxa (%)<input type="number" min="0" step="0.01" value={saleEditForm.fee_rate} onChange={e=>setSaleEditForm({...saleEditForm,fee_rate:e.target.value})}/></label><label>Taxa descontada (R$)<input type="number" min="0" step="0.01" value={saleEditForm.fee_amount} onChange={e=>setSaleEditForm({...saleEditForm,fee_amount:e.target.value,net_amount:(Number(saleEditForm.total)-Number(e.target.value)).toFixed(2)})}/></label></>}
+        <label>Valor líquido recebido (R$)<input type="number" min="0" step="0.01" value={saleEditForm.net_amount} onChange={e=>setSaleEditForm({...saleEditForm,net_amount:e.target.value})} required/></label>
+        <div className="modal-actions"><button type="button" className="secondary" onClick={()=>setEditingSale(null)}>Cancelar</button><button className="primary" disabled={saving}>{saving?"Salvando...":"Salvar alterações"}</button></div>
+      </form></Modal>}
+      <footer>NETO STORE GESTÃO <span>·</span> Controle simples, loja organizada.</footer>
+    </main>
+  </div>;
+}
+
+function Stat({icon:Icon,label,value,hint,warn,onClick}) { const content=<><div className={`stat-icon ${warn?"warning":""}`}><Icon size={19}/></div><p>{label}</p><strong>{value}</strong><small>{hint}</small></>; return onClick ? <button type="button" className="stat-card stat-card-clickable" onClick={onClick} aria-label={`${label}. Abrir detalhes`}>{content}</button> : <div className="stat-card">{content}</div>; }
+function Empty({text}) { return <div className="empty"><Package size={22}/><span>{text}</span></div>; }
+function Modal({title,onClose,children}) { return <div className="modal-backdrop" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}><div className="modal"><div className="modal-head"><h3>{title}</h3><button className="icon-btn" onClick={onClose}><X/></button></div>{children}</div></div>; }
+function SetupScreen() { return <div className="login-wrap"><div className="login-card setup-card"><img className="brand-logo login-logo" src="/71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store" /><p className="eyebrow">PRIMEIRA CONFIGURAÇÃO</p><h1>Neto Store <span>Gestão</span></h1><p className="muted">O projeto está pronto para conectar ao banco de dados online.</p><ol><li>Crie um projeto gratuito no Supabase.</li><li>Execute o arquivo <b>supabase/schema.sql</b> no SQL Editor.</li><li>Crie seu usuário em Authentication → Users.</li><li>Copie a URL e a chave anon para um arquivo <b>.env</b>, seguindo o exemplo abaixo.</li></ol><pre>VITE_SUPABASE_URL=...{"\n"}VITE_SUPABASE_ANON_KEY=...</pre><p className="tiny muted">Depois, reinicie o servidor com <code>npm run dev</code>. Nunca coloque a chave service_role no aplicativo.</p></div></div>; }          <form className="stack" onSubmit={registerSale}>
+            <label>Adicionar produto<select value={saleProduct} onChange={e=>setSaleProduct(e.target.value)}><option value="">Selecione um produto</option>{products.map(p=><option key={p.id} value={p.id}>{p.name} — {p.stock} un. disponíveis · {money(p.promo_price||p.price)}</option>)}</select></label>
+            <label>Quantidade<input type="number" min="1" step="1" value={saleQty} onChange={e=>setSaleQty(e.target.value)}/></label>
+            <button type="button" className="secondary full" onClick={addSaleItem} disabled={!saleProduct}><Plus size={16}/> Adicionar ao carrinho</button>
+            {saleCart.length>0&&<div className="panel"><h3>Produtos desta venda</h3>{saleCart.map(item=><div className="history-row" key={item.product_id}><div><b>{item.name}</b><small>{item.quantity} × {money(item.unit_price)}</small></div><strong>{money(item.quantity*item.unit_price)}</strong><button type="button" className="icon-btn danger" onClick={()=>setSaleCart(cart=>cart.filter(x=>x.product_id!==item.product_id))} aria-label="Remover item"><Trash2 size={16}/></button></div>)}</div>}
+            <div className="sale-customer-field"><label>Cliente (opcional)<select value={saleCustomer} onChange={e=>setSaleCustomer(e.target.value)}><option value="">Venda sem cliente identificado</option>{customers.map(c=><option key={c.id} value={c.id}>{c.name} — {c.phone}</option>)}</select></label><button type="button" className="text-btn" onClick={()=>{setCustomerForm({name:"",phone:""});setEditCustomerId(null);setQuickCustomerMode(true);setShowCustomer(true);}}><Plus size={15}/> Cadastrar novo cliente</button></div>
+            <label>Desconto manual<select value={saleDiscountMode} onChange={e=>setSaleDiscountMode(e.target.value)}><option value="fixed">Valor em R$</option><option value="percent">Percentual (%)</option></select><input type="number" min="0" step="0.01" value={saleManualDiscount} onChange={e=>setSaleManualDiscount(e.target.value)} placeholder="0,00"/></label>
+            <label>Cupom de desconto<input value={saleCouponCode} onChange={e=>setSaleCouponCode(e.target.value.toUpperCase())} placeholder="Ex.: NATAL10"/></label>
+            {saleCouponCode&&<p className="tiny muted">{activeCoupon?("Cupom localizado: "+(activeCoupon.discount_type==="percent"?activeCoupon.value+"%":money(activeCoupon.value))+" de desconto. As regras serão conferidas ao finalizar."):"Cupom será validado no momento de confirmar a venda."}</p>}
+            <div className="sale-preview"><span>Subtotal</span><b>{money(saleCartSubtotal)}</b></div><div className="sale-preview"><span>Desconto manual</span><b>− {money(saleManualAmount)}</b></div><div className="sale-preview"><span>Desconto cupom estimado</span><b>− {money(couponAmount)}</b></div><div className="sale-preview"><span>Total final</span><b>{money(saleGross)}</b></div>
+            <label>Forma de pagamento<select value={salePayment} onChange={e=>setSalePayment(e.target.value)}><option>Pix</option><option>Dinheiro</option><option>Cartão</option><option>Outro</option><option>Crediário</option></select></label>
+            {salePayment==="Crediário"&&<><label>Vencimento (opcional)<input type="date" value={creditDueDate} onChange={e=>setCreditDueDate(e.target.value)}/></label><p className="tiny muted">A venda ficará pendente até o cliente realizar os pagamentos. É necessário selecionar o cliente acima.</p></>}
+            {salePayment==="Cartão"&&<><label>Maquininha<select value={saleMachine} onChange={e=>setSaleMachine(e.target.value)}><option value="Point">Point</option><option value="Tap">Tap</option></select></label><label>Tipo de cartão<select value={saleCardType} onChange={e=>{setSaleCardType(e.target.value);setSaleInstallments("1");}}><option value="Debito">Débito</option><option value="Credito">Crédito</option></select></label><label>Parcelas<select value={saleInstallments} onChange={e=>setSaleInstallments(e.target.value)}>{(saleCardType==="Debito"?[1]:[1,2,3,4,5]).map(n=><option key={n} value={String(n)}>{n}x</option>)}</select></label><div className="sale-preview"><span>Taxa ({saleFeeRate??"não cadastrada"}%)</span><b>{saleFeeRate==null?"Consulte a taxa":money(saleFeeAmount)}</b></div></>}
+            <button className="primary full" disabled={saving||saleCart.length===0}><ShoppingCart size={17}/>{saving?"Registrando...":"Confirmar venda"}</button>
           </form>
         </Modal>}
         {showProduct && <Modal
