@@ -483,3 +483,12 @@ body.light-theme .announcement.christmasAnnouncement{background:#17442b!importan
 .storeHeader .cartbtn .bag{font-size:12px!important}.storeHeader .cartbtn b{font-size:10px!important}
 @media(max-width:650px){.storeHeader{height:76px!important;padding:0 16px!important}.storeHeader .brandCentered .logo{width:68px!important;height:68px!important}.storeHeader .headerActions{gap:12px!important}.storeHeader .headerSearch{width:25px!important;font-size:25px!important}.storeHeader .adminAccess{width:25px!important;flex-basis:25px!important}.storeHeader .adminAccess svg{width:23px!important;height:23px!important}.storeHeader .cartbtn{height:40px!important;max-height:40px!important;padding:0 12px!important;font-size:9px!important;letter-spacing:.7px!important}}
 @media(max-width:390px){.storeHeader{padding:0 10px!important}.storeHeader .headerActions{gap:8px!important}.storeHeader .brandCentered .logo{width:60px!important;height:60px!important}.storeHeader .cartbtn{padding:0 9px!important;font-size:8px!important;letter-spacing:.4px!important}.storeHeader>.menu{flex-basis:27px!important;width:27px!important}}
+
+
+/* Header fix: use logo natural proportions, remove the added circular frame, keep compact single-row alignment */
+.storeHeader .brandCentered .logo{width:112px!important;height:58px!important;max-width:112px!important;max-height:58px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;padding:0!important}
+.storeHeader .brandCentered .logo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important}
+.storeHeader .headerActions{gap:clamp(7px,1.5vw,14px)!important}
+.storeHeader .cartbtn{font-size:9px!important;letter-spacing:.6px!important;padding:0 12px!important}
+@media(max-width:650px){.storeHeader .brandCentered .logo{width:96px!important;height:52px!important;max-width:96px!important;max-height:52px!important}.storeHeader .headerActions{gap:8px!important}.storeHeader .cartbtn{padding:0 10px!important}}
+@media(max-width:390px){.storeHeader .brandCentered .logo{width:82px!important;height:46px!important;max-width:82px!important;max-height:46px!important}.storeHeader .headerActions{gap:6px!important}}
