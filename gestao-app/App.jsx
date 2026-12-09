@@ -515,39 +515,24 @@ async function registerStockEntry(e) {
   const saleNetAmount = saleGross - saleFeeAmount;
 
   async function registerSale(e) {
-    e.preventDefault();
-    const product = products.find(p => p.id === saleProduct);
-    const qty = Number(saleQty);
-    if (!product || !Number.isInteger(qty) || qty < 1) return setNotice("Selecione um produto e uma quantidade válida.");
-    if (qty > product.stock) return setNotice("Estoque insuficiente para essa venda.");
-    if (salePayment === "Cartão" && saleFeeRate == null) return setNotice("Não há taxa cadastrada para essa combinação de maquininha e parcelas. Escolha outra opção ou ajuste a taxa na edição da venda.");
-    if (salePayment === "Crediário" && !saleCustomer) return setNotice("Selecione um cliente para registrar a venda no crediário.");
-    setSaving(true);
-    const { data, error } = await supabase.rpc("register_sale", {
-      p_product_id: product.id, p_quantity: qty, p_payment_method: salePayment, p_customer_id: saleCustomer || null
-    });
-    if (error) { setSaving(false); return setNotice("Não foi possível registrar a venda: " + error.message); }
-    let registeredSaleId = typeof data === "string" ? data : data?.id || data?.sale_id || null;
-    if (salePayment === "Crediário" && creditDueDate && registeredSaleId) {
-      const { error: dueError } = await supabase.from("sales").update({ credit_due_date:creditDueDate }).eq("id",registeredSaleId);
-      if (dueError) { setSaving(false); setNotice("Venda registrada, mas não foi possível salvar o vencimento: "+dueError.message); await refreshData(); return; }
-    }
-    if (salePayment === "Cartão") {
-      let saleId = typeof data === "string" ? data : data?.id || data?.sale_id || null;
-      if (!saleId) {
-        const { data: recent } = await supabase.from("sales").select("id").eq("user_id", session.user.id).eq("total", saleGross).order("created_at", {ascending:false}).limit(1).maybeSingle();
-        saleId = recent?.id || null;
-      }
-      if (!saleId) { setSaving(false); setNotice("Venda registrada, mas não consegui localizar o registro para salvar a taxa. Abra a venda no histórico e use Editar para informar os valores."); await refreshData(); return; }
-      const { error: feeError } = await supabase.from("sales").update({ card_machine:saleMachine, card_type:saleCardType==="Credito"?"Crédito":"Débito", installments:Number(saleInstallments), fee_rate:saleFeeRate, fee_amount:saleFeeAmount, net_amount:saleNetAmount }).eq("id",saleId);
-      if (feeError) { setSaving(false); setNotice("Venda registrada, mas houve erro ao salvar a taxa: "+feeError.message); await refreshData(); return; }
-    }
-    setSaving(false);
-    setSaleProduct(""); setSaleQty("1"); setSaleCustomer(""); setSalePayment("Pix"); setSaleInstallments("1"); setCreditDueDate("");
-    setNotice("Venda registrada e estoque atualizado. "+(salePayment==="Cartão"?"Taxa e valor líquido salvos.":""));
-    await refreshData();
+    e.preventDefault(); if(!saleCart.length)return setNotice("Adicione pelo menos um produto à venda.");
+    for(const item of saleCart){const p=products.find(x=>x.id===item.product_id);if(!p||!Number.isInteger(Number(item.quantity))||Number(item.quantity)<1)return setNotice("Confira produtos e quantidades.");if(saleCart.filter(x=>x.product_id===item.product_id).reduce((n,x)=>n+Number(x.quantity),0)>Number(p.stock))return setNotice("Estoque insuficiente para "+p.name+".");}
+    if(salePayment==="Cartão"&&saleFeeRate==null)return setNotice("Não há taxa cadastrada para essa combinação de maquininha e parcelas.");if(salePayment==="Crediário"&&!saleCustomer)return setNotice("Selecione um cliente para registrar no crediário.");
+    setSaving(true);const {data,error}=await supabase.rpc("register_sale_multi",{p_items:saleCart.map(x=>({product_id:x.product_id,quantity:Number(x.quantity)})),p_payment_method:salePayment,p_customer_id:saleCustomer||null,p_manual_discount:Number(saleManualDiscount||0),p_manual_discount_mode:saleDiscountMode,p_coupon_code:saleCouponCode.trim().toUpperCase()||null});
+    if(error){setSaving(false);return setNotice("Não foi possível registrar. Execute primeiro o SQL de atualização do módulo de cupons no Supabase. "+error.message);}
+    const saleId=typeof data==="string"?data:data?.id||data?.sale_id||null;
+    if(salePayment==="Crediário"&&creditDueDate&&saleId){const {error:dueError}=await supabase.from("sales").update({credit_due_date:creditDueDate}).eq("id",saleId);if(dueError){setSaving(false);setNotice("Venda registrada, mas vencimento não salvo: "+dueError.message);await refreshData();return;}}
+    if(salePayment==="Cartão"&&saleId){const {error:feeError}=await supabase.from("sales").update({card_machine:saleMachine,card_type:saleCardType==="Credito"?"Crédito":"Débito",installments:Number(saleInstallments),fee_rate:saleFeeRate,fee_amount:saleFeeAmount,net_amount:Number(data?.total||saleGross)-Number(saleFeeAmount||0)}).eq("id",saleId);if(feeError){setSaving(false);setNotice("Venda registrada, mas houve erro ao salvar taxa: "+feeError.message);await refreshData();return;}}
+    setSaving(false);setSaleProduct("");setSaleCart([]);setSaleQty("1");setSaleCustomer("");setSalePayment("Pix");setSaleInstallments("1");setCreditDueDate("");setSaleManualDiscount("0");setSaleCouponCode("");setNotice("Venda com vários produtos registrada e estoque atualizado.");await refreshData();
   }
-
+  function addSaleItem(){const p=products.find(x=>x.id===saleProduct),q=Number(saleQty);if(!p||!Number.isInteger(q)||q<1)return setNotice("Selecione produto e quantidade válida.");const old=saleCart.find(x=>x.product_id===p.id),total=q+Number(old?.quantity||0);if(total>Number(p.stock))return setNotice("Estoque insuficiente para "+p.name+".");setSaleCart(c=>old?c.map(x=>x.product_id===p.id?{...x,quantity:total}:x):[...c,{product_id:p.id,quantity:q,unit_price:Number(p.promo_price||p.price),name:p.name}]);setSaleProduct("");setSaleQty("1");}
+  const saleCartSubtotal=saleCart.reduce((n,x)=>n+Number(x.unit_price)*Number(x.quantity),0);
+  const saleManualAmount=saleDiscountMode==="percent"?saleCartSubtotal*Math.min(100,Math.max(0,Number(saleManualDiscount)||0))/100:Math.min(saleCartSubtotal,Math.max(0,Number(saleManualDiscount)||0));
+  const activeCoupon=coupons.find(c=>c.code.toUpperCase()===saleCouponCode.trim().toUpperCase()&&c.active);
+  const couponAmount=activeCoupon?(activeCoupon.discount_type==="percent"?Math.min(saleCartSubtotal-saleManualAmount,Math.max(0,saleCartSubtotal-saleManualAmount)*Number(activeCoupon.value)/100):Math.min(saleCartSubtotal-saleManualAmount,Number(activeCoupon.value))):0;
+  const saleGross=Math.max(0,saleCartSubtotal-saleManualAmount-couponAmount);
+  async function saveCoupon(e){e.preventDefault();const code=couponForm.code.trim().toUpperCase(),value=Number(couponForm.value);if(!code||value<=0||(couponForm.discount_type==="percent"&&value>100))return setNotice("Informe código e desconto válido.");setSaving(true);const payload={...couponForm,code,value,min_purchase:Number(couponForm.min_purchase||0),max_uses:couponForm.max_uses===""?null:Number(couponForm.max_uses),starts_at:couponForm.starts_at||null,ends_at:couponForm.ends_at||null,owner_id:member?.owner_id||session.user.id};const result=editingCouponId?await supabase.from("discount_coupons").update(payload).eq("id",editingCouponId):await supabase.from("discount_coupons").insert(payload);setSaving(false);if(result.error)return setNotice("Erro ao salvar cupom: "+result.error.message);setCouponForm({code:"",discount_type:"percent",value:"10",min_purchase:"0",starts_at:"",ends_at:"",max_uses:"",active:true});setEditingCouponId(null);setNotice("Cupom salvo.");await refreshData();}
+  async function toggleCoupon(c){const {error}=await supabase.from("discount_coupons").update({active:!c.active}).eq("id",c.id);if(error)return setNotice("Não foi possível alterar cupom: "+error.message);await refreshData();}
   const filteredProducts = products.filter(p => `${p.name} ${p.sku || ""}`.toLowerCase().includes(query.toLowerCase()));
   const monthSales = sales.filter(s => new Date(s.created_at).getMonth() === new Date().getMonth() && new Date(s.created_at).getFullYear() === new Date().getFullYear());
   const saleNet = s => {
