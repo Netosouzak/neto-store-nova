@@ -1,133 +1,22 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#050505"/><title>Neto Store | Tecnologia, Games & Estilo</title><meta name="description" content="Neto Store: tecnologia, acessórios, games e novidades."><link rel="stylesheet" href="style.css?v=header-compact-reference-final-20261209"/><style id="neto-header-reference">
-.announcement.christmasAnnouncement{background:#073b08!important;color:#f2f2f2!important;border-bottom:1px solid #176b13!important;padding:8px 7px!important;font-size:clamp(9px,1.5vw,13px)!important;letter-spacing:.7px!important;white-space:nowrap!important;overflow:hidden!important}
-.storeHeader{height:108px!important;min-height:108px!important;max-height:108px!important;background:#020402!important;border-bottom:1px solid #182018!important;overflow:hidden!important}
-.storeHeader:before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:15px!important;background:#b8ff00!important;clip-path:polygon(0 45%,23% 45%,25% 0,28% 0,30% 45%,70% 45%,72% 0,75% 0,77% 45%,100% 45%,100% 70%,76% 70%,73% 100%,27% 100%,24% 70%,0 70%)!important;opacity:.95!important;z-index:0!important}
-.storeHeader:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 83%,78% 83%,75% 100%,25% 100%,22% 83%,0 83%)!important;z-index:0!important}
-.storeHeader>.menu,.storeHeader .headerActions{z-index:4!important}
-.storeHeader img.headerCenterLogo{width:98px!important;height:98px!important;max-width:98px!important;max-height:98px!important;z-index:4!important}
-.quickSearchBar{padding:12px 3.5% 12px!important;background:#020402!important;gap:10px!important;border-bottom:1px solid #1b251b!important}
-.quickSearchFake{height:54px!important;min-height:54px!important;max-height:54px!important;border-radius:12px!important;background:#f2f2f2!important;padding:0 16px!important}
-.quickSearchFake .searchPlaceholder{font-size:clamp(16px,2.5vw,21px)!important}
-.quickSearchFake .searchIcon{width:22px!important;height:22px!important}
-.deliveryPrompt{font-size:14px!important}.deliveryPrompt>span{font-size:21px!important;color:#b8ff00!important}.deliveryPrompt strong,.deliveryPrompt u{font-size:14px!important}.deliveryPrompt b{font-size:24px!important;color:#b8ff00!important}
-@media(max-width:650px){.storeHeader{height:108px!important;min-height:108px!important;max-height:108px!important;grid-template-columns:30px minmax(0,1fr) auto!important}.storeHeader img.headerCenterLogo{width:98px!important;height:98px!important;max-width:98px!important;max-height:98px!important}.storeHeader .headerActions{gap:clamp(7px,2.5vw,12px)!important}.quickSearchBar{padding:12px 3.5% 12px!important}.quickSearchFake{height:54px!important;min-height:54px!important;padding:0 16px!important}.deliveryPrompt,.deliveryPrompt strong,.deliveryPrompt u{font-size:clamp(12px,3.4vw,14px)!important}}
-@media(max-width:390px){.storeHeader img.headerCenterLogo{width:88px!important;height:88px!important;max-width:88px!important;max-height:88px!important}}
+<html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#050505"/><title>Neto Store | Tecnologia, Games & Estilo</title><meta name="description" content="Neto Store: tecnologia, acessórios, games e novidades."><link rel="stylesheet" href="style.css?v=header-clean-20261209-1"/>
 
-/* FINAL MOBILE HEADER CORRECTION — latest rule wins over previous inline styles */
-@media(max-width:650px){
-  body .storeHeader.storeHeader{height:108px!important;min-height:108px!important;max-height:108px!important;position:relative!important;overflow:hidden!important;background:#020402!important;padding:0 12px!important;display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center!important;}
-  body .storeHeader.storeHeader:before,body .storeHeader.storeHeader:after{content:none!important;display:none!important;visibility:hidden!important;}
-  body .storeHeader.storeHeader img.headerCenterLogo{display:block!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:92px!important;height:82px!important;min-width:0!important;min-height:0!important;max-width:92px!important;max-height:82px!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important;z-index:8!important;}
-  body .storeHeader.storeHeader>.menu{position:relative!important;z-index:9!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;}
-  body .storeHeader.storeHeader .headerActions{position:relative!important;z-index:9!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;}
-  body .quickSearchBar.quickSearchBar{padding:12px 3.5% 10px!important;gap:10px!important;background:#020402!important;}
-  body .quickSearchBar.quickSearchBar .quickSearchFake{height:54px!important;min-height:54px!important;max-height:54px!important;border-radius:12px!important;padding:0 16px!important;}
-  body .quickSearchBar.quickSearchBar .quickSearchFake .searchPlaceholder{font-size:clamp(16px,4.5vw,21px)!important;}
-  body .quickSearchBar.quickSearchBar .deliveryPrompt{font-size:14px!important;padding:0 8px!important;}
-}
-@media(max-width:390px){body .storeHeader.storeHeader img.headerCenterLogo{width:84px!important;height:76px!important;max-width:84px!important;max-height:76px!important;}}
-
-/* HEADER MATCH TO REFERENCE — shrink logo and compact search/spacing */
-@media(max-width:650px){
- body .storeHeader.storeHeader{height:108px!important;min-height:108px!important;max-height:108px!important;overflow:hidden!important;}
- body .storeHeader.storeHeader img.headerCenterLogo{width:76px!important;height:76px!important;max-width:76px!important;max-height:76px!important;object-fit:contain!important;}
- body .quickSearchBar.quickSearchBar{padding:10px 3.5% 10px!important;gap:10px!important;}
- body .quickSearchBar.quickSearchFake,body .quickSearchBar .quickSearchFake{height:44px!important;min-height:44px!important;max-height:44px!important;padding:0 14px!important;border-radius:10px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:21px!important;height:21px!important;flex-basis:21px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:17px!important;}
- body .quickSearchBar .deliveryPrompt{font-size:13px!important;gap:7px!important;padding:0 7px!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:13px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:21px!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:24px!important;}
-}
-@media(max-width:390px){body .storeHeader.storeHeader img.headerCenterLogo{width:70px!important;height:70px!important;max-width:70px!important;max-height:70px!important;}}
-
-/* FINAL VISUAL MATCH: compact reference proportions + neon lower edge */
-@media(max-width:650px){
- body .storeHeader.storeHeader{height:70px!important;min-height:70px!important;max-height:70px!important;padding:0 11px!important;overflow:visible!important;border-bottom:0!important;}
- body .storeHeader.storeHeader:before{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;height:15px!important;background:#aaff00!important;clip-path:polygon(0 40%,24% 40%,30% 100%,70% 100%,76% 40%,100% 40%,100% 68%,78% 68%,73% 100%,27% 100%,22% 68%,0 68%)!important;z-index:1!important;}
- body .storeHeader.storeHeader:after{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 80%,78% 80%,73% 100%,27% 100%,22% 80%,0 80%)!important;z-index:2!important;}
- body .storeHeader.storeHeader img.headerCenterLogo{width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;z-index:5!important;}
- body .storeHeader.storeHeader>.menu,body .storeHeader.storeHeader .headerActions{z-index:6!important;}
- body .storeHeader.storeHeader>.menu{font-size:22px!important;}
- body .storeHeader.storeHeader .headerActions{gap:8px!important;}
- body .storeHeader .headerSearch,body .storeHeader .adminAccess{width:24px!important;height:28px!important;flex-basis:24px!important;}
- body .storeHeader .headerSearch svg,body .storeHeader .adminAccess svg{width:23px!important;height:23px!important;}
- body .storeHeader .cartbtn{width:28px!important;min-width:28px!important;height:30px!important;flex-basis:28px!important;}
- body .storeHeader .cartbtn .bagIcon{width:27px!important;height:29px!important;}
- body .storeHeader .cartbtn b{width:15px!important;height:15px!important;font-size:9px!important;right:-4px!important;top:9px!important;}
- body .quickSearchBar.quickSearchBar{padding:8px 3.5% 8px!important;gap:8px!important;}
- body .quickSearchBar .quickSearchFake{height:34px!important;min-height:34px!important;max-height:34px!important;border-radius:8px!important;padding:0 12px!important;gap:10px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:18px!important;height:18px!important;flex-basis:18px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:15px!important;}
- body .quickSearchBar .deliveryPrompt{font-size:12px!important;gap:6px!important;padding:0 6px!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:12px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:18px!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:21px!important;}
-}
-@media(max-width:390px){body .storeHeader.storeHeader img.headerCenterLogo{width:62px!important;height:62px!important;max-width:62px!important;max-height:62px!important;}}
-
-/* TRUE REFERENCE PROPORTIONS — mobile */
-@media(max-width:650px){
- body .storeHeader.storeHeader{height:78px!important;min-height:78px!important;max-height:78px!important;position:relative!important;overflow:visible!important;padding:0 11px!important;border-bottom:0!important;background:#020402!important;}
- body .storeHeader.storeHeader:before{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:17px!important;background:#aaff00!important;clip-path:polygon(0 42%,25% 42%,30% 100%,70% 100%,75% 42%,100% 42%,100% 70%,77% 70%,73% 100%,27% 100%,23% 70%,0 70%)!important;z-index:1!important;}
- body .storeHeader.storeHeader:after{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 80%,77% 80%,73% 100%,27% 100%,23% 80%,0 80%)!important;z-index:2!important;}
- body .storeHeader.storeHeader img.headerCenterLogo{width:74px!important;height:74px!important;max-width:74px!important;max-height:74px!important;object-fit:contain!important;z-index:5!important;border:2px solid #aaff00!important;border-radius:50%!important;padding:2px!important;box-shadow:0 0 5px #7cff00!important;background:#020402!important;}
- body .storeHeader.storeHeader>.menu,body .storeHeader.storeHeader .headerActions{z-index:6!important;}
- body .storeHeader.storeHeader>.menu{font-size:22px!important;}
- body .storeHeader.storeHeader .headerActions{gap:9px!important;}
- body .storeHeader .headerSearch,body .storeHeader .adminAccess{width:24px!important;height:28px!important;flex-basis:24px!important;}
- body .storeHeader .headerSearch svg,body .storeHeader .adminAccess svg{width:23px!important;height:23px!important;stroke:#fff!important;}
- body .storeHeader .cartbtn{width:28px!important;min-width:28px!important;height:30px!important;flex-basis:28px!important;}
- body .storeHeader .cartbtn .bagIcon{width:27px!important;height:29px!important;stroke:#fff!important;}
- body .storeHeader .cartbtn b{width:15px!important;height:15px!important;font-size:9px!important;right:-4px!important;top:9px!important;}
- body .quickSearchBar.quickSearchBar{padding:8px 3.5% 8px!important;gap:8px!important;background:#020402!important;}
- body .quickSearchBar .quickSearchFake{height:36px!important;min-height:36px!important;max-height:36px!important;border-radius:8px!important;padding:0 12px!important;gap:10px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:18px!important;height:18px!important;flex-basis:18px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:15px!important;}
- body .quickSearchBar .deliveryPrompt{font-size:12px!important;gap:6px!important;padding:0 6px!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:12px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:18px!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:21px!important;}
- body .announcement.christmasAnnouncement{font-size:11px!important;letter-spacing:.3px!important;padding:7px 5px!important;}
-}
-@media(max-width:390px){body .storeHeader.storeHeader img.headerCenterLogo{width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;}}
-
-/* MOBILE DEVICE FIX — stronger breakpoint for scaled iPhone browser widths */
-@media(max-width:1300px){
- body .storeHeader.storeHeader{height:78px!important;min-height:78px!important;max-height:78px!important;position:relative!important;overflow:visible!important;padding:0 11px!important;border-bottom:0!important;background:#020402!important;}
- body .storeHeader.storeHeader:before{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:17px!important;background:#aaff00!important;clip-path:polygon(0 42%,25% 42%,30% 100%,70% 100%,75% 42%,100% 42%,100% 70%,77% 70%,73% 100%,27% 100%,23% 70%,0 70%)!important;z-index:1!important;}
- body .storeHeader.storeHeader:after{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 80%,77% 80%,73% 100%,27% 100%,23% 80%,0 80%)!important;z-index:2!important;}
- body .storeHeader.storeHeader>img.headerCenterLogo{width:74px!important;height:74px!important;max-width:74px!important;max-height:74px!important;z-index:5!important;border:2px solid #aaff00!important;border-radius:50%!important;padding:2px!important;box-shadow:0 0 5px #7cff00!important;background:#020402!important;}
- body .storeHeader.storeHeader>.menu,body .storeHeader.storeHeader .headerActions{z-index:6!important;}
- body .storeHeader.storeHeader .headerActions{gap:9px!important;}
- body .quickSearchBar.quickSearchBar{padding:8px 3.5% 8px!important;gap:8px!important;background:#020402!important;}
- body .quickSearchBar .quickSearchFake{height:36px!important;min-height:36px!important;max-height:36px!important;border-radius:8px!important;padding:0 12px!important;gap:10px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:18px!important;height:18px!important;flex-basis:18px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:15px!important;}
- body .quickSearchBar .deliveryPrompt{font-size:12px!important;gap:6px!important;padding:0 6px!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:12px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:18px!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:21px!important;}
-}
-</style>
-<style id="neto-header-compact-reference-final">
-/* Reference screenshot proportions: compact mobile storefront header */
+<style id="neto-header-reference-clean">
+/* Single clean mobile header stylesheet matching the supplied reference */
 @media screen and (max-width:800px){
- body .announcement.christmasAnnouncement{height:14px!important;min-height:14px!important;max-height:14px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;padding:0 5px!important;margin:0!important;font-size:9px!important;line-height:14px!important;letter-spacing:.25px!important;white-space:nowrap!important;overflow:hidden!important;background:#073b08!important;border-bottom:1px solid #176b13!important;}
- body .storeHeader.storeHeader{height:47px!important;min-height:47px!important;max-height:47px!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;align-items:center!important;padding:0 4.5%!important;position:relative!important;overflow:visible!important;background:#020402!important;border:0!important;border-bottom:1px solid #182018!important;}
- body .storeHeader.storeHeader:before{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;height:10px!important;background:#aaff00!important;clip-path:polygon(0 38%,25% 38%,30% 100%,70% 100%,75% 38%,100% 38%,100% 70%,77% 70%,73% 100%,27% 100%,23% 70%,0 70%)!important;z-index:1!important;}
- body .storeHeader.storeHeader:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 79%,77% 79%,73% 100%,27% 100%,23% 79%,0 79%)!important;z-index:2!important;}
- body .storeHeader.storeHeader>img.headerCenterLogo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:46px!important;max-height:46px!important;object-fit:contain!important;object-position:center!important;border:1.5px solid #aaff00!important;border-radius:50%!important;background:#020402!important;box-shadow:0 0 3px #7cff00!important;padding:1px!important;margin:0!important;z-index:8!important;}
- body .storeHeader.storeHeader>.menu{display:block!important;position:relative!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;z-index:9!important;font-size:16px!important;line-height:1!important;padding:0!important;margin:0!important;color:#fff!important;background:transparent!important;border:0!important;}
- body .storeHeader.storeHeader .headerActions{display:flex!important;position:relative!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;align-items:center!important;gap:9px!important;z-index:9!important;margin:0!important;padding:0!important;}
+ body .announcement.christmasAnnouncement{height:14px!important;min-height:14px!important;max-height:14px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;padding:0 4px!important;margin:0!important;font-size:9px!important;line-height:14px!important;letter-spacing:.2px!important;white-space:nowrap!important;overflow:hidden!important;background:#073b08!important;color:#f2f2f2!important;border-bottom:1px solid #176b13!important;}
+ body .storeHeader{height:46px!important;min-height:46px!important;max-height:46px!important;box-sizing:border-box!important;display:grid!important;grid-template-columns:24px minmax(0,1fr) auto!important;align-items:center!important;padding:0 4.5%!important;position:relative!important;overflow:visible!important;background:#020402!important;border:0!important;border-bottom:1px solid #182018!important;}
+ body .storeHeader:before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:-1px!important;height:10px!important;background:#aaff00!important;clip-path:polygon(0 40%,25% 40%,30% 100%,70% 100%,75% 40%,100% 40%,100% 70%,77% 70%,73% 100%,27% 100%,23% 70%,0 70%)!important;z-index:1!important;}
+ body .storeHeader:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:#020402!important;clip-path:polygon(0 0,100% 0,100% 79%,77% 79%,73% 100%,27% 100%,23% 79%,0 79%)!important;z-index:2!important;}
+ body .storeHeader>img.headerCenterLogo{display:block!important;position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:46px!important;height:46px!important;min-width:0!important;min-height:0!important;max-width:46px!important;max-height:46px!important;object-fit:contain!important;border:1.5px solid #aaff00!important;border-radius:50%!important;background:#020402!important;box-shadow:0 0 3px #7cff00!important;padding:1px!important;margin:0!important;z-index:8!important;}
+ body .storeHeader>.menu{display:block!important;position:relative!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;z-index:9!important;font-size:16px!important;line-height:1!important;padding:0!important;margin:0!important;color:#fff!important;background:transparent!important;border:0!important;}
+ body .storeHeader .headerActions{display:flex!important;position:relative!important;grid-column:3!important;grid-row:1!important;justify-self:end!important;align-items:center!important;gap:9px!important;z-index:9!important;margin:0!important;padding:0!important;}
  body .storeHeader .headerSearch,body .storeHeader .adminAccess{display:flex!important;align-items:center!important;justify-content:center!important;width:16px!important;height:19px!important;flex:0 0 16px!important;padding:0!important;margin:0!important;}
  body .storeHeader .headerSearch svg,body .storeHeader .adminAccess svg{display:block!important;width:15px!important;height:15px!important;fill:none!important;stroke:#fff!important;stroke-width:1.8!important;}
  body .storeHeader .cartbtn{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;width:19px!important;min-width:19px!important;height:22px!important;flex:0 0 19px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;font-size:0!important;}
  body .storeHeader .cartbtn .bagIcon{display:block!important;width:19px!important;height:21px!important;fill:none!important;stroke:#fff!important;stroke-width:1.7!important;}
  body .storeHeader .cartbtn b{position:absolute!important;right:-4px!important;top:7px!important;display:grid!important;place-items:center!important;width:10px!important;height:10px!important;border-radius:50%!important;background:#aaff00!important;color:#050505!important;font-size:7px!important;line-height:10px!important;margin:0!important;padding:0!important;}
- body .quickSearchBar.quickSearchBar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;box-sizing:border-box!important;padding:6px 3.5% 5px!important;margin:0!important;background:#020402!important;border-bottom:1px solid #1b251b!important;}
+ body .quickSearchBar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;box-sizing:border-box!important;padding:6px 3.5% 5px!important;margin:0!important;background:#020402!important;border-bottom:1px solid #1b251b!important;}
  body .quickSearchBar .quickSearchFake{display:flex!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;height:22px!important;min-height:22px!important;max-height:22px!important;padding:0 8px!important;border-radius:5px!important;background:#f2f2f2!important;gap:8px!important;margin:0!important;}
  body .quickSearchBar .quickSearchFake .searchIcon{width:13px!important;height:13px!important;flex:0 0 13px!important;stroke:#111!important;fill:none!important;}
  body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:11px!important;line-height:16px!important;color:#777!important;white-space:nowrap!important;}
@@ -136,9 +25,8 @@
  body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:10px!important;line-height:17px!important;}
  body .quickSearchBar .deliveryPrompt b{font-size:18px!important;line-height:17px!important;margin-left:auto!important;color:#aaff00!important;}
 }
-@media screen and (max-width:390px){body .storeHeader.storeHeader .headerActions{gap:7px!important;}body .storeHeader.storeHeader>img.headerCenterLogo{width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important;}body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:10.5px!important;}}
-</style>
-</head><body>
+@media screen and (max-width:390px){body .storeHeader .headerActions{gap:7px!important;}body .storeHeader>img.headerCenterLogo{width:43px!important;height:43px!important;max-width:43px!important;max-height:43px!important;}body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:10.5px!important;}}
+</style></head><body>
 <div class="announcement christmasAnnouncement">🎄 NATAL ATIVADO NA NETO STORE <span>•</span> PRESENTES TECH & GEEK <span>•</span></div>
 <header class="storeHeader"><button class="menu" id="menuToggle" aria-label="Abrir menu">☰</button><img class="headerCenterLogo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store"/><div class="headerActions"><a class="headerSearch" href="#vitrine" aria-label="Buscar produtos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a><a class="adminAccess" href="gestao.html" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.4-4 3.1-6 7-6s6.6 2 7 6"/></svg></a><button class="cartbtn" id="cartToggle" aria-label="Abrir sacola"><svg class="bagIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg><b id="count">0</b></button></div></header><section class="quickSearchBar" aria-label="Busca e entrega"><button class="quickSearchFake" type="button" id="headerSearchFocus"><svg class="searchIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="searchPlaceholder">Busque na Neto Store...</span></button><a class="deliveryPrompt" href="#contato"><span>⌖</span><strong>Enviar para:</strong> <u>Digite o CEP</u> <b>›</b></a></section><nav class="categoryShortcuts" aria-label="Categorias rápidas"><a href="#categorias"><span>🎮</span> Games</a><a href="#vitrine"><span>⌨</span> Periféricos</a><a href="#vitrine"><span>🖥</span> Setup Gamer</a><a href="#vitrine"><span>⚔</span> Action Figures</a><a href="#vitrine"><span>🎧</span> Áudio</a><a href="#categorias"><span>＋</span> Mais</a></nav><section class="topShowcase" aria-label="Explore categorias Neto Store"><div class="showcaseHeading"><span class="pulse"></span><p>ESPECIAL DE NATAL · ENCONTRE SEU PRESENTE</p><small class="showcaseControls"><span>EXPLORE</span><button type="button" class="showcasePrev" aria-label="Categoria anterior">←</button><button type="button" class="showcaseNext" aria-label="Próxima categoria">→</button></small></div><div class="showcaseTrack"><a class="showcaseCard showcaseSetup" href="#vitrine"><img src="assets/D77AEBAC-AB87-49A6-BADE-8BD6F9CB86B0.png" alt="" loading="lazy"><span>01 / SETUP GAMER</span><strong>SEU SETUP.<br><em>SEU ESTILO.</em></strong><b>VER PRODUTOS</b></a><a class="showcaseCard showcaseFigures" href="#vitrine"><img src="./assets/8C6AF609-A584-4321-9700-869707D12CC8.png" alt="" loading="lazy"><span>02 / ACTION FIGURES</span><strong>COLECIONE<br><em>PERSONALIDADE.</em></strong><b>DESCOBRIR</b></a><a class="showcaseCard showcaseAudio" href="#vitrine"><img src="assets/8C615446-FEF8-4211-B1A3-A874BBEC7269.png" alt="" loading="lazy"><span>03 / FONES & CAIXAS BLUETOOTH</span><strong>ÁUDIO QUE<br><em>ACOMPANHA.</em></strong><b>EXPLORAR ÁUDIO</b></a><a class="showcaseCard showcaseCables" href="#vitrine"><img src="assets/3A2924CD-4F9A-491C-B42E-243F0D088C6E.png" alt="" loading="lazy"><span>04 / CABOS & CARREGADORES</span><strong>SEMPRE<br><em>CONECTADO.</em></strong><b>VER ACESSÓRIOS</b></a><a class="showcaseCard showcaseTools" href="#vitrine"><img src="E2EB8F43-BF61-4212-ABD6-404C84075103.png?v=20261124" alt="" loading="lazy"><span>05 / ACHADOS & UTILIDADES</span><strong>PRATICIDADE<br><em>PARA SUA ROTINA.</em></strong><b>EXPLORAR ACHADOS</b></a></div></section>
 <main id="top"><section class="hero heroSignature christmasHero"><div class="heroBg"></div><div class="christmasDecor christmasLeft" aria-hidden="true">✦</div><div class="christmasDecor christmasRight" aria-hidden="true">🎄</div><div class="signatureContent"><p class="signatureEyebrow"><span class="pulse"></span> NETO STORE · ESPECIAL DE NATAL</p><img class="signatureLogo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store"/><h1>MODO <span>NATAL</span><br/><em>ATIVADO</em></h1><p class="signatureLead">Presentes que conectam.<br/><strong>Surpresas que marcam.</strong></p><a class="signatureCta" href="#vitrine">ENCONTRE SEU PRESENTE <b>›</b></a></div></section>
