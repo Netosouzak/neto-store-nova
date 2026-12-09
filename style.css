@@ -314,13 +314,24 @@ header>a.brand{order:1!important}header>a.adminAccess{order:2!important;display:
 /* Promotional price display */
 .oldPrice{display:inline-block!important;color:#888!important;text-decoration:line-through!important;font-size:.78em!important;margin-right:8px!important;font-weight:500!important}.promoPrice{display:inline-block!important;color:var(--lime,#b8ff00)!important;font-weight:900!important}.promoBadge{display:inline-block!important;margin-left:8px!important;padding:3px 7px!important;background:var(--lime,#b8ff00)!important;color:#080808!important;font-size:9px!important;font-weight:900!important;letter-spacing:1px!important;border-radius:2px!important}
 
-/* TEMPORARY BLACK FRIDAY THEME */
-.announcement{background:#d41420!important;color:#fff!important;letter-spacing:2.2px!important;text-transform:uppercase!important}
-.blackFridayStrip{position:relative;overflow:hidden;background:linear-gradient(110deg,#130506 0%,#30070b 48%,#090909 100%);border-top:1px solid #b60e19;border-bottom:1px solid #b60e19;padding:clamp(36px,7vw,84px) 6%;margin:0;color:#fff;min-height:240px}
-.blackFridayStrip:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 22px,#ffffff05 22px 24px);pointer-events:none}
-.bfKicker{font-size:11px;letter-spacing:4px;font-weight:900;color:#ff4652;position:relative}.bfKicker span{padding:0 10px;color:#fff}
-.blackFridayStrip h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,7vw,82px);line-height:.95;font-weight:900;letter-spacing:-1px;margin:18px 0;position:relative}.blackFridayStrip h2 em{font-style:normal;color:#ff2938;text-shadow:0 0 24px #ff293833}
-.blackFridayStrip p{color:#c8c8c8;letter-spacing:.4px;font-size:13px;position:relative}.blackFridayStrip>a{display:inline-flex;margin-top:18px;background:#e31927;color:#fff;padding:14px 24px;font-size:11px;font-weight:900;letter-spacing:2px;border-radius:2px;position:relative;transition:.2s}.blackFridayStrip>a:hover{background:#ff2938;transform:translateY(-2px)}.blackFridayStrip>a span{margin-left:14px}
-.bfDecor{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-10deg);font-family:'Barlow Condensed',sans-serif;font-size:clamp(45px,9vw,120px);line-height:.8;font-weight:900;color:#fff0; -webkit-text-stroke:1px #ff293833;letter-spacing:-3px;pointer-events:none}
-.product .promoBadge,.promoBadge{background:#e31927!important;color:#fff!important}.promoPrice{color:#ff3946!important}.oldPrice{opacity:.8}
-@media(max-width:650px){.blackFridayStrip{padding:38px 22px;min-height:230px}.bfDecor{right:-7%;font-size:64px;opacity:.5}.blackFridayStrip h2{font-size:44px}.blackFridayStrip p{max-width:80%}}
+/* CAMPANHA NATALINA — NETO STORE */
+.christmasAnnouncement{background:#101b10!important;color:#d8e6c8!important;border-bottom:1px solid #29432b!important;letter-spacing:1.4px!important}
+.christmasAnnouncement span{color:#c7a75a!important}
+.christmasStrip{position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#183d25 0%,#0b1710 38%,#050706 78%);border-top:1px solid #31563a;border-bottom:1px solid #31563a;padding:clamp(36px,7vw,84px) 6%;margin:0;color:#fff;min-height:250px}
+.christmasStrip:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 32px,#ffffff04 33px 34px),radial-gradient(circle at 90% 10%,#c7a75a12,transparent 40%);pointer-events:none}
+.christmasKicker{font-size:11px;letter-spacing:4px;font-weight:900;color:#c7a75a;position:relative}
+.christmasKicker span{padding:0 10px;color:#d7e7d1}
+.christmasStrip h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,7vw,82px);line-height:.95;font-weight:900;letter-spacing:-1px;margin:18px 0;position:relative}
+.christmasStrip h2 em{font-style:normal;color:#b8ff00;text-shadow:0 0 24px #b8ff0022}
+.christmasStrip p{color:#c8d0c8;letter-spacing:.4px;font-size:13px;position:relative;max-width:520px}
+.christmasStrip>a{display:inline-flex;margin-top:18px;background:#b8ff00;color:#050505;padding:14px 24px;font-size:11px;font-weight:900;letter-spacing:2px;border-radius:2px;position:relative;transition:.2s}
+.christmasStrip>a:hover{background:#fff;transform:translateY(-2px)}
+.christmasStrip>a span{margin-left:14px}
+.christmasDecor{position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-10deg);font-family:'Barlow Condensed',sans-serif;font-size:clamp(45px,9vw,120px);line-height:.8;font-weight:900;color:#fff0;-webkit-text-stroke:1px #c7a75a45;letter-spacing:-3px;pointer-events:none}
+.christmasLights{position:absolute;right:4%;top:14%;width:210px;height:12px;border-top:1px solid #c7a75a40;transform:rotate(18deg);pointer-events:none}
+.christmasLights:before{content:"✦  ✧  ✦  ✧  ✦  ✧  ✦";position:absolute;top:-12px;left:0;color:#c7a75a;letter-spacing:13px;font-size:12px;text-shadow:0 0 12px #c7a75a50}
+@media(max-width:650px){.christmasStrip{padding:38px 22px;min-height:245px}.christmasDecor{right:-7%;font-size:64px;opacity:.5}.christmasStrip h2{font-size:42px}.christmasStrip p{max-width:82%}.christmasLights{right:-10%;top:8%;opacity:.7}}
+body.light-theme .christmasAnnouncement{background:#e8eee4!important;color:#31563a!important;border-color:#cbd9c5!important}
+body.light-theme .christmasStrip{background:radial-gradient(ellipse at 78% 45%,#e1eedc 0%,#f4f7f1 48%,#fff 80%)!important;color:#111!important;border-color:#c7d9bf!important}
+body.light-theme .christmasStrip p{color:#4b5a4a!important}
+body.light-theme .christmasStrip h2 em{color:#668f1b!important}
