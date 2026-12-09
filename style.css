@@ -314,3 +314,22 @@ header>a.brand{order:1!important}header>a.adminAccess{order:2!important;display:
 /* Promotional price display */
 .oldPrice{display:inline-block!important;color:#888!important;text-decoration:line-through!important;font-size:.78em!important;margin-right:8px!important;font-weight:500!important}.promoPrice{display:inline-block!important;color:var(--lime,#b8ff00)!important;font-weight:900!important}.promoBadge{display:inline-block!important;margin-left:8px!important;padding:3px 7px!important;background:var(--lime,#b8ff00)!important;color:#080808!important;font-size:9px!important;font-weight:900!important;letter-spacing:1px!important;border-radius:2px!important}
 
+
+
+/* TEMA NATALINO NETO STORE — sem faixa extra, preservando o layout original */
+.announcement.christmasAnnouncement{background:linear-gradient(90deg,#092719 0%,#12442b 50%,#092719 100%)!important;color:#f4e7c1!important;border-bottom:1px solid #b99a55!important;position:relative!important;overflow:hidden!important;letter-spacing:1.4px!important}
+.announcement.christmasAnnouncement span{color:#d8b86a!important;padding:0 9px!important}
+.heroSignature{background:radial-gradient(ellipse at 76% 48%,#153d28 0%,#0b0b0b 38%,#050505 72%)!important}
+.heroSignature .heroBg{background:linear-gradient(115deg,#050505 20%,transparent 75%),repeating-linear-gradient(135deg,transparent 0 50px,#d8b86a08 51px 52px)!important}
+.heroSignature h1 span,.signatureEyebrow .pulse{color:#c8a85b!important}
+.signatureEyebrow .pulse{background:#c8a85b!important;box-shadow:0 0 10px #c8a85b!important}
+.signatureCta{border-color:#b99a55!important;color:#e8d8ad!important}
+.signatureCta:hover{background:#b99a55!important;color:#080808!important}
+.ticker{background:linear-gradient(90deg,#092719,#123b27,#092719)!important;border-color:#b99a5540!important}
+.ticker span{color:#d8b86a!important}
+.categoryCard:after{border-color:#b99a5550!important;box-shadow:0 0 0 30px #b99a550a,0 0 0 60px #b99a5505!important}
+.categoryCard .catAction,.productEyebrow,.cardArrow{color:#d8b86a!important}
+.product:hover,.product:focus-visible{border-color:#b99a55!important;box-shadow:0 12px 40px #b99a5512!important}
+.product:before{background:linear-gradient(90deg,#b99a55,#b8ff00)!important}
+.viewBtn.active{border-color:#b99a55!important;color:#d8b86a!important;background:#b99a5510!important}
+body.light-theme .announcement.christmasAnnouncement{background:#17442b!important;color:#f4e7c1!important}
