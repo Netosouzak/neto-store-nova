@@ -96,10 +96,46 @@ body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#7cff00!
 #netoReferenceHeader .nr-slashes{position:absolute;right:3.5%;bottom:100%;display:flex;gap:clamp(10px,1.7vw,26px);height:clamp(35px,4.5vw,69px);align-items:stretch}
 #netoReferenceHeader .nr-slashes i{display:block;width:clamp(22px,3.2vw,49px);background:#7cff00;transform:skew(-38deg)}
 @media(max-width:520px){#netoReferenceHeader .nr-top{grid-template-columns:42px minmax(0,1fr) 75px;padding:0 4%;height:105px}#netoReferenceHeader .nr-corner{height:15px;width:24vw}#netoReferenceHeader .nr-logo{width:clamp(130px,43vw,210px);height:75px}#netoReferenceHeader .nr-actions{gap:10px}#netoReferenceHeader .nr-actions svg{width:28px;height:30px}#netoReferenceHeader .nr-cart-count{right:-12%;top:-14%;width:20px;height:20px;font-size:11px}#netoReferenceHeader .nr-search-row{padding:0 4%}#netoReferenceHeader .nr-search{height:54px;border-radius:12px;padding:0 14px;gap:12px}#netoReferenceHeader .nr-search svg{width:26px;height:26px}#netoReferenceHeader .nr-search span{font-size:18px}#netoReferenceHeader .nr-delivery{min-height:60px;padding:10px 4% 0;gap:9px;font-size:15px}#netoReferenceHeader .nr-pin{width:28px;height:32px}#netoReferenceHeader .nr-bottom-line{height:4px;margin-top:12px}#netoReferenceHeader .nr-slashes{height:27px;gap:8px;right:4%}#netoReferenceHeader .nr-slashes i{width:18px}}
+</style><style id="neto-reference-layout-refinement">
+/* Refinamento de proporções para aproximar o cabeçalho da referência */
+#netoReferenceHeader .nr-top{height:clamp(100px,13vw,195px);min-height:100px;grid-template-columns:minmax(60px,1fr) minmax(220px,2.5fr) minmax(100px,1fr);padding:0 4%;align-items:center}
+#netoReferenceHeader .nr-brand{justify-self:center;display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.5vw,22px);width:100%;min-width:0}
+#netoReferenceHeader .nr-logo{width:clamp(65px,9vw,135px);height:clamp(65px,9vw,135px);flex:0 0 auto;object-fit:contain}
+#netoReferenceHeader .nr-brand-name{display:flex;align-items:baseline;gap:4px;white-space:nowrap;font-family:Arial,sans-serif;font-size:clamp(22px,4.2vw,64px);font-weight:900;font-style:italic;letter-spacing:-2.5px;line-height:1}
+#netoReferenceHeader .nr-brand-name b{color:#f5f5f5}
+#netoReferenceHeader .nr-brand-name em{color:#7cff00;font-style:italic}
+#netoReferenceHeader .nr-search-row{padding:0 3.9%}
+#netoReferenceHeader .nr-search{height:clamp(50px,7.6vw,116px);border-radius:clamp(12px,1.8vw,27px);gap:clamp(12px,2.7vw,41px);padding:0 clamp(16px,2.8vw,43px)}
+#netoReferenceHeader .nr-search svg{width:clamp(28px,4vw,61px);height:clamp(28px,4vw,61px)}
+#netoReferenceHeader .nr-search span{font-size:clamp(18px,3vw,46px)}
+#netoReferenceHeader .nr-delivery{min-height:clamp(54px,7.5vw,115px);padding:clamp(8px,1.4vw,21px) 4.5% 0;gap:clamp(9px,1.8vw,27px);font-size:clamp(16px,2.8vw,43px)}
+#netoReferenceHeader .nr-pin{width:clamp(30px,5vw,76px);height:clamp(34px,5.3vw,81px)}
+#netoReferenceHeader .nr-bottom-line{height:clamp(4px,.65vw,10px);margin-top:clamp(8px,1.1vw,17px)}
+#netoReferenceHeader .nr-slashes{height:clamp(28px,4vw,61px);gap:clamp(8px,1.4vw,21px);right:3.5%}
+#netoReferenceHeader .nr-slashes i{width:clamp(18px,3vw,46px)}
+@media(max-width:520px){
+ #netoReferenceHeader .nr-top{height:84px;min-height:84px;grid-template-columns:34px minmax(0,1fr) 66px;padding:0 4%;gap:5px}
+ #netoReferenceHeader .nr-brand{gap:4px}
+ #netoReferenceHeader .nr-logo{width:45px;height:45px}
+ #netoReferenceHeader .nr-brand-name{font-size:clamp(17px,5.3vw,23px);letter-spacing:-1px;gap:1px}
+ #netoReferenceHeader .nr-menu svg{width:31px;height:27px;stroke-width:4}
+ #netoReferenceHeader .nr-actions{gap:8px}
+ #netoReferenceHeader .nr-actions svg{width:27px;height:29px}
+ #netoReferenceHeader .nr-cart-count{width:20px;height:20px;font-size:11px;right:-12%;top:-14%}
+ #netoReferenceHeader .nr-search-row{padding:0 4%}
+ #netoReferenceHeader .nr-search{height:46px;border-radius:11px;padding:0 13px;gap:11px}
+ #netoReferenceHeader .nr-search svg{width:25px;height:25px}
+ #netoReferenceHeader .nr-search span{font-size:17px}
+ #netoReferenceHeader .nr-delivery{min-height:49px;padding:8px 4% 0;gap:8px;font-size:14px}
+ #netoReferenceHeader .nr-pin{width:27px;height:30px}
+ #netoReferenceHeader .nr-bottom-line{height:4px;margin-top:9px}
+ #netoReferenceHeader .nr-slashes{height:25px;gap:7px;right:4%}
+ #netoReferenceHeader .nr-slashes i{width:17px}
+}
 </style></head><body><header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
 <div class="nr-top"><span class="nr-corner left"></span><span class="nr-corner right"></span>
 <button class="nr-menu" type="button" aria-label="Abrir menu" onclick="document.querySelector('.categoryShortcuts').classList.toggle('nr-menu-open');document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth',block:'start'})"><svg viewBox="0 0 60 45" aria-hidden="true"><path d="M4 6H56M4 22H56M4 38H56"/></svg></button>
-<img class="nr-logo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store"/>
+<div class="nr-brand"><img class="nr-logo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Símbolo Neto Store"/><span class="nr-brand-name"><b>NETO</b><em>STORE</em></span></div>
 <div class="nr-actions"><button type="button" aria-label="Minha conta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="9"/><path d="M6 43V37c0-8 8-13 18-13s18 5 18 13v6"/></svg></button><button type="button" class="nr-cart" aria-label="Abrir sacola" onclick="document.getElementById('cart').classList.add('open');document.getElementById('overlay').classList.add('active')"><svg viewBox="0 0 48 48"><path d="M3 5h7l6 27h23l6-20H13"/><circle cx="20" cy="40" r="3"/><circle cx="38" cy="40" r="3"/></svg><b class="nr-cart-count" id="nrCartCount">0</b></button></div>
 </div><div class="nr-search-row"><div class="nr-search" role="button" tabindex="0" onclick="document.getElementById('search').focus();document.getElementById('vitrine').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter')document.getElementById('search').focus()"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M31 31l12 12"/></svg><span>Busque na Neto Store!</span></div></div>
 <div class="nr-delivery"><svg class="nr-pin" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 1C11 1 1 11 1 24c0 17 23 31 23 31s23-14 23-31C47 11 37 1 24 1zm0 32a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/></svg><strong>Enviar para:</strong><span class="nr-cep" onclick="const cep=prompt('Digite seu CEP para entrega:');if(cep){this.textContent=cep;try{localStorage.setItem('netostore-cep',cep)}catch(e){}}">Digite o CEP</span></div>
