@@ -149,10 +149,18 @@ body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#7cff00!
  #netoReferenceHeader .nr-slashes{height:23px!important;gap:6px!important}
  #netoReferenceHeader .nr-slashes i{width:16px!important}
 }
+</style><style id="neto-real-horizontal-logo">
+#netoReferenceHeader .nr-brand{justify-self:center;display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
+#netoReferenceHeader .nr-logo{width:clamp(230px,51vw,760px)!important;height:clamp(75px,12vw,175px)!important;max-width:100%;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:none}
+#netoReferenceHeader .nr-brand-name{display:none!important}
+@media(max-width:520px){
+ #netoReferenceHeader .nr-brand{width:100%;overflow:visible}
+ #netoReferenceHeader .nr-logo{width:clamp(165px,48vw,245px)!important;height:58px!important}
+}
 </style></head><body><header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
 <div class="nr-top"><span class="nr-corner left"></span><span class="nr-corner right"></span>
 <button class="nr-menu" type="button" aria-label="Abrir menu" onclick="document.querySelector('.categoryShortcuts').classList.toggle('nr-menu-open');document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth',block:'start'})"><svg viewBox="0 0 60 45" aria-hidden="true"><path d="M4 6H56M4 22H56M4 38H56"/></svg></button>
-<div class="nr-brand"><img class="nr-logo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Símbolo Neto Store"/><span class="nr-brand-name"><b>NETO</b><em>STORE</em></span></div>
+<div class="nr-brand"><img class="nr-logo" src="assets/logo-neto-header.svg" alt="Neto Store — logo gamer horizontal"/></div>
 <div class="nr-actions"><button type="button" aria-label="Minha conta" onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 48 48"><circle cx="24" cy="13" r="9"/><path d="M6 43V37c0-8 8-13 18-13s18 5 18 13v6"/></svg></button><button type="button" class="nr-cart" aria-label="Abrir sacola" onclick="document.getElementById('cart').classList.add('open');document.getElementById('overlay').classList.add('active')"><svg viewBox="0 0 48 48"><path d="M3 5h7l6 27h23l6-20H13"/><circle cx="20" cy="40" r="3"/><circle cx="38" cy="40" r="3"/></svg><b class="nr-cart-count" id="nrCartCount">0</b></button></div>
 </div><div class="nr-search-row"><div class="nr-search" role="button" tabindex="0" onclick="document.getElementById('search').focus();document.getElementById('vitrine').scrollIntoView({behavior:'smooth'})" onkeydown="if(event.key==='Enter')document.getElementById('search').focus()"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M31 31l12 12"/></svg><span>Busque na Neto Store!</span></div></div>
 <div class="nr-delivery"><svg class="nr-pin" viewBox="0 0 48 56" aria-hidden="true"><path d="M24 1C11 1 1 11 1 24c0 17 23 31 23 31s23-14 23-31C47 11 37 1 24 1zm0 32a9 9 0 1 1 0-18 9 9 0 0 1 0 18z"/></svg><strong>Enviar para:</strong><span class="nr-cep" onclick="const cep=prompt('Digite seu CEP para entrega:');if(cep){this.textContent=cep;try{localStorage.setItem('netostore-cep',cep)}catch(e){}}">Digite o CEP</span></div>
