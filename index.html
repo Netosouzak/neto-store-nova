@@ -1,206 +1,62 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#050505"/><title>Neto Store | Tecnologia, Games & Estilo</title><meta name="description" content="Neto Store: tecnologia, acessórios, games e novidades."><link rel="stylesheet" href="style.css?v=header-reference-tuned-20261210-1"/>
 
-<style id="neto-store-header-single-final">
-/* Cabeçalho Neto Store — um conjunto único de regras para evitar CSS antigo conflitante */
+<style id="neto-header-rebuilt-clean">
+/* Cabeçalho reconstruído do zero, sem os estilos acumulados anteriores */
 .announcement.christmasAnnouncement{display:none!important;}
 body header.storeHeader{
- position:relative!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
- width:100%!important;height:94px!important;min-height:94px!important;max-height:94px!important;padding:0 4.5%!important;margin:0!important;
- background:#030303!important;border:0!important;border-bottom:2px solid #7cff00!important;overflow:visible!important;isolation:isolate!important;
+ box-sizing:border-box!important;position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ width:100%!important;height:88px!important;min-height:88px!important;max-height:88px!important;padding:0 4.5%!important;margin:0!important;
+ overflow:hidden!important;background:#050505!important;border:0!important;border-bottom:2px solid #7cff00!important;gap:8px!important;
 }
-body header.storeHeader:before{content:none!important;display:none!important;}
-body header.storeHeader:after{content:none!important;display:none!important;}
-body header.storeHeader>.menu{position:relative!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:center!important;
- width:30px!important;min-width:30px!important;height:38px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;color:#fff!important;font-size:28px!important;line-height:1!important;}
-body header.storeHeader>img.headerCenterLogo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
- display:block!important;visibility:visible!important;opacity:1!important;width:94px!important;height:90px!important;min-width:0!important;min-height:0!important;max-width:94px!important;max-height:90px!important;
- object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:2!important;}
-body header.storeHeader .headerActions{position:relative!important;z-index:3!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(8px,2.5vw,14px)!important;margin:0!important;}
-body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{display:flex!important;align-items:center!important;justify-content:center!important;width:24px!important;height:30px!important;flex:0 0 24px!important;padding:0!important;color:#fff!important;background:transparent!important;border:0!important;}
-body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:24px!important;height:24px!important;stroke:#fff!important;stroke-width:2!important;fill:none!important;}
-body header.storeHeader .cartbtn{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:30px!important;min-width:30px!important;height:34px!important;flex:0 0 30px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#fff!important;}
-body header.storeHeader .cartbtn .bagIcon{width:29px!important;height:31px!important;stroke:#fff!important;stroke-width:1.8!important;fill:none!important;}
-body header.storeHeader .cartbtn b{position:absolute!important;right:-5px!important;top:-4px!important;width:17px!important;height:17px!important;border-radius:50%!important;background:#7cff00!important;color:#030303!important;font-size:10px!important;font-weight:900!important;line-height:17px!important;text-align:center!important;margin:0!important;}
-body .quickSearchBar{position:relative!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;padding:13px 4.5% 14px!important;background:#030303!important;border:0!important;border-bottom:2px solid #7cff00!important;}
-body .quickSearchBar .quickSearchFake{box-sizing:border-box!important;display:flex!important;align-items:center!important;width:100%!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0 14px!important;gap:11px!important;background:#f5f5f5!important;border:0!important;border-radius:11px!important;color:#080808!important;}
+body header.storeHeader:before,body header.storeHeader:after{content:none!important;display:none!important;}
+body header.storeHeader>.menu{
+ display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;flex:0 0 28px!important;
+ width:28px!important;min-width:28px!important;height:38px!important;padding:0!important;margin:0!important;
+ color:#fff!important;background:transparent!important;border:0!important;font-size:27px!important;line-height:1!important;z-index:2!important;
+}
+body header.storeHeader>img.headerCenterLogo{
+ display:block!important;position:static!important;transform:none!important;flex:0 0 48px!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;
+ object-fit:contain!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:2!important;
+}
+body header.storeHeader .headerBrandWordmark{
+ display:flex!important;position:static!important;flex:1 1 auto!important;min-width:0!important;align-items:baseline!important;gap:2px!important;
+ margin:0!important;white-space:nowrap!important;font-family:Arial,sans-serif!important;font-size:clamp(17px,5vw,24px)!important;
+ font-style:italic!important;font-weight:900!important;letter-spacing:-1.1px!important;line-height:1!important;z-index:2!important;
+}
+body header.storeHeader .headerBrandWordmark strong{color:#f5f5f5!important;font-weight:900!important;}
+body header.storeHeader .headerBrandWordmark em{color:#7cff00!important;font-style:italic!important;font-weight:900!important;}
+body header.storeHeader .headerActions{display:flex!important;position:static!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(8px,2.4vw,13px)!important;margin:0!important;z-index:2!important;}
+body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{
+ display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 23px!important;width:23px!important;height:30px!important;padding:0!important;
+ color:#fff!important;background:transparent!important;border:0!important;
+}
+body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:23px!important;height:23px!important;stroke:#fff!important;stroke-width:2!important;fill:none!important;}
+body header.storeHeader .cartbtn{display:flex!important;position:relative!important;align-items:center!important;justify-content:center!important;flex:0 0 29px!important;width:29px!important;min-width:29px!important;height:34px!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;color:#fff!important;}
+body header.storeHeader .cartbtn .bagIcon{width:28px!important;height:30px!important;stroke:#fff!important;stroke-width:1.8!important;fill:none!important;}
+body header.storeHeader .cartbtn b{position:absolute!important;right:-5px!important;top:-5px!important;width:17px!important;height:17px!important;line-height:17px!important;text-align:center!important;border-radius:50%!important;background:#7cff00!important;color:#050505!important;font-size:10px!important;font-weight:900!important;margin:0!important;}
+body .quickSearchBar{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;padding:13px 4.5% 14px!important;margin:0!important;background:#050505!important;border:0!important;border-bottom:2px solid #7cff00!important;}
+body .quickSearchBar .quickSearchFake{box-sizing:border-box!important;display:flex!important;align-items:center!important;width:100%!important;height:51px!important;min-height:51px!important;max-height:51px!important;padding:0 14px!important;gap:11px!important;background:#f4f4f4!important;border:0!important;border-radius:11px!important;color:#080808!important;}
 body .quickSearchBar .quickSearchFake .searchIcon{width:24px!important;height:24px!important;flex:0 0 24px!important;stroke:#080808!important;stroke-width:2.2!important;fill:none!important;}
 body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:clamp(16px,4.4vw,21px)!important;line-height:1.2!important;color:#858585!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;}
-body .quickSearchBar .deliveryPrompt{box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:8px!important;min-height:34px!important;padding:0 3px!important;color:#f5f5f5!important;background:transparent!important;text-decoration:none!important;font-size:clamp(12px,3.4vw,16px)!important;line-height:1.2!important;}
+body .quickSearchBar .deliveryPrompt{box-sizing:border-box!important;display:flex!important;align-items:center!important;gap:7px!important;min-height:34px!important;padding:0 3px!important;color:#f2f2f2!important;background:transparent!important;text-decoration:none!important;font-size:clamp(12px,3.5vw,16px)!important;line-height:1.2!important;}
 body .quickSearchBar .deliveryPrompt>span{color:#7cff00!important;font-size:25px!important;line-height:1!important;}
-body .quickSearchBar .deliveryPrompt strong{font-size:inherit!important;font-weight:800!important;color:#f5f5f5!important;}
-body .quickSearchBar .deliveryPrompt u{font-size:inherit!important;color:#f5f5f5!important;text-underline-offset:3px!important;}
-body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#7cff00!important;font-size:28px!important;line-height:1!important;}
+body .quickSearchBar .deliveryPrompt strong{font-size:inherit!important;font-weight:800!important;color:#f2f2f2!important;}
+body .quickSearchBar .deliveryPrompt u{font-size:inherit!important;color:#f2f2f2!important;text-underline-offset:3px!important;}
+body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#7cff00!important;font-size:27px!important;line-height:1!important;}
 @media(max-width:390px){
- body header.storeHeader{height:88px!important;min-height:88px!important;max-height:88px!important;padding:0 4%!important;}
- body header.storeHeader>img.headerCenterLogo{width:82px!important;height:84px!important;max-width:82px!important;max-height:84px!important;}
- body header.storeHeader>.menu{width:26px!important;min-width:26px!important;font-size:25px!important;}
+ body header.storeHeader{height:80px!important;min-height:80px!important;max-height:80px!important;padding:0 3.5%!important;gap:6px!important;}
+ body header.storeHeader>.menu{flex-basis:25px!important;width:25px!important;min-width:25px!important;font-size:25px!important;}
+ body header.storeHeader>img.headerCenterLogo{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;}
+ body header.storeHeader .headerBrandWordmark{font-size:clamp(16px,4.8vw,20px)!important;letter-spacing:-.8px!important;}
  body header.storeHeader .headerActions{gap:7px!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:21px!important;flex-basis:21px!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:21px!important;height:21px!important;}
- body header.storeHeader .cartbtn{width:27px!important;min-width:27px!important;flex-basis:27px!important;}
- body header.storeHeader .cartbtn .bagIcon{width:27px!important;height:28px!important;}
- body .quickSearchBar{padding:12px 4% 13px!important;gap:8px!important;}
- body .quickSearchBar .quickSearchFake{height:47px!important;min-height:47px!important;max-height:47px!important;}
-}
-</style>
-
-
-<style id="neto-header-reference-clean-svg-20261210">
-/* Geometria da referência: contorno passa abaixo da área central da logo; filetes decorativos ficam abaixo nas laterais */
-@media(max-width:800px){
- body header.storeHeader{position:relative!important;overflow:hidden!important;}
- body header.storeHeader:before{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  background-color:transparent!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23aaff00' stroke-linejoin='miter' stroke-linecap='square'%3E%3Cpath d='M0 66 L27 66 L32 75 L68 75 L73 66 L100 66' stroke-width='1.35'/%3E%3Cpath d='M4 70 L16 69 L17.5 73 L5.5 74 Z M82.5 73 L84 69 L96 70 L94.5 74 Z' stroke-width='1.05'/%3E%3Cpath d='M5.5 76 H16.5 M83.5 76 H94.5' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E")!important;
-  background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
-  clip-path:none!important;filter:drop-shadow(0 0 1.5px %23aaff00)!important;opacity:1!important;z-index:1!important;
- }
- body header.storeHeader>img.headerCenterLogo{position:absolute!important;z-index:4!important;}
- body header.storeHeader>.menu,body header.storeHeader .headerActions{position:relative!important;z-index:5!important;}
-}
-</style>
-
-<style id="neto-header-geometry-below-logo-20261210">
-/* Geometria gamer da referência: linhas recuam para baixo da logo; filetes menores abaixo, sem atravessar o desenho central */
-@media(max-width:800px){
- body header.storeHeader{position:relative!important;overflow:hidden!important;background:#030503!important;}
- body header.storeHeader:before{
-  content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23aaff00' stroke-linejoin='miter' stroke-linecap='square'%3E%3Cpath d='M0 70 L27 70 L33 82 L67 82 L73 70 L100 70' stroke-width='1.35'/%3E%3Cpath d='M4 79 L16 78 L18 82 L6 83 Z M82 82 L84 78 L96 79 L94 83 Z' stroke-width='1.05'/%3E%3Cpath d='M6 86 H17 M83 86 H94' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E")!important;
-  background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
-  clip-path:none!important;filter:drop-shadow(0 0 1.5px #aaff00)!important;opacity:1!important;z-index:1!important;
- }
- body header.storeHeader>img.headerCenterLogo{position:absolute!important;z-index:4!important;}
- body header.storeHeader>.menu,body header.storeHeader .headerActions{position:relative!important;z-index:5!important;}
-}
-</style>
-
-<style id="neto-header-reference-exact-20261210">
-/* Ajuste da estrutura do cabeçalho à referência aprovada; logo original transparente e sem moldura */
-@media(max-width:800px){
- body .announcement.christmasAnnouncement{height:32px!important;min-height:32px!important;max-height:32px!important;padding:0 10px!important;background:#06451c!important;color:#f5f3e8!important;border-bottom:2px solid #aaff00!important;font-size:clamp(9px,2.7vw,12px)!important;line-height:30px!important;letter-spacing:.25px!important;white-space:nowrap!important;overflow:hidden!important;}
- body header.storeHeader{height:112px!important;min-height:112px!important;max-height:112px!important;padding:0 6%!important;background:#030503!important;border:0!important;position:relative!important;overflow:hidden!important;}
- body header.storeHeader:before{content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23aaff00' stroke-linejoin='miter' stroke-linecap='square'%3E%3Cpath d='M0 70 L27 70 L32 82 L68 82 L73 70 L100 70' stroke-width='1.35'/%3E%3Cpath d='M4 79 L16 78 L18 82 L6 83 Z M82 82 L84 78 L96 79 L94 83 Z' stroke-width='1.05'/%3E%3Cpath d='M6 86 H17 M83 86 H94' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E")!important;background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;clip-path:none!important;filter:drop-shadow(0 0 1.5px #aaff00)!important;opacity:1!important;z-index:1!important;}
- body header.storeHeader>img.headerCenterLogo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:100px!important;height:96px!important;min-width:0!important;min-height:0!important;max-width:100px!important;max-height:96px!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;margin:0!important;z-index:4!important;}
- body header.storeHeader>.menu{position:relative!important;z-index:5!important;width:31px!important;min-width:31px!important;font-size:29px!important;color:#f5f5f5!important;background:transparent!important;border:0!important;}
- body header.storeHeader .headerActions{gap:clamp(9px,3vw,15px)!important;position:relative!important;z-index:5!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:27px!important;height:30px!important;flex:0 0 27px!important;color:#f5f5f5!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:27px!important;height:27px!important;stroke:#f5f5f5!important;stroke-width:1.8!important;fill:none!important;}
- body header.storeHeader .cartbtn{width:32px!important;min-width:32px!important;height:34px!important;flex:0 0 32px!important;color:#f5f5f5!important;background:transparent!important;border:0!important;}
- body header.storeHeader .cartbtn .bagIcon{width:31px!important;height:33px!important;stroke:#f5f5f5!important;stroke-width:1.8!important;fill:none!important;}
- body header.storeHeader .cartbtn b{width:17px!important;height:17px!important;line-height:17px!important;font-size:10px!important;background:#aaff00!important;color:#030503!important;}
- body .quickSearchBar{gap:12px!important;padding:14px 4% 15px!important;background:#030503!important;border-bottom:1px solid #294229!important;}
- body .quickSearchBar .quickSearchFake{height:54px!important;min-height:54px!important;max-height:54px!important;border:0!important;border-radius:12px!important;background:#f2f2f2!important;padding:0 16px!important;gap:12px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:24px!important;height:24px!important;flex:0 0 24px!important;stroke:#111!important;fill:none!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:clamp(17px,4.8vw,22px)!important;color:#777!important;}
- body .quickSearchBar .deliveryPrompt{min-height:35px!important;gap:8px!important;font-size:clamp(13px,3.8vw,16px)!important;color:#eee!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:clamp(13px,3.8vw,16px)!important;color:#eee!important;}
- body .quickSearchBar .deliveryPrompt>span,body .quickSearchBar .deliveryPrompt b{color:#aaff00!important;}
-}
-@media(max-width:390px){body header.storeHeader>img.headerCenterLogo{width:92px!important;height:88px!important;max-width:92px!important;max-height:88px!important;}body header.storeHeader .headerActions{gap:8px!important;}}
-</style>
-
-
-<style id="neto-header-final-reference-20261210">
-/* Cabeçalho mobile final: logo original transparente e linhas neon laterais da referência */
-@media(max-width:800px){
- body header.storeHeader{isolation:isolate;background:#030503!important;border:0!important;}
- body header.storeHeader>img.headerCenterLogo{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;object-fit:contain!important;}
- body header.storeHeader:before{pointer-events:none!important;}
- body .quickSearchBar{background:#030503!important;}
- body .quickSearchBar .quickSearchFake{background:#f4f4f4!important;border:0!important;border-radius:12px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{color:#777!important;}
- body .quickSearchBar .deliveryPrompt{color:#f2f2f2!important;}
- body .quickSearchBar .deliveryPrompt strong{font-weight:800!important;color:#f2f2f2!important;}
- body .quickSearchBar .deliveryPrompt u{color:#f2f2f2!important;}
-}
-</style>
-
-<style id="neto-header-mobile-scale-fix-20261210">
-/* Último ajuste: aproximar proporções da referência mobile, sem alterar logo ou funcionalidades */
-@media(max-width:800px){
- body .announcement.christmasAnnouncement{height:25px!important;min-height:25px!important;max-height:25px!important;line-height:23px!important;font-size:clamp(9px,2.5vw,11px)!important;letter-spacing:.25px!important;padding:0 5px!important;}
- body header.storeHeader{height:84px!important;min-height:84px!important;max-height:84px!important;padding:0 4.5%!important;background:#030503!important;overflow:hidden!important;}
- body header.storeHeader>img.headerCenterLogo{width:76px!important;height:72px!important;min-width:76px!important;min-height:72px!important;max-width:76px!important;max-height:72px!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;}
- body header.storeHeader>.menu{width:26px!important;min-width:26px!important;font-size:24px!important;line-height:1!important;}
- body header.storeHeader .headerActions{gap:11px!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:23px!important;height:25px!important;flex:0 0 23px!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:23px!important;height:23px!important;}
- body header.storeHeader .cartbtn{width:27px!important;min-width:27px!important;height:29px!important;flex:0 0 27px!important;}
+ body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{flex-basis:20px!important;width:20px!important;}
+ body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:20px!important;height:20px!important;}
+ body header.storeHeader .cartbtn{flex-basis:26px!important;width:26px!important;min-width:26px!important;}
  body header.storeHeader .cartbtn .bagIcon{width:26px!important;height:27px!important;}
- body header.storeHeader .cartbtn b{width:14px!important;height:14px!important;line-height:14px!important;font-size:8px!important;right:-3px!important;top:-2px!important;}
- body .quickSearchBar{gap:8px!important;padding:10px 3.5% 9px!important;}
- body .quickSearchBar .quickSearchFake{height:42px!important;min-height:42px!important;max-height:42px!important;padding:0 12px!important;border-radius:9px!important;gap:9px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:20px!important;height:20px!important;flex-basis:20px!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:clamp(15px,4vw,18px)!important;line-height:1.2!important;}
- body .quickSearchBar .deliveryPrompt{min-height:27px!important;font-size:clamp(11px,3.2vw,14px)!important;line-height:1.2!important;gap:6px!important;padding:0 3px!important;}
- body .quickSearchBar .deliveryPrompt>span{font-size:19px!important;line-height:1!important;}
- body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:clamp(11px,3.2vw,14px)!important;line-height:1.2!important;}
- body .quickSearchBar .deliveryPrompt b{font-size:22px!important;line-height:1!important;}
-}
-@media(max-width:390px){
- body header.storeHeader>img.headerCenterLogo{width:70px!important;height:68px!important;min-width:70px!important;min-height:68px!important;max-width:70px!important;max-height:68px!important;}
- body header.storeHeader .headerActions{gap:8px!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:21px!important;flex-basis:21px!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:21px!important;height:21px!important;}
-}
-</style>
-
-<style id="neto-store-custom-header-design">
-/* Cabeçalho personalizado Neto Store: referência gamer black/neon */
-@media(max-width:800px){
- body .announcement.christmasAnnouncement{display:none!important;}
- body header.storeHeader{
-  position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
-  box-sizing:border-box!important;width:100%!important;height:102px!important;min-height:102px!important;max-height:102px!important;
-  padding:0 5%!important;margin:0!important;background:#030303!important;border:0!important;overflow:visible!important;
-  border-bottom:2px solid #76ff00!important;
- }
- body header.storeHeader:before{
-  content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:-2px!important;height:18px!important;
-  background:linear-gradient(90deg,#76ff00 0 12%,transparent 12% 25%,#76ff00 25% 26%,transparent 26% 74%,#76ff00 74% 75%,transparent 75% 88%,#76ff00 88% 100%)!important;
-  clip-path:polygon(0 100%,0 65%,14% 65%,19% 0,30% 0,35% 65%,65% 65%,70% 0,81% 0,86% 65%,100% 65%,100% 100%)!important;opacity:.95!important;pointer-events:none!important;
- }
- body header.storeHeader>.menu{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;width:30px!important;min-width:30px!important;height:38px!important;padding:0!important;color:#fff!important;font-size:27px!important;background:transparent!important;border:0!important;}
- body header.storeHeader>img.headerCenterLogo{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:94px!important;height:92px!important;min-width:94px!important;min-height:92px!important;max-width:94px!important;max-height:92px!important;object-fit:contain!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:1!important;}
- body header.storeHeader .headerActions{position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;gap:12px!important;margin-left:auto!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{display:flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:30px!important;flex:0 0 25px!important;color:#fff!important;background:transparent!important;border:0!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:25px!important;height:25px!important;stroke:#fff!important;stroke-width:2!important;fill:none!important;}
- body header.storeHeader .cartbtn{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:29px!important;min-width:29px!important;height:32px!important;padding:0!important;background:transparent!important;border:0!important;}
- body header.storeHeader .cartbtn .bagIcon{width:29px!important;height:30px!important;stroke:#fff!important;stroke-width:1.8!important;fill:none!important;}
- body header.storeHeader .cartbtn b{position:absolute!important;right:-5px!important;top:-5px!important;width:17px!important;height:17px!important;line-height:17px!important;border-radius:50%!important;background:#76ff00!important;color:#050505!important;font-size:10px!important;font-weight:900!important;}
- body .quickSearchBar{display:flex!important;flex-direction:column!important;gap:8px!important;box-sizing:border-box!important;width:100%!important;padding:14px 5% 13px!important;background:#030303!important;border:0!important;border-bottom:1px solid #182b0a!important;}
- body .quickSearchBar .quickSearchFake{display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;height:54px!important;min-height:54px!important;max-height:54px!important;padding:0 15px!important;gap:12px!important;background:#f5f5f5!important;border:0!important;border-radius:12px!important;}
- body .quickSearchBar .quickSearchFake .searchIcon{width:23px!important;height:23px!important;flex:0 0 23px!important;stroke:#080808!important;stroke-width:2.3!important;fill:none!important;}
- body .quickSearchBar .quickSearchFake .searchPlaceholder{font-size:clamp(16px,4.5vw,20px)!important;color:#777!important;line-height:1.2!important;}
- body .quickSearchBar .deliveryPrompt{display:flex!important;align-items:center!important;min-height:34px!important;padding:0 2px!important;gap:7px!important;color:#f5f5f5!important;text-decoration:none!important;font-size:clamp(12px,3.5vw,15px)!important;line-height:1.2!important;background:transparent!important;}
- body .quickSearchBar .deliveryPrompt>span{color:#76ff00!important;font-size:23px!important;line-height:1!important;}
- body .quickSearchBar .deliveryPrompt strong{font-size:inherit!important;font-weight:800!important;color:#f5f5f5!important;}
- body .quickSearchBar .deliveryPrompt u{font-size:inherit!important;color:#f5f5f5!important;text-underline-offset:3px!important;}
- body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#76ff00!important;font-size:27px!important;line-height:1!important;}
-}
-@media(min-width:801px){
- body header.storeHeader{background:#030303!important;border-bottom:2px solid #76ff00!important;}
- body header.storeHeader>img.headerCenterLogo{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;}
- body .quickSearchBar{background:#030303!important;}
-}
-</style>
-<style id="neto-horizontal-brand-header">
-@media(max-width:800px){
- body header.storeHeader{height:82px!important;min-height:82px!important;max-height:82px!important;padding:0 4%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:7px!important;}
- body header.storeHeader>img.headerCenterLogo{position:static!important;transform:none!important;display:block!important;width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important;max-width:49px!important;max-height:49px!important;object-fit:contain!important;flex:0 0 49px!important;margin:0!important;}
- body header.storeHeader .headerBrandWordmark{position:static!important;display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:3px!important;white-space:nowrap!important;flex:1 1 auto!important;min-width:0!important;margin-left:1px!important;font-family:Arial,sans-serif!important;font-size:clamp(17px,5.2vw,23px)!important;font-style:italic!important;font-weight:900!important;letter-spacing:-1px!important;line-height:1!important;}
- body header.storeHeader .headerBrandWordmark strong{color:#f5f5f5!important;font-weight:900!important;}
- body header.storeHeader .headerBrandWordmark em{color:#7cff00!important;font-style:italic!important;font-weight:900!important;}
- body header.storeHeader .headerActions{flex:0 0 auto!important;gap:clamp(7px,2.2vw,11px)!important;}
- body header.storeHeader .headerSearch,body header.storeHeader .adminAccess{width:21px!important;flex-basis:21px!important;}
- body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:21px!important;height:21px!important;}
- body header.storeHeader .cartbtn{width:27px!important;min-width:27px!important;flex-basis:27px!important;}
- body header.storeHeader .cartbtn .bagIcon{width:27px!important;height:28px!important;}
- body .quickSearchBar{padding:12px 4% 13px!important;gap:8px!important;}
- body .quickSearchBar .quickSearchFake{height:48px!important;min-height:48px!important;max-height:48px!important;}
+ body .quickSearchBar{padding:11px 3.5% 12px!important;gap:8px!important;}
+ body .quickSearchBar .quickSearchFake{height:47px!important;min-height:47px!important;max-height:47px!important;}
 }
 @media(min-width:801px){body header.storeHeader .headerBrandWordmark{display:none!important;}}
 </style></head><body>
