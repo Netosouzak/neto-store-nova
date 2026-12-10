@@ -237,6 +237,30 @@ body .quickSearchBar .deliveryPrompt b{margin-left:auto!important;color:#7cff00!
  #netoReferenceHeader .nr-slashes{height:clamp(46px,5vw,60px)!important;gap:clamp(12px,1.5vw,18px)!important;right:5%!important}
  #netoReferenceHeader .nr-slashes i{width:clamp(30px,3.2vw,40px)!important}
 }
+</style><style id="neto-header-clean-final-overrides">
+/* Final overrides: keep the real HTML header, enlarge horizontal brand and avoid stacked CSS sizing conflicts */
+#netoReferenceHeader .nr-top{position:relative!important}
+#netoReferenceHeader .nr-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(72%,780px)!important;display:flex!important;justify-content:center!important;align-items:center!important;z-index:1!important}
+#netoReferenceHeader .nr-logo{display:block!important;width:100%!important;height:auto!important;max-height:100%!important;object-fit:contain!important;flex:none!important}
+#netoReferenceHeader .nr-menu,#netoReferenceHeader .nr-actions{position:relative!important;z-index:3!important}
+@media(max-width:520px){
+ #netoReferenceHeader .nr-top{height:82px!important;min-height:82px!important;grid-template-columns:42px minmax(0,1fr) 76px!important;padding:0 4%!important}
+ #netoReferenceHeader .nr-brand{width:74vw!important;max-width:290px!important;top:50%!important}
+ #netoReferenceHeader .nr-logo{width:100%!important;height:auto!important;max-height:72px!important}
+ #netoReferenceHeader .nr-menu svg{width:30px!important;height:27px!important}
+ #netoReferenceHeader .nr-actions{gap:9px!important}
+ #netoReferenceHeader .nr-actions svg{width:28px!important;height:30px!important}
+ #netoReferenceHeader .nr-cart-count{width:21px!important;height:21px!important;font-size:11px!important}
+ #netoReferenceHeader .nr-search-row{padding:0 4%!important}
+ #netoReferenceHeader .nr-search{height:44px!important;min-height:44px!important;border-radius:11px!important;padding:0 13px!important;gap:11px!important}
+ #netoReferenceHeader .nr-search svg{width:25px!important;height:25px!important}
+ #netoReferenceHeader .nr-search span{font-size:17px!important}
+ #netoReferenceHeader .nr-delivery{min-height:49px!important;padding:8px 4% 0!important;gap:8px!important;font-size:14px!important}
+ #netoReferenceHeader .nr-pin{width:27px!important;height:30px!important}
+ #netoReferenceHeader .nr-bottom-line{height:4px!important;margin-top:9px!important}
+ #netoReferenceHeader .nr-slashes{height:25px!important;gap:7px!important;right:4%!important}
+ #netoReferenceHeader .nr-slashes i{width:17px!important}
+}
 </style></head><body><header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
 <div class="nr-top"><span class="nr-corner left"></span><span class="nr-corner right"></span>
 <button class="nr-menu" type="button" aria-label="Abrir menu" onclick="document.querySelector('.categoryShortcuts').classList.toggle('nr-menu-open');document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth',block:'start'})"><svg viewBox="0 0 60 45" aria-hidden="true"><path d="M4 6H56M4 22H56M4 38H56"/></svg></button>
