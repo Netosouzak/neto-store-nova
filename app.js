@@ -56,3 +56,26 @@ loadProducts();renderCart();
 (()=>{const btn=document.getElementById('themeToggle');const apply=t=>{document.body.classList.toggle('light-theme',t==='light');if(btn){btn.textContent=t==='light'?'☾':'☀';btn.setAttribute('aria-label',t==='light'?'Ativar tema escuro':'Ativar tema claro');}};let saved='dark';try{saved=localStorage.getItem('netostore-theme')||'dark'}catch(e){}apply(saved);if(btn)btn.addEventListener('click',()=>{const next=document.body.classList.contains('light-theme')?'dark':'light';apply(next);try{localStorage.setItem('netostore-theme',next)}catch(e){}});const nav=document.querySelector('header nav'),menu=document.getElementById('menuToggle');if(nav&&menu){nav.querySelectorAll('a[href="#contato"]').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('menu-open');menu.textContent='☰';menu.setAttribute('aria-expanded','false')}));}})();
 
 (()=>{const cta=document.getElementById("showOffers");if(cta)cta.addEventListener("click",()=>{offersOnly=true;search.value="";category.value="Todos";render();document.getElementById("vitrine")?.scrollIntoView({behavior:"smooth",block:"start"});});})();
+
+
+/* Ações dos controles do cabeçalho reconstruído */
+(()=> {
+ const headerCart=document.getElementById("netoHeaderCart");
+ const headerSearch=document.getElementById("netoHeaderSearch");
+ const headerMenu=document.getElementById("netoHeaderMenu");
+ const headerCep=document.getElementById("netoHeaderCep");
+ const searchField=document.getElementById("search");
+ const shortcuts=document.querySelector(".categoryShortcuts");
+ headerCart?.addEventListener("click",()=>document.getElementById("cartToggle")?.click());
+ headerSearch?.addEventListener("click",()=>{searchField?.scrollIntoView({behavior:"smooth",block:"center"});searchField?.focus({preventScroll:true});});
+ headerMenu?.addEventListener("click",()=>{shortcuts?.scrollIntoView({behavior:"smooth",block:"start"});});
+ headerCep?.addEventListener("click",()=>{
+   const value=prompt("Digite seu CEP (8 números):");
+   if(value===null)return;
+   const cep=value.replace(/\D/g,"").slice(0,8);
+   if(cep.length!==8){alert("Digite um CEP válido com 8 números.");return;}
+   headerCep.textContent=cep.replace(/^(\d{5})(\d{3})$/,"$1-$2");
+   try{localStorage.setItem("netostore-cep",cep)}catch(e){}
+ });
+ try{const saved=localStorage.getItem("netostore-cep");if(saved&&saved.length===8&&headerCep)headerCep.textContent=saved.replace(/^(\d{5})(\d{3})$/,"$1-$2")}catch(e){}
+})();
