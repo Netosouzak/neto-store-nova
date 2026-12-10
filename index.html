@@ -165,13 +165,15 @@
 </style>
 
 <style id="neto-header-reference-lower-ornament-20261210">
+/* Geometria original posicionada na faixa inferior, com os pequenos acabamentos laterais abaixo da linha */
 @media(max-width:800px){
+ body header.storeHeader{position:relative!important;overflow:hidden!important;}
  body header.storeHeader:before{
-  content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   background-color:transparent!important;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 72 L26.5 67 L31 86 H69 L73.5 67 L100 72' fill='none' stroke='%23aaff00' stroke-width='1.5' stroke-linejoin='miter' stroke-linecap='square'/%3E%3C/svg%3E")!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23aaff00' stroke-linejoin='miter' stroke-linecap='square'%3E%3Cpath d='M0 76 L27 71 L31 71 L40 91 L60 91 L69 71 L73 71 L100 76' stroke-width='1.5'/%3E%3Cpath d='M4 79 L16 78 L16.8 83 L4.8 84 Z M83.2 83 L84 78 L96 79 L95.2 84 Z' stroke-width='1.1'/%3E%3Cpath d='M4 85 L16 85 M84 85 L96 85' stroke-width='.7'/%3E%3C/g%3E%3C/svg%3E")!important;
   background-size:100% 100%!important;background-repeat:no-repeat!important;background-position:center!important;
-  clip-path:none!important;filter:drop-shadow(0 0 2px %23aaff00)!important;opacity:1!important;z-index:1!important;
+  clip-path:none!important;filter:drop-shadow(0 0 1.5px %23aaff00)!important;opacity:1!important;z-index:1!important;
  }
  body header.storeHeader>img.headerCenterLogo{position:absolute!important;z-index:4!important;}
  body header.storeHeader>.menu,body header.storeHeader .headerActions{position:relative!important;z-index:5!important;}
