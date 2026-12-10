@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 190" role="img" aria-labelledby="title">
+<title id="title">Neto Store gamer logo horizontal</title>
+<defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".48" stop-color="#d8dce1"/><stop offset="1" stop-color="#8c929a"/></linearGradient>
+ <linearGradient id="lime" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a2ff00"/><stop offset="1" stop-color="#4be900"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g filter="url(#glow)">
+ <path d="M8 94L86 77 37 94 104 95 20 114 112 109" fill="none" stroke="#78ff00" stroke-width="8"/>
+ <path d="M132 32L151 57 176 15 199 57 219 32 206 74 148 74Z" fill="none" stroke="#85ff00" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M110 72Q117 55 143 56L209 56Q238 59 247 83L258 119Q260 139 242 147L217 152 196 134 155 134 135 151 109 147Q90 140 97 119Z" fill="#050505" stroke="url(#silver)" stroke-width="8"/>
+ <path d="M110 72Q117 55 143 56L209 56Q238 59 247 83L258 119Q260 139 242 147L217 152 196 134 155 134 135 151 109 147Q90 140 97 119Z" fill="none" stroke="#6dff00" stroke-width="3"/>
+ <path d="M143 96H177M160 79V113" stroke="#7cff00" stroke-width="10" stroke-linecap="round"/>
+ <g fill="#7cff00"><circle cx="211" cy="88" r="7"/><circle cx="226" cy="101" r="7"/><circle cx="211" cy="114" r="7"/><circle cx="196" cy="101" r="7"/></g>
+ <circle cx="150" cy="165" r="12" fill="#050505" stroke="#7cff00" stroke-width="7"/><circle cx="211" cy="165" r="12" fill="#050505" stroke="#7cff00" stroke-width="7"/>
+</g>
+<text x="282" y="133" font-family="Arial Black, Impact, sans-serif" font-size="105" font-weight="900" font-style="italic" letter-spacing="-5" fill="url(#silver)" stroke="#151515" stroke-width="3" paint-order="stroke">NETO</text>
+<text x="550" y="133" font-family="Arial Black, Impact, sans-serif" font-size="105" font-weight="900" font-style="italic" letter-spacing="-5" fill="url(#lime)" stroke="#151515" stroke-width="3" paint-order="stroke">STORE</text>
+<path d="M278 151Q585 175 890 148L860 164Q585 182 300 164Z" fill="url(#lime)"/>
+</svg>
