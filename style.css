@@ -889,3 +889,44 @@ body .quickSearchBar .deliveryPrompt b{display:none!important}
  body .quickSearchBar .deliveryPrompt{font-size:12px!important}
  body .quickSearchBar .deliveryPrompt strong,body .quickSearchBar .deliveryPrompt u{font-size:12px!important}
 }
+
+
+/* HEADER MATCH REFERENCE — neon glow, balanced logo and compact search block */
+body header.storeHeader{
+ background:radial-gradient(ellipse at 50% 55%,rgba(26,55,8,.18) 0%,transparent 52%),#030303!important;
+}
+body header.storeHeader:after{
+ height:27px!important;
+ filter:drop-shadow(0 0 3px #72ff00) drop-shadow(0 0 8px rgba(100,240,0,.78))!important;
+}
+body header.storeHeader>img.headerCenterLogo{
+ width:clamp(235px,62vw,320px)!important;
+ max-width:68%!important;
+ height:118px!important;
+ max-height:118px!important;
+}
+body .quickSearchBar{
+ background:radial-gradient(ellipse at 50% 0%,rgba(24,48,8,.16),transparent 60%),#030303!important;
+}
+body .quickSearchBar .quickSearchFake{
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 5px 18px rgba(0,0,0,.28)!important;
+}
+@media(max-width:650px){
+ body header.storeHeader>img.headerCenterLogo{
+  width:clamp(205px,61vw,275px)!important;
+  max-width:67%!important;
+  height:104px!important;
+  max-height:104px!important;
+ }
+ body header.storeHeader:after{
+  filter:drop-shadow(0 0 3px #72ff00) drop-shadow(0 0 7px rgba(100,240,0,.8))!important;
+ }
+}
+@media(max-width:390px){
+ body header.storeHeader>img.headerCenterLogo{
+  width:clamp(190px,59vw,240px)!important;
+  max-width:65%!important;
+  height:96px!important;
+  max-height:96px!important;
+ }
+}
