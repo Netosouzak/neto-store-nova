@@ -392,3 +392,33 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  }
 }
 </style>
+
+<style id="neto-header-polished-glow-20261211">
+@media(max-width:650px){
+ /* Espaço entre a faixa do logo e a busca */
+ #netoReferenceHeader .nr-search-row{padding-top:16px!important}
+ /* Brilho integrado ao traço geométrico: luz branca sutil sobre o verde, sem halos soltos */
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{
+  background:none!important;
+  filter:none!important;
+ }
+ #netoReferenceHeader .nr-line path:not(.nr-glint),
+ #netoReferenceHeader .nr-line-bottom path:not(.nr-glint){
+  stroke:#70f900!important;
+  stroke-width:3!important;
+  filter:drop-shadow(0 0 2px rgba(112,249,0,.55))!important;
+ }
+ #netoReferenceHeader .nr-glint{
+  fill:none!important;
+  stroke:rgba(245,255,230,.95)!important;
+  stroke-width:2.1!important;
+  stroke-linecap:round!important;
+  stroke-dasharray:1.5 37!important;
+  opacity:.72!important;
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.95))
+         drop-shadow(0 0 2.5px rgba(190,255,125,.8))
+         drop-shadow(0 0 5px rgba(125,255,26,.42))!important;
+ }
+}
+</style>
