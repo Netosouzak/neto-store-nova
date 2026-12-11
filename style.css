@@ -1102,11 +1102,12 @@ body>nav.categoryShortcuts>a{
 }
 body>nav.categoryShortcuts>a>span.catIcon{
  display:grid!important;place-items:center!important;width:58px!important;height:48px!important;
- color:#7dff1a!important;filter:drop-shadow(0 0 2px rgba(125,255,26,.2))!important;
+ color:#7dff1a!important;filter:drop-shadow(0 0 2px rgba(125,255,26,.75)) drop-shadow(0 0 5px rgba(125,255,26,.38))!important;
 }
 body>nav.categoryShortcuts>a>span.catIcon svg{
  display:block!important;width:56px!important;height:44px!important;fill:none!important;
- stroke:#7dff1a!important;stroke-width:3.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+ stroke:#7dff1a!important;stroke-width:3.5!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+ filter:drop-shadow(0 0 2px rgba(125,255,26,.65)) drop-shadow(0 0 5px rgba(125,255,26,.35))!important;
 }
 body>nav.categoryShortcuts>a:hover,body>nav.categoryShortcuts>a:focus-visible{
  border-color:#7dff1a!important;box-shadow:0 0 12px rgba(125,255,26,.1)!important;color:#fff!important;
