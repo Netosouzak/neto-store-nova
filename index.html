@@ -454,3 +454,33 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  #netoReferenceHeader .nr-logo{width:clamp(190px,52vw,270px)!important}
 }
 </style>
+
+<style id="neto-header-glow-contour-tweak-20261211">
+@media(max-width:650px){
+ /* Contorno verde muito leve ao redor da logo original, sem mexer no arquivo da imagem */
+ #netoReferenceHeader .nr-logo{
+  filter:drop-shadow(0 0 1px rgba(95,255,20,.42))
+         drop-shadow(0 0 3px rgba(95,255,20,.22))!important;
+ }
+ /* Linha neon com brilho suave, e pequenos reflexos brancos integrados ao próprio traço */
+ #netoReferenceHeader .nr-line path:not(.nr-glint),
+ #netoReferenceHeader .nr-line-bottom path:not(.nr-glint){
+  stroke:#70f900!important;
+  stroke-width:3!important;
+  filter:drop-shadow(0 0 1.5px rgba(125,255,26,.72))
+         drop-shadow(0 0 4px rgba(125,255,26,.38))!important;
+ }
+ #netoReferenceHeader .nr-glint{
+  fill:none!important;
+  stroke:rgba(250,255,238,.98)!important;
+  stroke-width:2.3!important;
+  stroke-linecap:round!important;
+  stroke-dasharray:2.8 46!important;
+  stroke-dashoffset:0!important;
+  opacity:.9!important;
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.95))
+         drop-shadow(0 0 2.5px rgba(190,255,125,.95))
+         drop-shadow(0 0 5px rgba(125,255,26,.6))!important;
+ }
+}
+</style>
