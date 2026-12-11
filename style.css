@@ -972,3 +972,37 @@ body header.storeHeader>img.headerCenterLogo{
  body .quickSearchBar{gap:7px!important;padding-top:9px!important;padding-bottom:8px!important}
  body .quickSearchBar .deliveryPrompt{min-height:35px!important}
 }
+
+
+/* AJUSTE FINAL DO CABEÇALHO — brilho integrado à linha e escala mais equilibrada */
+body header.storeHeader:after{
+ background:
+  radial-gradient(ellipse 4.5% 58% at 6% 34%, rgba(255,255,220,.92) 0%, rgba(190,255,90,.78) 22%, rgba(95,255,0,.38) 48%, transparent 100%),
+  radial-gradient(ellipse 5% 62% at 20% 77%, rgba(245,255,210,.85) 0%, rgba(160,255,70,.72) 20%, rgba(95,255,0,.32) 50%, transparent 100%),
+  radial-gradient(ellipse 5.5% 62% at 52% 78%, rgba(255,255,225,.92) 0%, rgba(180,255,80,.78) 22%, rgba(95,255,0,.34) 52%, transparent 100%),
+  radial-gradient(ellipse 4.5% 58% at 94% 34%, rgba(255,255,220,.92) 0%, rgba(190,255,90,.78) 22%, rgba(95,255,0,.38) 48%, transparent 100%),
+  #64f000!important;
+ filter:drop-shadow(0 0 2px rgba(100,240,0,.75)) drop-shadow(0 0 5px rgba(100,240,0,.35))!important;
+}
+body header.storeHeader>img.headerCenterLogo{
+ filter:drop-shadow(0 0 4px rgba(76,255,0,.20))!important;
+}
+@media(max-width:650px){
+ body header.storeHeader>img.headerCenterLogo{
+  width:clamp(190px,56vw,245px)!important;
+  max-width:64%!important;
+  height:92px!important;
+  max-height:92px!important;
+ }
+ body header.storeHeader>.menu:after{font-size:29px!important}
+ body header.storeHeader .headerSearch svg,body header.storeHeader .adminAccess svg{width:24px!important;height:24px!important}
+ body header.storeHeader .cartbtn .bagIcon{width:27px!important;height:29px!important}
+}
+@media(max-width:390px){
+ body header.storeHeader>img.headerCenterLogo{
+  width:clamp(180px,54vw,225px)!important;
+  max-width:62%!important;
+  height:86px!important;
+  max-height:86px!important;
+ }
+}
