@@ -930,3 +930,29 @@ body .quickSearchBar .quickSearchFake{
   max-height:96px!important;
  }
 }
+
+
+/* Compact header reference: subtle green aura behind the centered logo */
+body header.storeHeader{
+ background:
+  radial-gradient(ellipse 34% 58% at 50% 48%,
+   rgba(62,255,0,.22) 0%,
+   rgba(35,190,0,.12) 38%,
+   rgba(12,70,0,.06) 62%,
+   transparent 100%),
+  #030303!important;
+}
+body header.storeHeader>img.headerCenterLogo{
+ filter:drop-shadow(0 0 5px rgba(76,255,0,.24))!important;
+}
+@media(max-width:650px){
+ body header.storeHeader{
+  background:
+   radial-gradient(ellipse 38% 60% at 50% 48%,
+    rgba(62,255,0,.24) 0%,
+    rgba(35,190,0,.13) 40%,
+    rgba(12,70,0,.06) 65%,
+    transparent 100%),
+   #030303!important;
+ }
+}
