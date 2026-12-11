@@ -356,3 +356,23 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  }
 }
 </style>
+
+<style id="neto-header-reference-glow-final-refinement">
+@media(max-width:650px){
+ /* Brilhos finos e suaves, alinhados ao eixo da faixa geométrica. */
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{
+  background:
+   radial-gradient(ellipse 18px 2.8px at 7% 50%,rgba(255,255,255,.82) 0%,rgba(210,255,165,.68) 22%,rgba(125,255,26,.28) 52%,transparent 100%),
+   radial-gradient(ellipse 23px 2.8px at 51% 50%,rgba(255,255,255,.78) 0%,rgba(210,255,165,.64) 22%,rgba(125,255,26,.25) 52%,transparent 100%),
+   radial-gradient(ellipse 18px 2.8px at 92% 50%,rgba(255,255,255,.82) 0%,rgba(210,255,165,.68) 22%,rgba(125,255,26,.28) 52%,transparent 100%)!important;
+  filter:drop-shadow(0 0 2px rgba(125,255,26,.48))!important;
+ }
+ #netoReferenceHeader .nr-line path,
+ #netoReferenceHeader .nr-line-bottom path{
+  stroke:#7dff1a!important;
+  filter:drop-shadow(0 0 1px rgba(220,255,190,.85))
+         drop-shadow(0 0 3px rgba(125,255,26,.58))!important;
+ }
+}
+</style>
