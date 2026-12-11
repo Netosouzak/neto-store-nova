@@ -1057,3 +1057,10 @@ body nav.categoryShortcuts>a span{
  }
  body nav.categoryShortcuts>a span{font-size:37px!important}
 }
+
+/* FINAL QUICK CATEGORY STRIP — mobile reference cards */
+nav.categoryShortcuts{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;gap:14px!important;padding:18px 4%!important;overflow-x:auto!important;background:#050505!important;border:0!important}
+nav.categoryShortcuts>a{box-sizing:border-box!important;flex:0 0 142px!important;width:142px!important;min-width:142px!important;max-width:142px!important;height:124px!important;min-height:124px!important;padding:14px 8px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;border:1px solid rgba(125,155,65,.34)!important;border-radius:22px!important;background:linear-gradient(145deg,#10110d,#080808)!important;color:#aaa!important;font-size:15px!important;font-weight:600!important;letter-spacing:.5px!important;white-space:normal!important;text-align:center!important;box-shadow:none!important}
+nav.categoryShortcuts>a span{font-size:38px!important;line-height:1!important;color:#a7a7a7!important;filter:grayscale(.65) saturate(.45)!important}
+nav.categoryShortcuts>a:hover{border-color:rgba(125,255,0,.45)!important;box-shadow:0 0 12px rgba(125,255,0,.06)!important}
+@media(min-width:700px){nav.categoryShortcuts>a{flex-basis:180px!important;width:180px!important;min-width:180px!important;max-width:180px!important;height:150px!important;min-height:150px!important;font-size:18px!important}nav.categoryShortcuts>a span{font-size:46px!important}}
