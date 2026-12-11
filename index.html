@@ -317,3 +317,23 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  }
 }
 </style>
+
+<style id="neto-header-reference-line-glints-final">
+@media(max-width:650px){
+ /* Brilhos localizados nas duas linhas: mais próximos da referência, sem neon exagerado. */
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{
+  height:11px!important;
+  background:
+   radial-gradient(ellipse 24px 7px at 7% 50%,rgba(255,255,255,.98) 0%,rgba(215,255,175,.95) 18%,rgba(125,255,26,.6) 48%,transparent 100%),
+   radial-gradient(ellipse 30px 7px at 51% 50%,rgba(255,255,255,.96) 0%,rgba(215,255,175,.92) 18%,rgba(125,255,26,.55) 48%,transparent 100%),
+   radial-gradient(ellipse 24px 7px at 92% 50%,rgba(255,255,255,.98) 0%,rgba(215,255,175,.95) 18%,rgba(125,255,26,.6) 48%,transparent 100%)!important;
+  filter:drop-shadow(0 0 5px rgba(125,255,26,.65))!important;
+ }
+ #netoReferenceHeader .nr-line path,
+ #netoReferenceHeader .nr-line-bottom path{
+  stroke:#7dff1a!important;
+  filter:drop-shadow(0 0 3px rgba(125,255,26,.9)) drop-shadow(0 0 7px rgba(125,255,26,.55))!important;
+ }
+}
+</style>
