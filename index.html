@@ -1,247 +1,137 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#050505"/><title>Neto Store | Tecnologia, Games & Estilo</title><meta name="description" content="Neto Store: tecnologia, acessórios, games e novidades."><link rel="stylesheet" href="style.css?v=header-reference-tuned-20261210-1"/>
 
-<style id="neto-real-horizontal-logo">
-#netoReferenceHeader .nr-brand{justify-self:center;display:flex;align-items:center;justify-content:center;width:100%;min-width:0}
-#netoReferenceHeader .nr-logo{width:clamp(230px,51vw,760px)!important;height:clamp(75px,12vw,175px)!important;max-width:100%;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:none}
-#netoReferenceHeader .nr-brand-name{display:none!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-brand{width:100%;overflow:visible}
- #netoReferenceHeader .nr-logo{width:clamp(165px,48vw,245px)!important;height:58px!important}
-}
-</style><style id="neto-header-layout-clean">
-#netoReferenceHeader{display:block;width:100%;box-sizing:border-box;background:#020302;color:#f7f7f7;position:relative;z-index:20;font-family:Manrope,Arial,sans-serif;margin:0;padding:0;overflow:hidden}
-#netoReferenceHeader *{box-sizing:border-box}
-#netoReferenceHeader .nr-top{height:clamp(105px,13vw,190px);display:grid;grid-template-columns:minmax(65px,1fr) minmax(0,2.3fr) minmax(115px,1fr);align-items:center;gap:12px;padding:0 4%;position:relative;background:#020302}
-#netoReferenceHeader .nr-corner{position:absolute;top:0;width:clamp(95px,24vw,330px);height:clamp(24px,3vw,44px);background:#7cff00;pointer-events:none}
-#netoReferenceHeader .nr-corner.left{left:0;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}
-#netoReferenceHeader .nr-corner.right{right:0;clip-path:polygon(0 0,100% 0,100% 100%,10% 100%)}
-#netoReferenceHeader .nr-menu{justify-self:start;display:grid;place-items:center;width:42px;height:44px;background:transparent;border:0;color:#fff;padding:0;cursor:pointer;z-index:2}
-#netoReferenceHeader .nr-menu svg{display:block;width:38px;height:34px;stroke:#fff;stroke-width:4.5;stroke-linecap:round}
-#netoReferenceHeader .nr-brand{position:static;transform:none;justify-self:center;display:flex;align-items:center;justify-content:center;width:100%;min-width:0;max-width:100%;z-index:1}
-#netoReferenceHeader .nr-logo{display:block;width:100%;max-width:clamp(250px,54vw,780px);height:auto;max-height:calc(100% - 14px);object-fit:contain;object-position:center;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:none}
-#netoReferenceHeader .nr-actions{position:static;justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.5vw,34px);min-width:0;margin:0;z-index:2}
-#netoReferenceHeader .nr-actions button{position:relative;display:grid;place-items:center;flex:0 0 auto;width:42px;height:44px;background:transparent;border:0;color:#fff;padding:0;cursor:pointer}
-#netoReferenceHeader .nr-actions svg{display:block;width:35px;height:35px;stroke:#f6f6f6;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-#netoReferenceHeader .nr-cart-count{position:absolute;right:-3px;top:-2px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#7cff00;color:#050505;font-weight:900;font-size:12px}
-#netoReferenceHeader .nr-search-row{padding:0 4%;background:#020302}
-#netoReferenceHeader .nr-search{height:clamp(50px,7vw,105px);width:100%;border-radius:clamp(12px,1.8vw,26px);background:#f6f6f6;display:flex;align-items:center;gap:clamp(12px,2.5vw,38px);padding:0 clamp(15px,2.7vw,42px);color:#050505;cursor:pointer;border:0;overflow:hidden}
-#netoReferenceHeader .nr-search svg{width:clamp(27px,4vw,60px);height:clamp(27px,4vw,60px);stroke:#050505;stroke-width:3;fill:none;flex:none}
-#netoReferenceHeader .nr-search span{flex:1;min-width:0;font-size:clamp(17px,3vw,45px);font-weight:650;color:#858585;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
-#netoReferenceHeader .nr-search b{display:grid;place-items:center;align-self:stretch;flex:0 0 clamp(48px,6.5vw,95px);margin-right:calc(clamp(15px,2.7vw,42px)*-1);background:#7cff00;color:#050505;font-size:clamp(24px,4vw,60px);border-radius:0 clamp(12px,1.8vw,26px) clamp(12px,1.8vw,26px) 0}
-#netoReferenceHeader .nr-delivery{min-height:clamp(58px,8vw,120px);display:flex;align-items:center;gap:clamp(9px,1.8vw,27px);padding:clamp(9px,1.5vw,22px) 4% 0;background:#020302;font-size:clamp(15px,2.8vw,42px);line-height:1.1}
-#netoReferenceHeader .nr-pin{width:clamp(28px,5vw,75px);height:clamp(32px,5.3vw,80px);flex:none;fill:#7cff00}
-#netoReferenceHeader .nr-delivery strong{font-weight:850;white-space:nowrap}
-#netoReferenceHeader .nr-cep{background:transparent;border:0;padding:0;color:#f5f5f5;text-decoration:underline;text-underline-offset:5px;cursor:pointer;white-space:nowrap;font:inherit}
-#netoReferenceHeader .nr-bottom-line{height:clamp(4px,.65vw,10px);background:#7cff00;position:relative;margin-top:clamp(8px,1.2vw,18px)}
-#netoReferenceHeader .nr-slashes{position:absolute;right:4%;bottom:100%;display:flex;gap:clamp(7px,1.4vw,21px);height:clamp(25px,4vw,60px);align-items:stretch}
-#netoReferenceHeader .nr-slashes i{display:block;width:clamp(17px,3vw,45px);background:#7cff00;transform:skewX(-28deg)}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{height:78px;grid-template-columns:32px minmax(0,1fr) 64px;gap:5px;padding:0 4%}
- #netoReferenceHeader .nr-corner{height:12px;width:25vw}
- #netoReferenceHeader .nr-menu{width:30px;height:34px}
- #netoReferenceHeader .nr-menu svg{width:29px;height:26px;stroke-width:4}
- #netoReferenceHeader .nr-brand{overflow:hidden}
- #netoReferenceHeader .nr-logo{width:100%;max-width:100%;max-height:67px}
- #netoReferenceHeader .nr-actions{gap:5px}
- #netoReferenceHeader .nr-actions button{width:28px;height:32px}
- #netoReferenceHeader .nr-actions svg{width:26px;height:28px;stroke-width:2.3}
- #netoReferenceHeader .nr-cart-count{right:-3px;top:-3px;width:18px;height:18px;font-size:10px}
- #netoReferenceHeader .nr-search-row{padding:0 4%}
- #netoReferenceHeader .nr-search{height:45px;border-radius:11px;padding:0 12px;gap:10px}
- #netoReferenceHeader .nr-search svg{width:24px;height:24px;stroke-width:2.7}
- #netoReferenceHeader .nr-search span{font-size:16px}
- #netoReferenceHeader .nr-search b{flex-basis:45px;font-size:25px;margin-right:-12px;border-radius:0 11px 11px 0}
- #netoReferenceHeader .nr-delivery{min-height:46px;padding:7px 4% 0;gap:7px;font-size:13px}
- #netoReferenceHeader .nr-pin{width:25px;height:28px}
- #netoReferenceHeader .nr-bottom-line{height:4px;margin-top:8px}
- #netoReferenceHeader .nr-slashes{height:23px;gap:6px;right:4%}
- #netoReferenceHeader .nr-slashes i{width:16px}
-}
-@media(max-width:360px){
- #netoReferenceHeader .nr-top{grid-template-columns:28px minmax(0,1fr) 58px;padding:0 3%;gap:4px}
- #netoReferenceHeader .nr-menu svg{width:26px}
- #netoReferenceHeader .nr-actions{gap:3px}
- #netoReferenceHeader .nr-actions button{width:26px}
- #netoReferenceHeader .nr-actions svg{width:24px}
- #netoReferenceHeader .nr-search span{font-size:14px}
- #netoReferenceHeader .nr-delivery{font-size:12px;gap:6px}
-}
-</style><style id="neto-store-width-and-header-fix">
+<style id="neto-store-width-and-header-fix">
 html,body{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
 body>*{box-sizing:border-box}
-body>header#netoReferenceHeader,body>nav.categoryShortcuts,body>section.topShowcase,body>main,body>footer{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+body>nav.categoryShortcuts,body>section.topShowcase,body>main,body>footer{display:block;width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
 body>main{margin-top:0!important}
-#netoReferenceHeader{width:100%!important;max-width:none!important}
-#netoReferenceHeader .nr-top{width:100%!important;max-width:none!important}
-#netoReferenceHeader .nr-search-row,#netoReferenceHeader .nr-delivery,#netoReferenceHeader .nr-bottom-line{width:100%!important;max-width:none!important}
 .categoryShortcuts,.topShowcase,.dailyOffers,.shop,.hero,.manifesto,.story{width:100%!important;max-width:none!important;box-sizing:border-box!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{height:82px!important;grid-template-columns:32px minmax(0,1fr) 68px!important;gap:6px!important;padding:0 4%!important}
- #netoReferenceHeader .nr-brand{width:100%!important;max-width:100%!important;min-width:0!important}
- #netoReferenceHeader .nr-logo{width:clamp(145px,43vw,205px)!important;height:70px!important;max-width:100%!important;max-height:70px!important;object-fit:contain!important}
- #netoReferenceHeader .nr-actions{gap:5px!important}
- #netoReferenceHeader .nr-actions button{width:28px!important;height:32px!important}
- #netoReferenceHeader .nr-actions svg{width:25px!important;height:26px!important}
- #netoReferenceHeader .nr-search-row{padding:0 4%!important}
- #netoReferenceHeader .nr-search{width:100%!important;height:48px!important}
- #netoReferenceHeader .nr-delivery{min-height:48px!important;padding:8px 4% 0!important;font-size:14px!important;gap:8px!important}
-}
 </style><style id="neto-store-layout-final-fix">
 html,body{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
 body{display:block!important;position:relative!important}
-body>header#netoReferenceHeader,body>nav.categoryShortcuts,body>section.topShowcase,body>main,body>footer{width:100vw!important;max-width:100vw!important;min-width:0!important;margin-left:0!important;margin-right:0!important;left:0!important;box-sizing:border-box!important}
+body>nav.categoryShortcuts,body>section.topShowcase,body>main,body>footer{width:100vw!important;max-width:100vw!important;min-width:0!important;margin-left:0!important;margin-right:0!important;left:0!important;box-sizing:border-box!important}
 body>main{display:block!important}
 body>main>section{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-#netoReferenceHeader{width:100vw!important;max-width:100vw!important;overflow:hidden!important}
-#netoReferenceHeader .nr-top{width:100%!important;display:grid!important;grid-template-columns:42px minmax(0,1fr) 92px!important;gap:8px!important;padding:0 4%!important;overflow:hidden!important}
-#netoReferenceHeader .nr-brand{position:static!important;transform:none!important;justify-self:center!important;width:100%!important;min-width:0!important;max-width:100%!important;overflow:hidden!important}
-#netoReferenceHeader .nr-logo{width:100%!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
-#netoReferenceHeader .nr-actions{display:flex!important;position:static!important;justify-self:end!important;gap:10px!important;min-width:0!important}
-#netoReferenceHeader .nr-actions button{width:34px!important;height:38px!important;flex:0 0 34px!important}
-#netoReferenceHeader .nr-actions svg{width:29px!important;height:29px!important}
-#netoReferenceHeader .nr-search-row{display:block!important;width:100%!important;padding:0 4%!important}
-#netoReferenceHeader .nr-search{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important}
-#netoReferenceHeader .nr-search span{min-width:0!important;flex:1 1 auto!important}
-#netoReferenceHeader .nr-delivery{display:flex!important;width:100%!important;max-width:100%!important;flex-wrap:nowrap!important;min-width:0!important}
-#netoReferenceHeader .nr-delivery strong,#netoReferenceHeader .nr-cep{white-space:nowrap!important}
 body>nav.categoryShortcuts{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;align-items:stretch!important;gap:9px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:13px 4%!important;scrollbar-width:none!important}
 body>nav.categoryShortcuts::-webkit-scrollbar{display:none!important}
 body>nav.categoryShortcuts>a{display:flex!important;flex:0 0 104px!important;width:104px!important;min-width:104px!important;max-width:104px!important;min-height:82px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
 body>section.topShowcase{display:block!important;overflow:hidden!important}
 body>section.topShowcase .showcaseTrack{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;overflow-x:auto!important}
 body>section.topShowcase .showcaseCard{flex:0 0 88vw!important;max-width:88vw!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{height:78px!important;grid-template-columns:30px minmax(0,1fr) 64px!important;gap:5px!important;padding:0 4%!important}
- #netoReferenceHeader .nr-menu{width:29px!important;height:34px!important}
- #netoReferenceHeader .nr-menu svg{width:28px!important;height:26px!important}
- #netoReferenceHeader .nr-logo{width:100%!important;height:60px!important;max-width:100%!important;max-height:60px!important}
- #netoReferenceHeader .nr-actions{gap:4px!important}
- #netoReferenceHeader .nr-actions button{width:27px!important;height:31px!important;flex-basis:27px!important}
- #netoReferenceHeader .nr-actions svg{width:24px!important;height:25px!important}
- #netoReferenceHeader .nr-search{height:48px!important;border-radius:11px!important;padding:0 12px!important;gap:10px!important}
- #netoReferenceHeader .nr-search svg{width:24px!important;height:24px!important;flex:0 0 24px!important}
- #netoReferenceHeader .nr-search span{font-size:16px!important}
- #netoReferenceHeader .nr-search b{flex:0 0 45px!important;font-size:25px!important;margin-right:-12px!important;border-radius:0 11px 11px 0!important}
- #netoReferenceHeader .nr-delivery{min-height:44px!important;padding:7px 4% 0!important;gap:7px!important;font-size:13px!important}
- #netoReferenceHeader .nr-pin{width:25px!important;height:28px!important;flex:0 0 25px!important}
- #netoReferenceHeader .nr-delivery strong,#netoReferenceHeader .nr-cep{font-size:13px!important}
- body>nav.categoryShortcuts>a{flex-basis:94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;min-height:78px!important}
- body>section.topShowcase .showcaseCard{flex-basis:88vw!important;max-width:88vw!important;height:265px!important}
- body>main>section{padding-left:4%!important;padding-right:4%!important}
-}
-</style><style id="neto-header-grid-structure-fix">
-#netoReferenceHeader{display:flex!important;flex-direction:column!important;position:relative!important;width:100%!important;max-width:100%!important;overflow:hidden!important}
-#netoReferenceHeader .nr-top{position:relative!important;display:grid!important;grid-template-columns:40px minmax(0,1fr) 78px!important;grid-template-areas:"menu brand actions"!important;align-items:center!important;gap:8px!important;width:100%!important;height:88px!important;min-height:88px!important;padding:0 16px!important;box-sizing:border-box!important;overflow:hidden!important}
-#netoReferenceHeader .nr-corner{position:absolute!important;top:0!important;z-index:0!important;width:22%!important;height:7px!important;pointer-events:none!important}
-#netoReferenceHeader .nr-corner.left{left:12px!important}
-#netoReferenceHeader .nr-corner.right{right:12px!important}
-#netoReferenceHeader .nr-menu{grid-area:menu!important;position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;width:38px!important;height:42px!important;margin:0!important;padding:0!important}
-#netoReferenceHeader .nr-brand{grid-area:brand!important;position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;justify-self:center!important;width:100%!important;height:76px!important;min-width:0!important;max-width:100%!important;margin:0!important;transform:none!important;overflow:hidden!important}
-#netoReferenceHeader .nr-logo{display:block!important;width:100%!important;height:76px!important;max-width:100%!important;max-height:76px!important;object-fit:contain!important;object-position:center!important}
-#netoReferenceHeader .nr-actions{grid-area:actions!important;position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;justify-self:end!important;width:78px!important;min-width:78px!important;margin:0!important;gap:7px!important}
-#netoReferenceHeader .nr-actions button{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:34px!important;height:38px!important;flex:0 0 34px!important;margin:0!important;padding:0!important}
-#netoReferenceHeader .nr-actions svg{width:28px!important;height:28px!important}
-#netoReferenceHeader .nr-search-row{position:relative!important;display:block!important;width:100%!important;max-width:100%!important;height:auto!important;margin:0!important;padding:0 16px!important;box-sizing:border-box!important;transform:none!important}
-#netoReferenceHeader .nr-search{position:relative!important;display:flex!important;align-items:center!important;width:100%!important;height:52px!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important;overflow:hidden!important}
-#netoReferenceHeader .nr-search svg{flex:0 0 25px!important;width:25px!important;height:25px!important}
-#netoReferenceHeader .nr-search span{display:block!important;flex:1 1 0!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-#netoReferenceHeader .nr-search b{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 48px!important;height:52px!important;margin:0 -12px 0 8px!important}
-#netoReferenceHeader .nr-delivery{position:relative!important;display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;max-width:100%!important;min-height:48px!important;margin:0!important;padding:10px 16px 0!important;box-sizing:border-box!important;overflow:hidden!important}
-#netoReferenceHeader .nr-delivery strong,#netoReferenceHeader .nr-cep{font-size:14px!important;white-space:nowrap!important}
-#netoReferenceHeader .nr-pin{width:24px!important;height:28px!important;flex:0 0 24px!important}
-#netoReferenceHeader .nr-bottom-line{position:relative!important;width:100%!important;height:12px!important;margin:0!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{grid-template-columns:34px minmax(0,1fr) 68px!important;grid-template-areas:"menu brand actions"!important;height:82px!important;min-height:82px!important;padding:0 12px!important;gap:5px!important}
- #netoReferenceHeader .nr-menu{width:32px!important;height:38px!important}
- #netoReferenceHeader .nr-menu svg{width:30px!important;height:28px!important}
- #netoReferenceHeader .nr-brand{height:68px!important}
- #netoReferenceHeader .nr-logo{height:65px!important;max-height:65px!important;width:100%!important}
- #netoReferenceHeader .nr-actions{width:68px!important;min-width:68px!important;gap:3px!important}
- #netoReferenceHeader .nr-actions button{width:30px!important;height:34px!important;flex-basis:30px!important}
- #netoReferenceHeader .nr-actions svg{width:25px!important;height:25px!important}
- #netoReferenceHeader .nr-search-row{padding:0 12px!important}
- #netoReferenceHeader .nr-search{height:48px!important;border-radius:12px!important;padding:0 11px!important;gap:8px!important}
- #netoReferenceHeader .nr-search b{height:48px!important;flex-basis:42px!important;margin-right:-11px!important}
- #netoReferenceHeader .nr-delivery{min-height:44px!important;padding:8px 12px 0!important;gap:6px!important}
- #netoReferenceHeader .nr-delivery strong,#netoReferenceHeader .nr-cep{font-size:12px!important}
-}
-</style><style id="neto-header-green-trim-refinement">
-#netoReferenceHeader .nr-corner{width:13%!important;height:7px!important}
-#netoReferenceHeader .nr-bottom-line{height:5px!important;margin-top:8px!important}
-#netoReferenceHeader .nr-slashes{height:28px!important;gap:8px!important;right:4%!important}
-#netoReferenceHeader .nr-slashes i{width:19px!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-corner{width:12%!important;height:6px!important}
- #netoReferenceHeader .nr-bottom-line{height:5px!important;margin-top:7px!important}
- #netoReferenceHeader .nr-slashes{height:24px!important;gap:7px!important;right:5%!important}
- #netoReferenceHeader .nr-slashes i{width:15px!important}
-}
-</style><style id="neto-header-angular-green-lines">
-#netoReferenceHeader .nr-corner{display:none!important}
-#netoReferenceHeader .nr-search-row{position:relative!important;padding-top:0!important}
-#netoReferenceHeader .nr-search-row:before{content:""!important;display:block!important;width:100%!important;height:3px!important;margin:0 0 18px!important;background:#39ff00!important;clip-path:polygon(0 35%,78% 35%,81% 0,84% 0,82% 35%,100% 35%,100% 100%,0 100%)!important;box-shadow:0 0 5px #39ff0066!important}
-#netoReferenceHeader .nr-bottom-line{position:relative!important;width:100%!important;height:4px!important;margin:12px 0 0!important;background:#39ff00!important;clip-path:polygon(0 45%,78% 45%,82% 0,86% 0,83% 45%,100% 45%,100% 100%,0 100%)!important;box-shadow:0 0 5px #39ff0066!important}
-#netoReferenceHeader .nr-slashes{display:none!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-search-row:before{height:2px!important;margin-bottom:13px!important}
- #netoReferenceHeader .nr-bottom-line{height:3px!important;margin-top:9px!important}
-}
-</style><style id="neto-header-two-reference-contours">
-#netoReferenceHeader .nr-corner,#netoReferenceHeader .nr-slashes{display:none!important}
-#netoReferenceHeader .nr-top{position:relative!important;margin-bottom:24px!important;overflow:visible!important}
-#netoReferenceHeader .nr-top:after{content:""!important;position:absolute!important;left:0!important;right:0!important;bottom:-24px!important;height:24px!important;background:#39ff00!important;clip-path:polygon(0 28%,18% 28%,20% 70%,80% 70%,82% 28%,100% 28%,100% 53%,84% 53%,81% 95%,19% 95%,17% 53%,0 53%)!important;filter:drop-shadow(0 0 2px #39ff0066)!important;pointer-events:none!important}
-#netoReferenceHeader .nr-bottom-line{display:block!important;position:relative!important;width:100%!important;height:22px!important;margin:10px 0 0!important;background:#39ff00!important;clip-path:polygon(0 70%,82% 70%,88% 0,91% 0,85% 70%,100% 70%,100% 95%,0 95%)!important;filter:drop-shadow(0 0 2px #39ff0066)!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{margin-bottom:18px!important}
- #netoReferenceHeader .nr-top:after{height:18px!important;bottom:-18px!important;clip-path:polygon(0 28%,18% 28%,20% 70%,80% 70%,82% 28%,100% 28%,100% 53%,84% 53%,81% 95%,19% 95%,17% 53%,0 53%)!important}
- #netoReferenceHeader .nr-bottom-line{height:16px!important;margin-top:8px!important;clip-path:polygon(0 70%,82% 70%,88% 0,91% 0,85% 70%,100% 70%,100% 95%,0 95%)!important}
-}
+@media(max-width:520px){body>nav.categoryShortcuts>a{flex-basis:94px!important;width:94px!important;min-width:94px!important;max-width:94px!important;min-height:78px!important}
+body>section.topShowcase .showcaseCard{flex-basis:88vw!important;max-width:88vw!important;height:265px!important}
+body>main>section{padding-left:4%!important;padding-right:4%!important}}
 </style>
-<style id="neto-header-reference-final-20261210">
-/* Ajuste final do cabeçalho conforme referência enviada: preserva logo e funcionalidades. */
-#netoReferenceHeader{background:#050605!important;color:#f7f7f7!important}
-#netoReferenceHeader .nr-top{height:clamp(125px,15vw,225px)!important;min-height:0!important;grid-template-columns:minmax(55px,1fr) minmax(0,2.8fr) minmax(95px,1fr)!important;gap:clamp(8px,1.5vw,22px)!important;padding:0 5%!important;margin-bottom:0!important;overflow:visible!important}
-#netoReferenceHeader .nr-brand{width:100%!important;max-width:100%!important;overflow:visible!important}
-#netoReferenceHeader .nr-logo{width:clamp(250px,48vw,740px)!important;height:clamp(100px,14vw,205px)!important;max-height:100%!important;max-width:100%!important;object-fit:contain!important}
-#netoReferenceHeader .nr-menu svg{width:clamp(32px,4.2vw,58px)!important;height:clamp(30px,3.8vw,52px)!important;stroke-width:3.5!important}
-#netoReferenceHeader .nr-actions{gap:clamp(8px,2vw,30px)!important}
-#netoReferenceHeader .nr-actions button{width:clamp(34px,4vw,58px)!important;height:clamp(38px,4.5vw,64px)!important}
-#netoReferenceHeader .nr-actions svg{width:clamp(30px,3.5vw,50px)!important;height:clamp(30px,3.5vw,50px)!important}
-#netoReferenceHeader .nr-cart-count{width:clamp(22px,3.2vw,42px)!important;height:clamp(22px,3.2vw,42px)!important;font-size:clamp(12px,1.7vw,24px)!important;right:-5px!important;top:-5px!important}
-#netoReferenceHeader .nr-top:after{bottom:-20px!important;height:20px!important;clip-path:polygon(0 20%,17% 20%,19% 75%,81% 75%,83% 20%,100% 20%,100% 48%,85% 48%,82% 100%,18% 100%,15% 48%,0 48%)!important}
-#netoReferenceHeader .nr-search-row{padding:0 4.3%!important}
-#netoReferenceHeader .nr-search-row:before{height:0!important;margin:0!important;display:none!important}
-#netoReferenceHeader .nr-search{height:clamp(60px,7.2vw,110px)!important;border-radius:clamp(14px,1.8vw,26px)!important;padding:0 clamp(18px,3vw,45px)!important;gap:clamp(12px,2.5vw,38px)!important}
-#netoReferenceHeader .nr-search svg{width:clamp(30px,4vw,60px)!important;height:clamp(30px,4vw,60px)!important}
-#netoReferenceHeader .nr-search span{font-size:clamp(18px,3vw,45px)!important;font-weight:500!important}
-#netoReferenceHeader .nr-search b{flex-basis:clamp(55px,9.3vw,140px)!important;margin-right:calc(clamp(18px,3vw,45px)*-1)!important;background:#58e900!important;color:#fff!important}
-#netoReferenceHeader .nr-delivery{min-height:clamp(60px,7.5vw,115px)!important;padding:clamp(12px,1.8vw,26px) 5% 0!important;gap:clamp(10px,1.8vw,27px)!important;font-size:clamp(16px,2.8vw,42px)!important}
-#netoReferenceHeader .nr-pin{width:clamp(30px,4.5vw,68px)!important;height:clamp(34px,5vw,75px)!important;fill:none!important;stroke:#f7f7f7!important}
-#netoReferenceHeader .nr-cep{color:#58e900!important;font-weight:750!important;text-underline-offset:5px!important}
-#netoReferenceHeader .nr-bottom-line{height:clamp(5px,.7vw,11px)!important;margin:clamp(8px,1vw,15px) 0 0!important;clip-path:polygon(0 55%,80% 55%,85% 0,88% 0,83% 55%,100% 55%,100% 100%,0 100%)!important;background:#58e900!important}
-@media(max-width:520px){
- #netoReferenceHeader .nr-top{height:112px!important;grid-template-columns:32px minmax(0,1fr) 64px!important;gap:5px!important;padding:0 4%!important;margin-bottom:18px!important}
- #netoReferenceHeader .nr-logo{width:clamp(180px,58vw,290px)!important;height:92px!important;max-height:92px!important}
- #netoReferenceHeader .nr-menu{width:30px!important;height:36px!important}
- #netoReferenceHeader .nr-menu svg{width:30px!important;height:27px!important}
- #netoReferenceHeader .nr-actions{gap:4px!important}
- #netoReferenceHeader .nr-actions button{width:29px!important;height:34px!important}
- #netoReferenceHeader .nr-actions svg{width:26px!important;height:26px!important}
- #netoReferenceHeader .nr-cart-count{width:21px!important;height:21px!important;font-size:12px!important;right:-3px!important;top:-3px!important}
- #netoReferenceHeader .nr-top:after{height:18px!important;bottom:-18px!important}
- #netoReferenceHeader .nr-search-row{padding:0 5.5%!important}
- #netoReferenceHeader .nr-search{height:49px!important;border-radius:13px!important;padding:0 12px!important;gap:9px!important}
- #netoReferenceHeader .nr-search svg{width:29px!important;height:29px!important}
- #netoReferenceHeader .nr-search span{font-size:16px!important}
- #netoReferenceHeader .nr-search b{flex-basis:45px!important;margin-right:-12px!important;font-size:27px!important}
- #netoReferenceHeader .nr-delivery{min-height:49px!important;padding:9px 5% 0!important;gap:7px!important;font-size:14px!important}
- #netoReferenceHeader .nr-pin{width:27px!important;height:30px!important}
- #netoReferenceHeader .nr-bottom-line{height:5px!important;margin-top:8px!important}
+
+<style id="neto-header">
+/* ===== Cabeçalho Neto Store =====
+   Para mudar cores e tamanhos, edite as variáveis abaixo. */
+#netoReferenceHeader{
+  --nr-fundo:#050605;
+  --nr-verde:#58e900;
+  --nr-neon:#7dff1a;
+  --nr-texto:#fff;
+  --nr-cinza:#6b6f72;
+  --nr-margem:max(16px,calc((100% - 1100px)/2));
+  --nr-logo:clamp(190px,46vw,420px);
+  background:var(--nr-fundo);color:var(--nr-texto);
+  font-family:Manrope,Arial,sans-serif;
+  /* anula as regras globais "header{...}" do style.css */
+  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;gap:0!important;
+  border:0!important;position:relative!important;z-index:20;overflow:hidden;
+}
+:where(#netoReferenceHeader button,#netoReferenceHeader a){font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+:where(#netoReferenceHeader svg){display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#netoReferenceHeader :focus-visible{outline:2px solid var(--nr-neon);outline-offset:3px;border-radius:6px}
+
+/* Linha 1: menu, logo, conta e sacola */
+.nr-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+  padding:14px var(--nr-margem) 0}
+.nr-icon{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;
+  padding:0;border:0;background:none;cursor:pointer;text-decoration:none}
+.nr-icon svg{width:30px;height:30px;stroke-width:2}
+.nr-menu{justify-self:start}
+.nr-brand{display:block;line-height:0}
+.nr-logo{width:var(--nr-logo);height:auto;display:block}
+.nr-actions{justify-self:end;display:flex;align-items:center;gap:6px}
+.nr-cart-count{position:absolute;top:-2px;right:-6px;min-width:22px;height:22px;padding:0 6px;
+  border-radius:11px;background:var(--nr-verde);color:#000;font-size:12px;font-weight:700;
+  display:grid;place-items:center;line-height:1}
+
+/* Linhas verdes com brilho */
+.nr-line{display:block;width:100%;height:24px;overflow:visible;margin-top:2px;pointer-events:none}
+.nr-line path{fill:none;stroke:var(--nr-neon);stroke-width:3;vector-effect:non-scaling-stroke;
+  filter:drop-shadow(0 0 4px var(--nr-neon)) drop-shadow(0 0 10px rgba(125,255,26,.55))}
+
+/* Busca */
+.nr-search-row{padding:10px var(--nr-margem) 0}
+.nr-search{display:flex;align-items:stretch;width:100%;height:52px;padding:0;border:0;cursor:text;
+  background:#fff;color:#111;border-radius:12px;overflow:hidden;text-align:left}
+.nr-search .nr-lupa{display:grid;place-items:center;padding:0 12px 0 18px}
+.nr-search .nr-lupa svg{width:24px;height:24px;stroke-width:2.2}
+.nr-search .nr-placeholder{flex:1;min-width:0;display:flex;align-items:center;
+  color:var(--nr-cinza);font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr-search .nr-go{flex:0 0 64px;display:grid;place-items:center;background:var(--nr-verde);color:#fff}
+.nr-search .nr-go svg{width:26px;height:26px;stroke-width:2.2}
+
+/* CEP */
+.nr-delivery{display:flex;align-items:center;gap:8px;padding:14px var(--nr-margem) 0;
+  font-size:15px;white-space:nowrap}
+.nr-pin{flex:0 0 22px;width:22px;height:26px;stroke-width:2}
+.nr-delivery strong{font-weight:600}
+.nr-cep{padding:0;border:0;background:none;cursor:pointer;color:var(--nr-neon);
+  font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+#netoReferenceHeader .nr-line-bottom{margin-top:10px}
+
+@media(min-width:700px){
+  .nr-top{padding-top:20px}
+  .nr-icon{width:48px;height:48px}.nr-icon svg{width:34px;height:34px}
+  .nr-search{height:60px}.nr-search .nr-placeholder{font-size:18px}
+  .nr-delivery{font-size:17px}
 }
 </style>
 <body>
-<header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store"><div class="nr-top"><span class="nr-corner left"></span><span class="nr-corner right"></span><button class="nr-menu" type="button" aria-label="Menu" onclick="document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth'})"><svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg></button><a class="nr-brand" href="#top"><img class="nr-logo" src="assets/logo-neto-header.svg" alt="Neto Store"/></a><div class="nr-actions"><a class="adminAccess" href="/gestao/" aria-label="Minha conta"><svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="8"/><path d="M5 36c0-9 6-14 15-14s15 5 15 14"/></svg></a><button id="cartToggle" type="button" aria-label="Abrir sacola"><svg viewBox="0 0 40 40"><path d="M3 5h5l5 25h21l4-19H11M16 35h.1M31 35h.1"/></svg><span class="nr-cart-count" id="headerCartCount">0</span></button></div></div><div class="nr-search-row"><button class="nr-search" type="button" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10"/></svg><span>Busque produtos na Neto Store...</span><b>⌕</b></button></div><div class="nr-delivery"><svg class="nr-pin" viewBox="0 0 40 48"><path d="M20 2C10 2 2 10 2 20c0 13 18 26 18 26S38 33 38 20C38 10 30 2 20 2zm0 25a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg><strong>Enviar para:</strong><button class="nr-cep" type="button" onclick="const cep=prompt('Digite seu CEP:');if(cep){localStorage.setItem('netoStoreCep',cep);this.textContent=cep}">Digite o CEP</button></div><div class="nr-bottom-line"><span class="nr-slashes"><i></i><i></i><i></i></span></div></header>
+<header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
+  <div class="nr-top">
+    <button class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg>
+    </button>
+
+    <a class="nr-brand" href="#top"><img class="nr-logo" src="assets/logo-neto-header.png" alt="Neto Store" width="900" height="295"/></a>
+
+    <div class="nr-actions">
+      <a class="nr-icon" href="/gestao/" aria-label="Minha conta">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="12" r="8"/><path d="M5 36c0-9 6-14 15-14s15 5 15 14"/></svg>
+      </a>
+      <button class="nr-icon" id="cartToggle" type="button" aria-label="Abrir sacola">
+        <svg viewBox="0 0 40 40"><path d="M3 5h5l5 25h21l4-19H11"/><circle cx="16" cy="35" r="1.2"/><circle cx="31" cy="35" r="1.2"/></svg>
+        <span class="nr-cart-count" id="headerCartCount">0</span>
+      </button>
+    </div>
+  </div>
+
+  <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/></svg>
+
+  <div class="nr-search-row">
+    <button class="nr-search" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
+      <span class="nr-lupa"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10"/></svg></span>
+      <span class="nr-placeholder">Busque produtos na Neto Store...</span>
+      <span class="nr-go"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10"/></svg></span>
+    </button>
+  </div>
+
+  <div class="nr-delivery">
+    <svg class="nr-pin" viewBox="0 0 40 48"><path d="M20 3C10.500 3 3 10.500 3 20c0 12 17 25 17 25s17-13 17-25C37 10.500 29.500 3 20 3z"/><circle cx="20" cy="20" r="6"/></svg>
+    <strong>Enviar para:</strong>
+    <button class="nr-cep" type="button" onclick="const cep=prompt('Digite seu CEP:');if(cep){localStorage.setItem('netoStoreCep',cep);this.textContent=cep}">Digite o CEP</button>
+  </div>
+
+  <svg class="nr-line nr-line-bottom" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H80L83 8H100"/></svg>
+</header>
 <nav class="categoryShortcuts" aria-label="Categorias rápidas"><a href="#categorias"><span>🎮</span> Games</a><a href="#vitrine"><span>⌨</span> Periféricos</a><a href="#vitrine"><span>🖥</span> Setup Gamer</a><a href="#vitrine"><span>⚔</span> Action Figures</a><a href="#vitrine"><span>🎧</span> Áudio</a><a href="#categorias"><span>＋</span> Mais</a></nav><section class="topShowcase" aria-label="Explore categorias Neto Store"><div class="showcaseHeading"><span class="pulse"></span><p>ESPECIAL DE NATAL · ENCONTRE SEU PRESENTE</p><small class="showcaseControls"><span>EXPLORE</span><button type="button" class="showcasePrev" aria-label="Categoria anterior">←</button><button type="button" class="showcaseNext" aria-label="Próxima categoria">→</button></small></div><div class="showcaseTrack"><a class="showcaseCard showcaseSetup" href="#vitrine"><img src="assets/D77AEBAC-AB87-49A6-BADE-8BD6F9CB86B0.png" alt="" loading="lazy"><span>01 / SETUP GAMER</span><strong>SEU SETUP.<br><em>SEU ESTILO.</em></strong><b>VER PRODUTOS</b></a><a class="showcaseCard showcaseFigures" href="#vitrine"><img src="./assets/8C6AF609-A584-4321-9700-869707D12CC8.png" alt="" loading="lazy"><span>02 / ACTION FIGURES</span><strong>COLECIONE<br><em>PERSONALIDADE.</em></strong><b>DESCOBRIR</b></a><a class="showcaseCard showcaseAudio" href="#vitrine"><img src="assets/8C615446-FEF8-4211-B1A3-A874BBEC7269.png" alt="" loading="lazy"><span>03 / FONES & CAIXAS BLUETOOTH</span><strong>ÁUDIO QUE<br><em>ACOMPANHA.</em></strong><b>EXPLORAR ÁUDIO</b></a><a class="showcaseCard showcaseCables" href="#vitrine"><img src="assets/3A2924CD-4F9A-491C-B42E-243F0D088C6E.png" alt="" loading="lazy"><span>04 / CABOS & CARREGADORES</span><strong>SEMPRE<br><em>CONECTADO.</em></strong><b>VER ACESSÓRIOS</b></a><a class="showcaseCard showcaseTools" href="#vitrine"><img src="E2EB8F43-BF61-4212-ABD6-404C84075103.png?v=20261124" alt="" loading="lazy"><span>05 / ACHADOS & UTILIDADES</span><strong>PRATICIDADE<br><em>PARA SUA ROTINA.</em></strong><b>EXPLORAR ACHADOS</b></a></div></section>
 <main id="top"><section class="hero heroSignature christmasHero"><div class="heroBg"></div><div class="christmasDecor christmasLeft" aria-hidden="true">✦</div><div class="christmasDecor christmasRight" aria-hidden="true">🎄</div><div class="signatureContent"><p class="signatureEyebrow"><span class="pulse"></span> NETO STORE · ESPECIAL DE NATAL</p><img class="signatureLogo" src="71D5758F-D8F3-4452-84F8-1A94AF478443.png" alt="Neto Store"/><h1>MODO <span>NATAL</span><br/><em>ATIVADO</em></h1><p class="signatureLead">Presentes que conectam.<br/><strong>Surpresas que marcam.</strong></p><a class="signatureCta" href="#vitrine">ENCONTRE SEU PRESENTE <b>›</b></a></div></section>
 <section id="ofertas" class="dailyOffers"><div class="dailyOffersHead"><div class="dailyOffersIcon">％</div><div class="dailyOffersText"><h2>OFERTAS <span>DO DIA</span></h2><p>Confira os produtos com preço especial na Neto Store.</p></div><button type="button" id="showOffers" class="dailyOffersBtn">VER TODAS <b>→</b></button></div><div id="dailyOffersProducts" class="dailyOffersProducts"></div></section><section id="vitrine" class="shop"><div class="sectionHead"><div class="tools"><input id="search" placeholder="Buscar na loja..." aria-label="Buscar produto"/><select id="category"><option value="Todos">Todas categorias</option><option>Tech</option><option>Games</option><option>Casa</option><option>Outros</option></select></div><div class="viewToggle" role="group" aria-label="Visualização dos produtos"><button type="button" class="viewBtn active" data-view="compact" aria-label="Visualizar em grade">▦</button><button type="button" class="viewBtn" data-view="large" aria-label="Visualizar produtos maiores">☰</button></div></div><div id="grid" class="grid"></div></section>
