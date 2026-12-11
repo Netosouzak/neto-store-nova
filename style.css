@@ -1018,3 +1018,42 @@ body header.storeHeader:after{
   linear-gradient(to bottom, transparent 0 28%, #64f000 31% 69%, transparent 72% 100%)!important;
  filter:drop-shadow(0 0 2px rgba(100,240,0,.65)) drop-shadow(0 0 6px rgba(100,240,0,.38))!important;
 }
+
+
+/* Categorias rápidas: cards maiores, escuros e mais discretos como a referência */
+body nav.categoryShortcuts{
+ justify-content:flex-start!important;
+ gap:16px!important;
+ padding:18px 4%!important;
+ overflow-x:auto!important;
+}
+body nav.categoryShortcuts>a{
+ flex:0 0 180px!important;
+ width:180px!important;
+ min-width:180px!important;
+ max-width:180px!important;
+ min-height:150px!important;
+ gap:12px!important;
+ border:1px solid rgba(105,125,65,.42)!important;
+ border-radius:25px!important;
+ background:linear-gradient(145deg,#10110d,#070707)!important;
+ color:#a8a8a8!important;
+ font-size:18px!important;
+ font-weight:600!important;
+ letter-spacing:1px!important;
+ white-space:normal!important;
+}
+body nav.categoryShortcuts>a span{
+ font-size:44px!important;
+ line-height:1.1!important;
+ color:#aaa!important;
+ filter:saturate(.35)!important;
+}
+@media(max-width:650px){
+ body nav.categoryShortcuts{gap:13px!important;padding:16px 4%!important}
+ body nav.categoryShortcuts>a{
+  flex:0 0 142px!important;width:142px!important;min-width:142px!important;max-width:142px!important;
+  min-height:124px!important;border-radius:21px!important;font-size:15px!important;letter-spacing:.7px!important;
+ }
+ body nav.categoryShortcuts>a span{font-size:37px!important}
+}
