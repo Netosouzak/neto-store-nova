@@ -337,3 +337,22 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  }
 }
 </style>
+
+<style id="neto-header-integrated-line-glow">
+@media(max-width:650px){
+ /* Brilho integrado ao próprio traço: sem manchas luminosas soltas no fundo. */
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{
+  background:none!important;
+  filter:none!important;
+  overflow:visible!important;
+ }
+ #netoReferenceHeader .nr-line path,
+ #netoReferenceHeader .nr-line-bottom path{
+  stroke:#78ff18!important;
+  filter:drop-shadow(0 0 1.5px rgba(190,255,130,.95))
+         drop-shadow(0 0 3px rgba(125,255,26,.72))
+         drop-shadow(0 0 6px rgba(90,255,0,.34))!important;
+ }
+}
+</style>
