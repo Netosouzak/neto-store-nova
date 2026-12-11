@@ -956,3 +956,19 @@ body header.storeHeader>img.headerCenterLogo{
    #030303!important;
  }
 }
+
+/* Compact mobile header spacing */
+@media(max-width:650px){
+ body header.storeHeader{height:124px!important;min-height:124px!important;max-height:124px!important}
+ body header.storeHeader:after{height:20px!important}
+ body header.storeHeader>img.headerCenterLogo{top:45%!important;height:96px!important;max-height:96px!important}
+ body .quickSearchBar{gap:9px!important;padding:11px 5.5% 10px!important}
+ body .quickSearchBar .quickSearchFake{height:59px!important;min-height:59px!important;max-height:59px!important}
+ body .quickSearchBar .deliveryPrompt{min-height:38px!important;margin-top:0!important}
+}
+@media(max-width:390px){
+ body header.storeHeader{height:116px!important;min-height:116px!important;max-height:116px!important}
+ body header.storeHeader>img.headerCenterLogo{top:44%!important;height:88px!important;max-height:88px!important}
+ body .quickSearchBar{gap:7px!important;padding-top:9px!important;padding-bottom:8px!important}
+ body .quickSearchBar .deliveryPrompt{min-height:35px!important}
+}
