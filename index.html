@@ -258,14 +258,19 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 <style id="neto-header-final-tight-neon">
 @media(max-width:650px){
  #netoReferenceHeader .nr-top{padding-top:0!important;padding-bottom:0!important}
- #netoReferenceHeader .nr-logo{filter:drop-shadow(0 0 7px rgba(125,255,26,.62)) drop-shadow(0 0 18px rgba(80,255,0,.4))!important}
- #netoReferenceHeader .nr-line{height:7px!important;margin-top:-7px!important}
+ #netoReferenceHeader .nr-logo{
+  width:clamp(235px,60vw,370px)!important;
+  filter:drop-shadow(0 0 8px rgba(125,255,26,.72)) drop-shadow(0 0 20px rgba(80,255,0,.58)) drop-shadow(0 0 34px rgba(80,255,0,.28))!important;
+ }
+ #netoReferenceHeader .nr-line{height:7px!important;margin-top:-11px!important}
  #netoReferenceHeader .nr-line path,
  #netoReferenceHeader .nr-line-bottom path{
   stroke:#7dff1a!important;
-  filter:drop-shadow(0 0 3px #7dff1a) drop-shadow(0 0 8px #6bff00) drop-shadow(0 0 17px rgba(100,255,0,.85))!important;
+  filter:drop-shadow(0 0 4px #7dff1a) drop-shadow(0 0 11px #6bff00) drop-shadow(0 0 22px rgba(100,255,0,.95))!important;
  }
  #netoReferenceHeader .nr-search-row{padding-top:0!important}
  #netoReferenceHeader .nr-line-bottom{margin-top:5px!important}
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{background:radial-gradient(ellipse at 18% 50%,#fff 0%,#baff8b 2%,transparent 8%),radial-gradient(ellipse at 66% 50%,#fff 0%,#baff8b 2%,transparent 8%),radial-gradient(ellipse at 94% 50%,#fff 0%,#baff8b 2%,transparent 8%)!important}
 }
 </style>
