@@ -422,3 +422,35 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  }
 }
 </style>
+
+<style id="neto-header-final-balanced-20261211">
+@media(max-width:650px){
+ /* Ajuste fino: logo um pouco menor e mais respiro visual, sem alterar a arte */
+ #netoReferenceHeader .nr-logo{width:clamp(205px,54vw,335px)!important}
+ /* Ícones menores e leves, mantendo área clicável */
+ #netoReferenceHeader .nr-icon{width:25px!important;height:25px!important}
+ #netoReferenceHeader .nr-icon svg{width:18px!important;height:18px!important;stroke-width:1.6!important}
+ #netoReferenceHeader .nr-actions{gap:7px!important}
+ #netoReferenceHeader .nr-cart-count{min-width:17px!important;height:17px!important;font-size:9px!important}
+ /* Mantém a distância da faixa até a busca equilibrada */
+ #netoReferenceHeader .nr-search-row{padding-top:14px!important}
+ /* Brilho branco sutil embutido na linha verde, sem pontos fora do traço */
+ #netoReferenceHeader .nr-glint{
+  stroke-dasharray:1.2 42!important;
+  stroke-width:1.8!important;
+  opacity:.58!important;
+  filter:drop-shadow(0 0 1px rgba(255,255,255,.85))
+         drop-shadow(0 0 2px rgba(190,255,125,.65))
+         drop-shadow(0 0 4px rgba(125,255,26,.3))!important;
+ }
+ #netoReferenceHeader .nr-line path:not(.nr-glint),
+ #netoReferenceHeader .nr-line-bottom path:not(.nr-glint){
+  stroke-width:2.8!important;
+  filter:drop-shadow(0 0 1px rgba(112,249,0,.48))
+         drop-shadow(0 0 3px rgba(125,255,26,.3))!important;
+ }
+}
+@media(max-width:390px){
+ #netoReferenceHeader .nr-logo{width:clamp(190px,52vw,270px)!important}
+}
+</style>
