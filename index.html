@@ -302,3 +302,18 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  #netoReferenceHeader .nr-icon svg{width:19px!important;height:19px!important}
 }
 </style>
+<style id="neto-header-line-glow-and-search-gap">
+@media(max-width:650px){
+ #netoReferenceHeader .nr-search-row{padding-top:10px!important}
+ #netoReferenceHeader .nr-line,#netoReferenceHeader .nr-line-bottom{
+  background:
+   radial-gradient(ellipse 20px 5px at 18% 50%,rgba(255,255,255,.98) 0%,rgba(208,255,160,.92) 20%,rgba(125,255,26,.45) 52%,transparent 100%),
+   radial-gradient(ellipse 24px 5px at 67% 50%,rgba(255,255,255,.95) 0%,rgba(208,255,160,.88) 20%,rgba(125,255,26,.4) 52%,transparent 100%),
+   radial-gradient(ellipse 20px 5px at 94% 50%,rgba(255,255,255,.98) 0%,rgba(208,255,160,.92) 20%,rgba(125,255,26,.45) 52%,transparent 100%)!important;
+  filter:drop-shadow(0 0 4px rgba(125,255,26,.7))!important;
+ }
+ #netoReferenceHeader .nr-line path,#netoReferenceHeader .nr-line-bottom path{
+  stroke:#7dff1a!important;filter:drop-shadow(0 0 3px #7dff1a) drop-shadow(0 0 8px rgba(125,255,26,.75))!important;
+ }
+}
+</style>
