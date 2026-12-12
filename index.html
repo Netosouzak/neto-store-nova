@@ -630,13 +630,27 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 #netoReferenceHeader .nr-brand{display:flex!important;align-items:center!important;justify-content:center!important;flex:1!important;min-width:0!important}
 @media(max-width:767px){#netoReferenceHeader .nr-top{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;max-width:1200px!important;margin:0 auto!important;padding:20px 24px 12px!important;min-height:120px!important}#netoReferenceHeader .nr-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(48vw,190px)!important;max-width:190px!important;flex:none!important}#netoReferenceHeader .nr-logo{width:100%!important;max-height:100px!important}#netoReferenceHeader .nr-menu,#netoReferenceHeader .nr-actions{z-index:2!important;position:relative!important;flex:0 0 auto!important}#netoReferenceHeader .nr-mobile-nav{margin-top:8px!important;padding:0 8px!important}#netoReferenceHeader .nr-mobile-nav a{font-size:12px!important;gap:6px!important;padding:9px 2px 14px!important}}
 @media(min-width:768px){#netoReferenceHeader .nr-mobile-nav{max-width:720px!important}#netoReferenceHeader .nr-logo{max-height:115px!important}}
+</style><style id="neto-header-categories-horizontal-toggle">
+#netoReferenceHeader .nr-categories-label{font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-size:16px;font-weight:500;white-space:nowrap;color:#fff}
+#netoReferenceHeader .nr-categories-chevron{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+#netoReferenceHeader .nr-menu.closed .nr-categories-chevron{transform:rotate(-90deg)}
+#netoReferenceHeader .nr-mobile-nav-wrapper{overflow:hidden;max-height:90px;opacity:1;transition:max-height .32s ease,opacity .25s ease}
+#netoReferenceHeader .nr-mobile-nav-wrapper.is-hidden{max-height:0;opacity:0}
+#netoReferenceHeader .nr-mobile-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;max-width:760px!important;margin:4px auto 0!important;padding:0 18px!important;overflow-x:auto!important;scrollbar-width:none!important}
+#netoReferenceHeader .nr-mobile-nav::-webkit-scrollbar{display:none}
+#netoReferenceHeader .nr-mobile-nav a{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;white-space:nowrap!important;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif!important;font-size:15px!important;font-weight:500!important;padding:10px 4px 14px!important;color:#e5e7eb!important}
+#netoReferenceHeader .nr-mobile-nav a .nr-nav-icon{width:18px!important;height:18px!important;flex-shrink:0!important}
+#netoReferenceHeader .nr-mobile-nav a .nr-nav-icon svg{width:18px!important;height:18px!important}
+#netoReferenceHeader .nr-mobile-nav a.is-active{color:#fff!important;font-weight:600!important}
+#netoReferenceHeader .nr-mobile-nav a.is-active:after{bottom:0!important;left:0!important;width:100%!important;height:4px!important;border-radius:4px 4px 0 0!important;box-shadow:0 -2px 10px rgba(136,242,19,.85)!important}
+@media(max-width:480px){#netoReferenceHeader .nr-logo{max-height:112px!important}#netoReferenceHeader .nr-mobile-nav{gap:14px!important;padding:0 14px!important}#netoReferenceHeader .nr-mobile-nav a{font-size:14px!important;gap:6px!important}#netoReferenceHeader .nr-menu{gap:6px!important}#netoReferenceHeader .nr-categories-label{font-size:13px!important}}
 </style></head>
 
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
   <div class="nr-top">
-    <button class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="const nav=document.querySelector('#netoReferenceHeader .nr-mobile-nav');const open=nav.classList.toggle('is-open');this.setAttribute('aria-expanded',String(open))" aria-expanded="false">
-      <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg>
+    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir categorias" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="true">
+      <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg><span class="nr-categories-label">Categorias</span><svg class="nr-categories-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
     </button>
 
     <!-- Navegação web (esquerda no desktop) -->
@@ -689,13 +703,13 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     </div>
   </div>
 
-  <nav class="nr-mobile-nav" aria-label="Navegação mobile">
+  <div class="nr-mobile-nav-wrapper" id="menuCategorias"><nav class="nr-mobile-nav" aria-label="Navegação mobile">
     <a class="is-active" href="#top"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></span>Início</a>
     <a href="#ofertas"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M5 21V3m1 1h13l-4 5 4 5H6"/></svg></span>Ofertas</a>
     <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5l-1.2 4a2.5 2.5 0 0 1-4.3 1L14 15h-4l-2.3 3a2.5 2.5 0 0 1-4.3-1l-1.2-4A4 4 0 0 1 6 8Z"/><path d="M7 11v4m-2-2h4m8-1h.1m2 3h.1"/></svg></span>Gamer</a>
     <a href="#sobre"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="m12 2.5 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8L2.2 9.7l6.8-1z"/></svg></span>Novidades</a>
     <a href="https://neto-store-gestao-app.vercel.app/"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15l2 1-1.5 2.6-2-.7-1.5.9-.3 1.8h-3l-.3-1.8-1.5-.9-2 .7L7.5 16l2-1a8 8 0 0 1 0-2l-2-1L9 9.4l2 .7 1.5-.9.3-1.8h3l.3 1.8 1.5.9 2-.7 1.5 2.6-2 1a8 8 0 0 1 0 2Z"/></svg></span>Gestão</a>
-  </nav>
+  </nav></div>
 
   <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/><path class="nr-glint" d="M0 6H17L19 16H81L83 6H100"/></svg>
 
