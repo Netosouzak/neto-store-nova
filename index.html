@@ -503,6 +503,73 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 }
 </style>
 
+<style id="neto-mobile-reference-reproduction-20261212">
+.nr-mobile-nav{display:none}
+@media screen and (max-width:767px) and (orientation:portrait){
+ #netoReferenceHeader .nr-mobile-nav{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:center!important;gap:0!important;width:100%!important;
+  padding:7px 8px 9px!important;margin:0!important;box-sizing:border-box!important;
+  background:#050505!important;border-bottom:2px solid #58ef00!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav a{
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:5px!important;min-width:0!important;
+  padding:5px 2px!important;text-decoration:none!important;
+  color:#f1f1f1!important;font-size:clamp(11px,3.1vw,14px)!important;
+  line-height:1.1!important;white-space:nowrap!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav a span{
+  color:#58ef00!important;font-size:clamp(14px,3.8vw,18px)!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav a.is-active{
+  border-bottom:2px solid #58ef00!important;color:#fff!important;
+ }
+ #netoReferenceHeader .nr-top{
+  grid-template-columns:34px minmax(0,1fr) 34px!important;
+  padding:11px 13px 8px!important;min-height:73px!important;
+ }
+ #netoReferenceHeader .nr-brand{max-width:155px!important}
+ #netoReferenceHeader .nr-logo{max-height:57px!important}
+ #netoReferenceHeader .nr-search-row{padding:11px 14px 0!important}
+ #netoReferenceHeader .nr-search{height:49px!important;min-height:49px!important;max-height:49px!important}
+ #netoReferenceHeader .nr-delivery{padding:8px 16px 9px!important;font-size:13px!important}
+ #netoReferenceHeader .nr-pin{width:23px!important;height:27px!important;flex:0 0 23px!important}
+ #netoReferenceHeader .nr-line-bottom{height:6px!important}
+ #netoReferenceHeader .ns-desktop-benefits{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:9px 5px 10px!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
+  border-bottom:1px solid #18330c!important;
+ }
+ #netoReferenceHeader .ns-db-inner{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:start!important;justify-items:center!important;gap:0!important;
+  width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+  padding:0!important;margin:0!important;white-space:normal!important;
+ }
+ #netoReferenceHeader .ns-db-inner span{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+  gap:4px!important;width:100%!important;min-width:0!important;padding:0 2px!important;
+  font-size:clamp(9px,2.6vw,11px)!important;line-height:1.12!important;text-align:center!important;
+  white-space:normal!important;color:#eee!important;
+ }
+ #netoReferenceHeader .ns-db-inner i{font-size:17px!important;line-height:1!important;font-style:normal!important}
+ #netoReferenceHeader .ns-db-inner b{display:none!important}
+ #netoReferenceHeader .ns-db-inner span:first-child{font-size:0!important}
+ #netoReferenceHeader .ns-db-inner span:first-child:after{
+  content:"Consultar entrega"!important;font-size:clamp(9px,2.6vw,11px)!important;line-height:1.12!important;color:#eee!important
+ }
+}
+@media screen and (max-width:390px) and (orientation:portrait){
+ #netoReferenceHeader .nr-top{grid-template-columns:30px minmax(0,1fr) 30px!important;padding:9px 11px 7px!important}
+ #netoReferenceHeader .nr-brand{max-width:140px!important}
+ #netoReferenceHeader .nr-logo{max-height:51px!important}
+ #netoReferenceHeader .nr-mobile-nav{padding:6px 5px 8px!important}
+ #netoReferenceHeader .nr-mobile-nav a{font-size:10px!important;gap:3px!important}
+ #netoReferenceHeader .nr-mobile-nav a span{font-size:13px!important}
+ #netoReferenceHeader .ns-db-inner i{font-size:15px!important}
+}
+</style>
 </head>
 
 <body>
@@ -562,6 +629,13 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     </div>
   </div>
 
+  <nav class="nr-mobile-nav" aria-label="Navegação mobile">
+    <a class="is-active" href="#top"><span>⌂</span> Início</a>
+    <a href="#ofertas"><span>⚑</span> Ofertas</a>
+    <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span>🎮</span> Gamer</a>
+    <a href="#sobre"><span>☆</span> Novidades</a>
+  </nav>
+
   <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/><path class="nr-glint" d="M0 6H17L19 16H81L83 6H100"/></svg>
 
   <div class="nr-search-row">
@@ -583,7 +657,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
   <!-- Faixa inferior de benefícios no desktop -->
   <div class="ns-desktop-benefits" aria-label="Benefícios da loja">
     <div class="ns-db-inner">
-      <span><i>🚚</i> Frete para todo o Brasil</span>
+      <span><i>🚚</i> Consultar entrega</span>
       <b></b>
       <span><i>🛡</i> Compra Segura</span>
       <b></b>
