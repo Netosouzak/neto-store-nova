@@ -97,7 +97,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
         <button type="button" class="ns-cat-btn" id="nsDesktopCatBtn" aria-expanded="false" onclick="const dd=document.getElementById('nsDesktopCatDropdown');const open=dd.classList.toggle('is-open');this.setAttribute('aria-expanded',String(open))">
           <span class="ns-cat-bars" aria-hidden="true"><span></span><span></span><span></span></span>
           <span>Categorias</span>
-          <span class="ns-cat-caret" aria-hidden="true">⌄</span>
+          <svg class="ns-cat-caret" viewBox="0 0 16 10" width="12" height="8" aria-hidden="true"><path d="M2 2l6 6 6-6"/></svg>
         </button>
         <div class="ns-cat-menu" id="nsDesktopCatDropdown">
           <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').classList.remove('is-open')">Games</a>
@@ -108,10 +108,22 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
       </div>
 
       <nav class="ns-desktop-links" aria-label="Atalhos principais">
-        <a href="#top" class="ns-dlink is-active"><span>⌂</span> Início</a>
-        <a href="#ofertas" class="ns-dlink"><span>⚑</span> Ofertas</a>
-        <a href="#vitrine" class="ns-dlink" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span>🎮</span> Gamer</a>
-        <a href="#sobre" class="ns-dlink"><span>☆</span> Novidades</a>
+        <a href="#top" class="ns-dlink is-active">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Início</span>
+        </a>
+        <a href="#ofertas" class="ns-dlink">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3"/></svg>
+          <span>Ofertas</span>
+        </a>
+        <a href="#vitrine" class="ns-dlink" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"/></svg>
+          <span>Gamer</span>
+        </a>
+        <a href="#sobre" class="ns-dlink">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>
+          <span>Novidades</span>
+        </a>
       </nav>
     </div>
 
@@ -119,13 +131,19 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 
     <div class="nr-actions">
       <button class="ns-desktop-search ns-desktop-only" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
-        <span class="ns-ds-icon" aria-hidden="true">⌕</span>
+        <span class="ns-ds-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </span>
         <span class="ns-ds-text">Busque na Neto Store...</span>
-        <span class="ns-ds-btn" aria-hidden="true">⌕</span>
+        <span class="ns-ds-btn" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </span>
       </button>
 
       <a class="ns-desktop-account ns-desktop-only" href="https://neto-store-gestao-app.vercel.app/" aria-label="Minha conta">
-        <span aria-hidden="true">◎</span>
+        <span class="ns-acc-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        </span>
         <span>Minha<br/>Conta</span>
       </a>
 
@@ -140,7 +158,10 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     </div>
   </div>
 
-  <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/><path class="nr-glint" d="M0 6H17L19 16H81L83 6H100"/></svg>
+  <svg class="nr-line nr-line-top" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 10H465L492 22H708L735 10H1200"/>
+    <path class="nr-glint" d="M0 10H465L492 22H708L735 10H1200"/>
+  </svg>
 
   <div class="nr-search-row">
     <button class="nr-search" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
@@ -156,19 +177,37 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     <button class="nr-cep" type="button" onclick="const cep=prompt('Digite seu CEP:');if(cep){localStorage.setItem('netoStoreCep',cep);this.textContent=cep}">Digite o CEP</button>
   </div>
 
-  <svg class="nr-line nr-line-bottom" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H80L83 8H100"/><path class="nr-glint" d="M0 16H80L83 8H100"/></svg>
+  <svg class="nr-line nr-line-bottom" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 14H515L535 24H665L685 14H1200"/>
+    <path class="nr-glint" d="M0 14H515L535 24H665L685 14H1200"/>
+  </svg>
 
   <div class="ns-desktop-benefits" aria-label="Benefícios da loja">
     <div class="ns-db-inner">
-      <span><i>🚚</i> Frete para todo o Brasil</span>
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M1 6h13v11H1z"/><path d="M14 10h4l3 3v4h-7v-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
+        Frete para todo o Brasil
+      </span>
       <b></b>
-      <span><i>🛡</i> Compra Segura</span>
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z"/><path d="M8.5 12.2l2.3 2.3 4.8-4.8"/></svg>
+        Compra Segura
+      </span>
       <b></b>
-      <span><i>💳</i> Parcele no Cartão</span>
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+        Parcele no Cartão
+      </span>
       <b></b>
-      <span><i>❖</i> Pague com Pix</span>
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3.5l4.2 4.2-4.2 4.2-4.2-4.2L12 3.5z"/><path d="M12 12.1l4.2 4.2-4.2 4.2-4.2-4.2 4.2-4.2z"/><path d="M3.5 12l4.2-4.2L12 12l-4.3 4.2L3.5 12z"/><path d="M12 12l4.3-4.2L20.5 12l-4.2 4.2L12 12z"/></svg>
+        Pague com Pix
+      </span>
       <b></b>
-      <span><i>🎧</i> Suporte Especializado</span>
+      <span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="12" width="3.5" height="6" rx="1.5"/><rect x="18" y="12" width="3.5" height="6" rx="1.5"/><path d="M18 18c0 1.7-1.3 3-3 3h-2"/></svg>
+        Suporte Especializado
+      </span>
     </div>
   </div>
 </header>
@@ -214,8 +253,8 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
  #netoReferenceHeader{
   overflow:visible!important;
   background:
-   radial-gradient(ellipse 38% 130px at 50% 48px,rgba(112,249,0,.18) 0%,rgba(72,200,0,.07) 48%,rgba(0,0,0,0) 76%),
-   linear-gradient(90deg,rgba(112,249,0,.08) 0%,rgba(5,7,5,.98) 22%,rgba(5,7,5,.98) 78%,rgba(112,249,0,.08) 100%),
+   radial-gradient(ellipse 42% 150px at 50% 52px,rgba(112,249,0,.22) 0%,rgba(72,200,0,.09) 48%,rgba(0,0,0,0) 76%),
+   linear-gradient(90deg,rgba(112,249,0,.1) 0%,rgba(5,7,5,.98) 22%,rgba(5,7,5,.98) 78%,rgba(112,249,0,.1) 100%),
    #040604!important;
  }
  #netoReferenceHeader .nr-menu,
@@ -228,124 +267,13 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
 
  #netoReferenceHeader .nr-top{
   box-sizing:border-box!important;
-  height:96px!important;min-height:96px!important;
+  height:102px!important;min-height:102px!important;
   padding:0 max(20px,calc((100% - 1440px)/2))!important;
   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
-  gap:14px!important;
+  gap:16px!important;
   align-items:center!important;
  }
 
  .ns-desktop-left{
-  display:flex!important;align-items:center!important;gap:14px!important;
-  min-width:0!important;justify-self:start!important;
- }
- .ns-cat-wrap{position:relative!important;flex-shrink:0!important}
- .ns-cat-btn{
-  display:inline-flex!important;align-items:center!important;gap:7px!important;
-  background:transparent!important;border:0!important;padding:6px 2px!important;
-  color:#fff!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important;
-  white-space:nowrap!important;
- }
- .ns-cat-bars{display:inline-flex!important;flex-direction:column!important;justify-content:space-between!important;width:15px!important;height:12px!important}
- .ns-cat-bars span{display:block!important;height:2px!important;width:100%;background:#fff!important;border-radius:2px!important}
- .ns-cat-caret{color:#d5dce0!important;font-size:13px!important;line-height:1!important}
- .ns-cat-menu{
-  display:none;position:absolute;top:calc(100% + 8px);left:0;min-width:210px;
-  background:#090d08;border:1px solid #70f900;border-radius:10px;padding:8px;
-  box-shadow:0 12px 28px rgba(0,0,0,.85),0 0 14px rgba(112,249,0,.28);z-index:80;
- }
- .ns-cat-menu.is-open{display:flex!important;flex-direction:column!important}
- .ns-cat-menu a{
-  color:#f5f7f5!important;text-decoration:none!important;padding:8px 12px!important;
-  border-radius:7px!important;font-size:14px!important;font-weight:500!important;
- }
- .ns-cat-menu a:hover{background:rgba(112,249,0,.15)!important;color:#7dff1a!important}
-
- .ns-desktop-links{display:flex!important;align-items:center!important;gap:14px!important;min-width:0!important}
- .ns-dlink{
-  display:inline-flex!important;align-items:center!important;gap:5px!important;
-  color:#fff!important;text-decoration:none!important;font-size:13.5px!important;font-weight:600!important;
-  padding:6px 0 5px!important;border-bottom:2px solid transparent!important;white-space:nowrap!important;
- }
- .ns-dlink span{color:#7dff1a!important;font-size:13.5px!important}
- .ns-dlink.is-active,.ns-dlink:hover{border-bottom-color:#7dff1a!important}
-
- #netoReferenceHeader .nr-brand{
-  justify-self:center!important;position:relative!important;z-index:25!important;
-  margin:0!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important;
- }
- #netoReferenceHeader .nr-logo{
-  width:clamp(150px,13vw,195px)!important;height:auto!important;max-height:84px!important;
-  object-fit:contain!important;border-radius:0!important;background:none!important;border:0!important;padding:0!important;
-  filter:drop-shadow(0 0 6px rgba(112,249,0,.35))!important;
- }
-
- #netoReferenceHeader .nr-actions{justify-self:end!important;gap:10px!important;min-width:0!important}
- .ns-desktop-search{
-  display:inline-flex!important;align-items:center!important;width:220px!important;max-width:22vw!important;
-  height:36px!important;padding:0!important;border:0!important;border-radius:7px!important;
-  background:#fff!important;color:#111!important;overflow:hidden!important;cursor:text!important;
- }
- .ns-ds-icon{padding:0 6px 0 8px!important;color:#777!important;font-size:14px!important;line-height:1!important}
- .ns-ds-text{
-  flex:1!important;min-width:0!important;text-align:left!important;
-  color:#767c76!important;font-size:12px!important;font-weight:500!important;
-  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
- }
- .ns-ds-btn{
-  display:grid!important;place-items:center!important;width:34px!important;height:100%!important;
-  background:#6ef500!important;color:#050705!important;font-size:15px!important;font-weight:700!important;
- }
-
- .ns-desktop-account{
-  display:inline-flex!important;align-items:center!important;gap:5px!important;
-  color:#fff!important;text-decoration:none!important;font-size:11.5px!important;
-  font-weight:600!important;line-height:1.1!important;white-space:nowrap!important;
- }
- .ns-desktop-account span:first-child{font-size:20px!important;line-height:1!important}
-
- #netoReferenceHeader .nr-icon{width:32px!important;height:32px!important}
- #netoReferenceHeader .nr-icon svg{width:23px!important;height:23px!important;stroke-width:1.8!important}
- #netoReferenceHeader .nr-cart-count{
-  top:-2px!important;right:-5px!important;min-width:17px!important;height:17px!important;
-  font-size:10px!important;background:#6ef500!important;color:#050705!important;
- }
-
- #netoReferenceHeader .nr-line{height:10px!important;margin-top:0!important}
- #netoReferenceHeader .nr-line path:not(.nr-glint){
-  stroke:#70f900!important;stroke-width:2.6!important;
-  filter:drop-shadow(0 0 3px rgba(112,249,0,.75)) drop-shadow(0 0 9px rgba(112,249,0,.38))!important;
- }
- #netoReferenceHeader .nr-line-bottom{margin-top:0!important;height:11px!important}
- #netoReferenceHeader .nr-line-bottom path:not(.nr-glint){
-  stroke:#70f900!important;stroke-width:2.8!important;
-  filter:drop-shadow(0 0 4px rgba(112,249,0,.85)) drop-shadow(0 0 12px rgba(112,249,0,.45))!important;
- }
-
- .ns-desktop-benefits{
-  width:100%!important;
-  background:linear-gradient(180deg,rgba(112,249,0,.11) 0%,rgba(5,7,5,.96) 100%)!important;
-  border-bottom:1px solid rgba(112,249,0,.22)!important;
-  padding:9px 16px!important;
- }
- .ns-db-inner{
-  max-width:1360px!important;margin:0 auto!important;
-  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
-  align-items:center!important;justify-content:space-between!important;gap:8px!important;
- }
- .ns-db-inner span{
-  display:inline-flex!important;align-items:center!important;gap:6px!important;
-  color:#f5f7f5!important;font-size:clamp(11px,1vw,13px)!important;font-weight:500!important;white-space:nowrap!important;
- }
- .ns-db-inner i{font-style:normal!important;color:#7dff1a!important;font-size:14px!important}
- .ns-db-inner b{display:inline-block!important;flex:0 0 1px!important;width:1px!important;height:15px!important;background:rgba(112,249,0,.35)!important}
-}
-
-@media(min-width:1280px){
- .ns-desktop-search{width:270px!important}
- .ns-desktop-left{gap:18px!important}
- .ns-desktop-links{gap:18px!important}
-}
-</style>
-</body>
-</html>
+  display:flex!important;align-items:center!important;gap:16px!important;
+  min-
