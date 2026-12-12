@@ -57,25 +57,4 @@ body>main{margin-top:0!important}
 </head>
 
 <body>
-<header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store" style="display:flex;flex-direction:column;width:100%;max-width:100%;background:radial-gradient(ellipse 42% 160px at 50% 54px,rgba(112,249,0,.22) 0%,rgba(72,200,0,.08) 50%,rgba(0,0,0,0) 78%),#040604;color:#fff;position:relative;z-index:50;overflow:visible;">
-
-  <div id="nrTopRow" class="nr-top" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;width:100%;box-sizing:border-box;">
-    <button id="nrMobileMenuBtn" class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth'})">
-      <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg>
-    </button>
-
-    <div id="nsDesktopLeft" style="display:flex;flex-direction:row;align-items:center;gap:18px;justify-self:start;min-width:0;">
-      <div style="position:relative;flex-shrink:0;">
-        <button type="button" id="nsDesktopCatBtn" aria-expanded="false" onclick="const dd=document.getElementById('nsDesktopCatDropdown');const isOpen=dd.style.display==='flex';dd.style.display=isOpen?'none':'flex';this.setAttribute('aria-expanded',String(!isOpen));" style="display:inline-flex;flex-direction:row;align-items:center;gap:8px;background:transparent;border:0;padding:6px 2px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap;">
-          <span style="display:inline-flex;flex-direction:column;justify-content:space-between;width:16px;height:12px;">
-            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
-            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
-            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
-          </span>
-          <span>Categorias</span>
-          <svg viewBox="0 0 16 10" width="12" height="8" style="stroke:#d5dce0;stroke-width:2;fill:none;"><path d="M2 2l6 6 6-6"/></svg>
-        </button>
-
-        <div id="nsDesktopCatDropdown" style="display:none;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;min-width:220px;background:#090d08;border:1px solid #70f900;border-radius:10px;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.9),0 0 14px rgba(112,249,0,.28);z-index:999;">
-          <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5f7f5;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:500;">Games</a>
-          <a href="#vitrine" onclick="document.getElementById('category').value='Tech';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5
+<header id="netoReferenceHeader" aria-label="Cabeçalho Neto
