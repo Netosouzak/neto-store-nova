@@ -649,8 +649,8 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
   <div class="nr-top">
-    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir categorias" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="true">
-      <svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
     </button>
 
     <!-- Navegação web (esquerda no desktop) -->
@@ -1457,5 +1457,27 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
  .ns-dlink:first-child span svg{fill:#70f900!important}
  .ns-db-inner i svg{display:block!important;width:22px!important;height:22px!important;stroke:#70f900!important;stroke-width:2!important;fill:none!important}
  .ns-db-inner span{gap:9px!important}
+}
+</style>
+
+<style id="neto-categories-duplicate-fix">
+/* Desktop: exibe somente o botão Categorias do layout desktop; oculta o botão ☰ duplicado. */
+@media(min-width:768px){
+ #netoReferenceHeader #toggleCategoriasBtn{display:none!important}
+ #netoReferenceHeader .ns-desktop-left{display:flex!important}
+}
+/* Mobile: botão único de menu com três linhas; sem texto "Categorias". */
+@media(max-width:767px){
+ #netoReferenceHeader #toggleCategoriasBtn{display:grid!important;visibility:visible!important;place-items:center!important}
+ #netoReferenceHeader #toggleCategoriasBtn svg{display:block!important;width:30px!important;height:30px!important;fill:none!important;stroke:#f5f5f5!important;stroke-width:2.2!important;stroke-linecap:round!important}
+ #netoReferenceHeader .ns-desktop-left,
+ #netoReferenceHeader .ns-cat-wrap,
+ #netoReferenceHeader .ns-cat-btn,
+ #netoReferenceHeader #nsDesktopCatDropdown{display:none!important}
+ #netoReferenceHeader #toggleCategoriasBtn::before,
+ #netoReferenceHeader #toggleCategoriasBtn::after{content:none!important}
+ #netoReferenceHeader .nr-menu{gap:0!important;font-size:0!important}
+ #netoReferenceHeader .nr-menu .nr-categories-label,
+ #netoReferenceHeader .nr-menu .nr-categories-chevron{display:none!important}
 }
 </style>
