@@ -570,12 +570,12 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  #netoReferenceHeader .ns-db-inner i{font-size:15px!important}
 }
 </style>
-</head>
+<style id="neto-mobile-menu-logo-final">@media screen and (max-width:767px){#netoReferenceHeader .nr-mobile-nav{display:none!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:10px 7px!important;border-bottom:1px solid #58ef00!important}#netoReferenceHeader .nr-mobile-nav.is-open{display:grid!important}#netoReferenceHeader .nr-mobile-nav a{font-size:clamp(10px,2.8vw,13px)!important;white-space:normal!important;flex-direction:column!important;gap:4px!important;padding:8px 2px!important}#netoReferenceHeader .nr-mobile-nav a span{font-size:17px!important}#netoReferenceHeader .nr-brand{max-width:220px!important}#netoReferenceHeader .nr-logo{width:100%!important;max-height:64px!important;object-fit:contain!important}}@media screen and (max-width:390px){#netoReferenceHeader .nr-brand{max-width:195px!important}#netoReferenceHeader .nr-logo{max-height:58px!important}}</style></head>
 
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
   <div class="nr-top">
-    <button class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth'})">
+    <button class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="const nav=document.querySelector('#netoReferenceHeader .nr-mobile-nav');const open=nav.classList.toggle('is-open');this.setAttribute('aria-expanded',String(open))" aria-expanded="false">
       <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg>
     </button>
 
@@ -634,7 +634,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     <a href="#ofertas"><span>⚑</span> Ofertas</a>
     <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span>🎮</span> Gamer</a>
     <a href="#sobre"><span>☆</span> Novidades</a>
-  </nav>
+      <a href="https://neto-store-gestao-app.vercel.app/"><span>⚙</span> Gestão</a>\n  </nav>
 
   <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/><path class="nr-glint" d="M0 6H17L19 16H81L83 6H100"/></svg>
 
