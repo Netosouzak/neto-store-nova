@@ -1951,3 +1951,18 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .ns-db-inner i img{width:20px!important;height:20px!important}
 }
 </style>
+
+
+<style id="neto-fix-benefit-duplicate-and-active-tab-20261212">
+@media(max-width:767px){
+ /* Corrige o texto duplicado: o rótulo já existe no HTML, não precisa de pseudo-elemento. */
+ #netoReferenceHeader .ns-db-inner span:first-child:after{content:none!important;display:none!important}
+ /* Indicador minimalista: uma única barra curta e mais firme sob a categoria ativa. */
+ #netoReferenceHeader .nr-mobile-nav>a.is-active{border-bottom:0!important}
+ #netoReferenceHeader .nr-mobile-nav>a.is-active:after{
+  content:""!important;position:absolute!important;left:12%!important;right:12%!important;bottom:0!important;
+  height:4px!important;border-radius:3px!important;background:#7cff16!important;
+  box-shadow:0 0 5px rgba(124,255,22,.45)!important;
+ }
+}
+</style>
