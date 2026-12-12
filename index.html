@@ -704,9 +704,9 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
   </div>
 
   <div class="nr-mobile-nav-wrapper" id="menuCategorias"><nav class="nr-mobile-nav" aria-label="Navegação mobile">
-    <a class="is-active" href="#top"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></span>Início</a>
+    <a class="is-active" href="#top"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.4" d="M2.5 10.5 12 2.8l9.5 7.7V21H2.5z"/><path d="M9 21v-6h6v6" fill="#050505" stroke="#050505" stroke-width="1.2"/></svg></span>Início</a>
     <a href="#ofertas"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M5 21V3m1 1h13l-4 5 4 5H6"/></svg></span>Ofertas</a>
-    <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5l-1.2 4a2.5 2.5 0 0 1-4.3 1L14 15h-4l-2.3 3a2.5 2.5 0 0 1-4.3-1l-1.2-4A4 4 0 0 1 6 8Z"/><path d="M7 11v4m-2-2h4m8-1h.1m2 3h.1"/></svg></span>Gamer</a>
+    <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span class="nr-nav-icon"><svg viewBox="0 0 32 24"><path d="M8 4h16a6 6 0 0 1 5.7 7.5l-1.8 6a3.7 3.7 0 0 1-6.3 1.4L18 15h-4l-3.6 3.9a3.7 3.7 0 0 1-6.3-1.4l-1.8-6A6 6 0 0 1 8 4Z"/><path d="M9 8v7m-3.5-3.5h7M21 9h.1M24 13h.1" stroke-width="2.4"/></svg></span>Gamer</a>
     <a href="#sobre"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><path d="m12 2.5 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8L2.2 9.7l6.8-1z"/></svg></span>Novidades</a>
     <a href="https://neto-store-gestao-app.vercel.app/"><span class="nr-nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 15l2 1-1.5 2.6-2-.7-1.5.9-.3 1.8h-3l-.3-1.8-1.5-.9-2 .7L7.5 16l2-1a8 8 0 0 1 0-2l-2-1L9 9.4l2 .7 1.5-.9.3-1.8h3l.3 1.8 1.5.9 2-.7 1.5 2.6-2 1a8 8 0 0 1 0 2Z"/></svg></span>Gestão</a>
   </nav></div>
@@ -738,7 +738,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
       <b></b>
       <span><i><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 15h4"/></svg></i><label>Parcele no<br>Cartão</label></span>
       <b></b>
-      <span><i><svg viewBox="0 0 24 24"><path d="m12 2 5 5-5 5-5-5zM12 12l5 5-5 5-5-5zM2 12l5-5 5 5-5 5zM12 12l5-5 5 5-5 5z"/></svg></i><label>Pague com Pix</label></span>
+      <span><i><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" d="m7 1 5 5-5 5-5-5zM17 1l5 5-5 5-5-5zM7 11l5 5-5 5-5-5zM17 11l5 5-5 5-5-5z"/></svg></i><label>Pague com Pix</label></span>
       <b></b>
       <span><i><svg viewBox="0 0 24 24"><path d="M3 13v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="12" width="5" height="8" rx="2"/><rect x="17" y="12" width="5" height="8" rx="2"/><path d="M19 20c0 2-3 2-5 2"/></svg></i><label>Suporte<br>Especializado</label></span>
     </div>
@@ -1547,6 +1547,46 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
  #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon,#netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon svg{width:23px!important;height:23px!important;flex-basis:23px!important}
  #netoReferenceHeader .ns-db-inner span{font-size:10px!important}
  #netoReferenceHeader .ns-db-inner i,#netoReferenceHeader .ns-db-inner i svg{width:29px!important;height:29px!important}
+}
+</style><style id="neto-header-icons-and-landscape-fix">
+/* Refine original SVG icon shapes + responsive header proportions */
+#netoReferenceHeader .ns-dlink svg{width:30px!important;height:30px!important}
+@media (min-width:768px){
+ #netoReferenceHeader{width:100%!important;max-width:100%!important;overflow:hidden!important}
+ #netoReferenceHeader .nr-top{display:grid!important;grid-template-columns:minmax(220px,1fr) minmax(250px,1fr) minmax(220px,1fr)!important;align-items:center!important;padding:20px clamp(25px,5vw,75px)!important;min-height:155px!important;box-sizing:border-box!important}
+ #netoReferenceHeader .ns-desktop-left{display:flex!important;align-items:center!important;gap:22px!important;min-width:0!important}
+ #netoReferenceHeader .ns-desktop-links{display:none!important}
+ #netoReferenceHeader .nr-brand{justify-self:center!important;width:min(260px,22vw)!important;max-width:260px!important}
+ #netoReferenceHeader .nr-logo{width:100%!important;max-height:140px!important;object-fit:contain!important}
+ #netoReferenceHeader .nr-actions{justify-self:end!important;display:flex!important;align-items:center!important;gap:16px!important}
+ #netoReferenceHeader #cartToggle{width:55px!important;height:55px!important}
+ #netoReferenceHeader #cartToggle svg{width:48px!important;height:48px!important}
+ #netoReferenceHeader .nr-mobile-nav-wrapper{display:block!important}
+ #netoReferenceHeader .nr-mobile-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:center!important;width:100%!important;padding:18px 4%!important;box-sizing:border-box!important}
+ #netoReferenceHeader .nr-mobile-nav a{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:12px!important;font-size:clamp(19px,2vw,30px)!important;white-space:nowrap!important;min-width:0!important}
+ #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon,#netoReferenceHeader .nr-mobile-nav a .nr-nav-icon svg{width:38px!important;height:38px!important;flex:0 0 38px!important;stroke:#65f500!important;stroke-width:2.4!important}
+ #netoReferenceHeader .ns-desktop-benefits{display:block!important;width:100%!important;box-sizing:border-box!important}
+ #netoReferenceHeader .ns-db-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%!important;max-width:100%!important}
+ #netoReferenceHeader .ns-db-inner span{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;font-size:clamp(14px,1.2vw,19px)!important}
+ #netoReferenceHeader .ns-db-inner i svg{width:42px!important;height:42px!important}
+}
+@media(max-width:767px){
+ #netoReferenceHeader .nr-mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon svg{stroke:#65f500!important;stroke-width:2.2!important}
+ #netoReferenceHeader .nr-mobile-nav a:first-child .nr-nav-icon svg path{fill:#65f500!important;stroke:#65f500!important}
+ #netoReferenceHeader .nr-mobile-nav a:nth-child(3) .nr-nav-icon svg{width:29px!important;height:25px!important}
+ #netoReferenceHeader .nr-mobile-nav a:nth-child(4) .nr-nav-icon svg path{fill:#65f500!important;stroke:#65f500!important}
+}
+@media (orientation:landscape) and (max-width:1100px){
+ #netoReferenceHeader .nr-top{min-height:110px!important;padding:10px 28px!important}
+ #netoReferenceHeader .nr-brand{width:155px!important}
+ #netoReferenceHeader .nr-logo{max-height:88px!important}
+ #netoReferenceHeader .nr-mobile-nav{padding:12px 3%!important}
+ #netoReferenceHeader .nr-mobile-nav a{font-size:clamp(14px,2vw,20px)!important;gap:8px!important}
+ #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon,#netoReferenceHeader .nr-mobile-nav a .nr-nav-icon svg{width:28px!important;height:28px!important;flex-basis:28px!important}
+ #netoReferenceHeader .ns-desktop-benefits{padding:12px 2%!important}
+ #netoReferenceHeader .ns-db-inner span{font-size:12px!important}
+ #netoReferenceHeader .ns-db-inner i svg{width:30px!important;height:30px!important}
 }
 </style></body>
 </html>
