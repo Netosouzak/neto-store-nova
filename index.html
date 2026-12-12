@@ -57,4 +57,111 @@ body>main{margin-top:0!important}
 </head>
 
 <body>
-<header id="netoReferenceHeader" aria-label="Cabeçalho Neto
+<header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store" style="display:flex;flex-direction:column;width:100%;max-width:100%;background:radial-gradient(ellipse 42% 160px at 50% 54px,rgba(112,249,0,.22) 0%,rgba(72,200,0,.08) 50%,rgba(0,0,0,0) 78%),#040604;color:#fff;position:relative;z-index:50;overflow:visible;">
+
+  <div id="nrTopRow" class="nr-top" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:0 max(24px,calc((100% - 1440px)/2));min-height:104px;">
+    <button id="nrMobileMenuBtn" class="nr-icon nr-menu" type="button" aria-label="Menu" onclick="document.querySelector('.categoryShortcuts').scrollIntoView({behavior:'smooth'})">
+      <svg viewBox="0 0 40 34"><path d="M3 4h34M3 17h34M3 30h34"/></svg>
+    </button>
+
+    <div id="nsDesktopLeft" style="display:flex;flex-direction:row;align-items:center;gap:18px;justify-self:start;min-width:0;">
+      <div style="position:relative;flex-shrink:0;">
+        <button type="button" id="nsDesktopCatBtn" aria-expanded="false" onclick="const dd=document.getElementById('nsDesktopCatDropdown');const isOpen=dd.style.display==='flex';dd.style.display=isOpen?'none':'flex';this.setAttribute('aria-expanded',String(!isOpen));" style="display:inline-flex;flex-direction:row;align-items:center;gap:8px;background:transparent;border:0;padding:6px 2px;color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;white-space:nowrap;">
+          <span style="display:inline-flex;flex-direction:column;justify-content:space-between;width:16px;height:12px;">
+            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
+            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
+            <span style="display:block;height:2px;width:100%;background:#fff;border-radius:2px;"></span>
+          </span>
+          <span>Categorias</span>
+          <svg viewBox="0 0 16 10" width="12" height="8" style="stroke:#d5dce0;stroke-width:2;fill:none;"><path d="M2 2l6 6 6-6"/></svg>
+        </button>
+
+        <div id="nsDesktopCatDropdown" style="display:none;flex-direction:column;position:absolute;top:calc(100% + 10px);left:0;min-width:220px;background:#090d08;border:1px solid #70f900;border-radius:10px;padding:8px;box-shadow:0 14px 30px rgba(0,0,0,.9),0 0 14px rgba(112,249,0,.28);z-index:999;">
+          <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5f7f5;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:500;">Games</a>
+          <a href="#vitrine" onclick="document.getElementById('category').value='Tech';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5f7f5;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:500;">Tech &amp; Eletrônicos</a>
+          <a href="#vitrine" onclick="document.getElementById('category').value='Casa';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5f7f5;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:500;">Casa &amp; Utilidades</a>
+          <a href="#vitrine" onclick="document.getElementById('category').value='Todos';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('nsDesktopCatDropdown').style.display='none'" style="display:block;color:#f5f7f5;text-decoration:none;padding:9px 12px;border-radius:7px;font-size:14px;font-weight:500;">Ver Tudo</a>
+        </div>
+      </div>
+
+      <div id="nsDesktopLinks" style="display:flex;flex-direction:row;align-items:center;gap:18px;min-width:0;">
+        <a href="#top" style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:6px 0 5px;border-bottom:2px solid #7dff1a;white-space:nowrap;">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#7dff1a;stroke-width:1.9;fill:none;flex-shrink:0;"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Início</span>
+        </a>
+        <a href="#ofertas" style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:6px 0 5px;border-bottom:2px solid transparent;white-space:nowrap;">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;stroke-width:1.9;fill:none;flex-shrink:0;"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.3"/></svg>
+          <span>Ofertas</span>
+        </a>
+        <a href="#vitrine" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))" style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:6px 0 5px;border-bottom:2px solid transparent;white-space:nowrap;">
+          <svg viewBox="0 0 24 24" width="17" height="17" style="stroke:#fff;stroke-width:1.9;fill:none;flex-shrink:0;"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M8 10v4M6 12h4M15 11h.01M18 13h.01"/></svg>
+          <span>Gamer</span>
+        </a>
+        <a href="#sobre" style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:6px 0 5px;border-bottom:2px solid transparent;white-space:nowrap;">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#fff;stroke-width:1.9;fill:none;flex-shrink:0;"><polygon points="12 2.5 14.9 8.4 21.4 9.3 16.7 13.9 17.8 20.4 12 17.3 6.2 20.4 7.3 13.9 2.6 9.3 9.1 8.4 12 2.5"/></svg>
+          <span>Novidades</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="nr-brand" href="#top" style="justify-self:center;display:block;line-height:0;margin:0;padding:0;background:none;border:0;">
+      <img id="nrMainLogo" class="nr-logo" src="assets/IMG_3758.png" alt="Neto Store" width="900" height="295" style="display:block;width:230px;max-height:94px;height:auto;object-fit:contain;background:none;border:0;border-radius:0;filter:drop-shadow(0 0 8px rgba(112,249,0,.55)) drop-shadow(0 0 18px rgba(112,249,0,.25));"/>
+    </a>
+
+    <div class="nr-actions" style="display:flex;flex-direction:row;align-items:center;justify-self:end;gap:14px;min-width:0;">
+      <button id="nsDesktopSearchBtn" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()" style="display:inline-flex;flex-direction:row;align-items:center;width:255px;height:38px;padding:0;border:0;border-radius:8px;background:#fff;color:#111;overflow:hidden;cursor:text;">
+        <span style="display:inline-flex;align-items:center;justify-content:center;padding:0 8px 0 10px;flex-shrink:0;">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="stroke:#777;stroke-width:2.1;fill:none;"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </span>
+        <span style="display:block;flex:1;min-width:0;text-align:left;color:#686e68;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Busque na Neto Store...</span>
+        <span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:100%;background:#6ef500;flex-shrink:0;">
+          <svg viewBox="0 0 24 24" width="17" height="17" style="stroke:#050705;stroke-width:2.3;fill:none;"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+        </span>
+      </button>
+
+      <a id="nsDesktopAccountBtn" href="https://neto-store-gestao-app.vercel.app/" aria-label="Minha conta" style="display:inline-flex;flex-direction:row;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;">
+        <svg viewBox="0 0 24 24" width="23" height="23" style="stroke:#fff;stroke-width:1.8;fill:none;flex-shrink:0;"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>
+        <span>Minha<br/>Conta</span>
+      </a>
+
+      <button class="nr-icon" id="cartToggle" type="button" aria-label="Abrir sacola" style="position:relative;display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:0;background:none;cursor:pointer;color:#fff;flex-shrink:0;">
+        <svg viewBox="0 0 40 40" style="width:26px;height:26px;stroke:#fff;stroke-width:1.9;fill:none;"><path d="M3 5h5l5 25h21l4-19H11"/><circle cx="16" cy="35" r="1.2"/><circle cx="31" cy="35" r="1.2"/></svg>
+        <span class="nr-cart-count" id="headerCartCount" style="position:absolute;top:-3px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:10px;background:#6ef500;color:#050705;font-size:11px;font-weight:800;display:grid;place-items:center;line-height:1;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <svg class="nr-line nr-line-top" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:14px;margin-top:-2px;pointer-events:none;">
+    <path d="M0 10H465L492 22H708L735 10H1200" style="fill:none;stroke:#78ff18;stroke-width:2.8;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(125,255,26,.9)) drop-shadow(0 0 12px rgba(112,249,0,.5));"/>
+  </svg>
+
+  <div id="nrMobileSearchRow" class="nr-search-row">
+    <button class="nr-search" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
+      <span class="nr-lupa"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10"/></svg></span>
+      <span class="nr-placeholder">Busque produtos na Neto Store...</span>
+      <span class="nr-go"><svg viewBox="0 0 40 40"><circle cx="17" cy="17" r="12"/><path d="m26 26 10 10"/></svg></span>
+    </button>
+  </div>
+
+  <div id="nrMobileDeliveryRow" class="nr-delivery">
+    <svg class="nr-pin" viewBox="0 0 40 48"><path d="M20 3C10.500 3 3 10.500 3 20c0 12 17 25 17 25s17-13 17-25C37 10.500 29.500 3 20 3z"/><circle cx="20" cy="20" r="6"/></svg>
+    <strong>Enviar para:</strong>
+    <button class="nr-cep" type="button" onclick="const cep=prompt('Digite seu CEP:');if(cep){localStorage.setItem('netoStoreCep',cep);this.textContent=cep}">Digite o CEP</button>
+  </div>
+
+  <svg class="nr-line nr-line-bottom" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:15px;margin-top:0;pointer-events:none;">
+    <path d="M0 14H515L535 24H665L685 14H1200" style="fill:none;stroke:#78ff18;stroke-width:3;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 4px rgba(125,255,26,.95)) drop-shadow(0 0 12px rgba(112,249,0,.55));"/>
+  </svg>
+
+  <div id="nsDesktopBenefits" aria-label="Benefícios da loja" style="display:block;width:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(112,249,0,.14) 0%,rgba(5,7,5,.98) 100%);border-bottom:1px solid rgba(112,249,0,.3);padding:10px 24px;">
+    <div style="display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;max-width:1360px;width:100%;margin:0 auto;">
+      <span style="display:inline-flex;flex-direction:row;align-items:center;gap:8px;color:#f5f7f5;font-size:13px;font-weight:500;white-space:nowrap;">
+        <svg viewBox="0 0 24 24" width="19" height="19" style="stroke:#7dff1a;stroke-width:1.9;fill:none;flex-shrink:0;"><path d="M1 6h13v11H1z"/><path d="M14 10h4l3 3v4h-7v-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/></svg>
+        Frete para todo o Brasil
+      </span>
+      <span style="display:inline-block;width:1px;height:16px;background:rgba(112,249,0,.35);flex-shrink:0;"></span>
+      <span style="display:inline-flex;flex-direction:row;align-items:center;gap:8px;color:#f5f7f5;font-size:13px;font-weight:500;white-space:nowrap;">
+        <svg viewBox="0 0 24 24" width="19" height="19" style="stroke:#7dff1a;stroke-width:1.9;fill:none;flex-shrink:0;"><path d="M12 3l8 3.5v5.5c0 5.2-3.4 9.6-8 11-4.6-1.4-8-5.8-8-11V6.5L12 3z"/><path d="M8.5 12.2l2.3 2.3 4.8-4.8"/></svg>
+        Compra Segura
+      </span>
+      <span style="display:inline-block;width:1px;height:16px;background:rgba(
