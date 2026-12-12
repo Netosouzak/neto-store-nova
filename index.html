@@ -1736,3 +1736,35 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
  #netoReferenceHeader .nr-delivery{padding:9px 5% 11px!important;font-size:12px!important}
 }
 </style>
+
+
+<style id="neto-header-duplicate-lines-novidades-fix-20261212">
+@media(max-width:767px){
+ /* Remove old solid-green bands/backgrounds; keep only the SVG angular contour */
+ #netoReferenceHeader .nr-line,
+ #netoReferenceHeader .nr-line-bottom{
+   display:block!important;background:transparent!important;
+   border:0!important;box-shadow:none!important;overflow:visible!important;
+   height:14px!important;min-height:14px!important;padding:0!important;
+ }
+ #netoReferenceHeader .nr-line path,
+ #netoReferenceHeader .nr-line-bottom path{
+   fill:none!important;stroke:#70f900!important;stroke-width:2.6!important;
+   vector-effect:non-scaling-stroke!important;
+   filter:drop-shadow(0 0 3px rgba(112,249,0,.45))!important;
+ }
+ #netoReferenceHeader .nr-line .nr-glint,
+ #netoReferenceHeader .nr-line-bottom .nr-glint{opacity:.25!important;stroke-width:1.2!important}
+ /* Benefits row should not add its own extra green border bands */
+ #netoReferenceHeader .ns-desktop-benefits{
+   border-top:0!important;border-bottom:0!important;
+   outline:0!important;box-shadow:none!important;
+ }
+ /* Restore all four reference categories, including Novidades */
+ #netoReferenceHeader .nr-mobile-nav>a:last-child{display:flex!important}
+ #netoReferenceHeader .nr-mobile-nav{display:flex!important;flex-flow:row nowrap!important;justify-content:space-between!important;gap:0!important;padding-left:3%!important;padding-right:3%!important}
+ #netoReferenceHeader .nr-mobile-nav>a{flex:1 1 0!important;min-width:0!important;gap:4px!important;padding-left:1px!important;padding-right:1px!important;font-size:clamp(11px,3.25vw,15px)!important}
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon,
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon img{width:23px!important;height:23px!important;flex:0 0 23px!important}
+}
+</style>
