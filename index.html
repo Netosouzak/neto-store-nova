@@ -717,6 +717,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
   </nav></div>
 
   <svg class="nr-line" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H17L19 16H81L83 6H100"/><path class="nr-glint" d="M0 6H17L19 16H81L83 6H100"/></svg>
+  <div class="nr-reference-straight-divider" aria-hidden="true"></div>
 
   <div class="nr-search-row">
     <button class="nr-search" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
@@ -733,6 +734,8 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
   </div>
 
   <svg class="nr-line nr-line-bottom" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16H80L83 8H100"/><path class="nr-glint" d="M0 16H80L83 8H100"/></svg>
+
+  <div class="nr-reference-benefits-divider" aria-hidden="true"></div>
 
   <!-- Faixa inferior de benefícios -->
   <div class="ns-desktop-benefits" aria-label="Benefícios da loja">
@@ -1778,5 +1781,34 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
    background:#7cff16!important;
    box-shadow:0 0 9px rgba(124,255,22,.82)!important;
  }
+}
+</style>
+
+<style id="neto-header-reference-divider-order-20261212">
+@media(max-width:767px){
+ #netoReferenceHeader{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ }
+ #netoReferenceHeader .nr-top{order:1!important}
+ #netoReferenceHeader .nr-mobile-nav-wrapper{order:2!important}
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom){order:3!important}
+ #netoReferenceHeader .nr-reference-straight-divider{
+  order:4!important;display:block!important;width:100%!important;height:2px!important;
+  min-height:2px!important;margin:0!important;padding:0!important;
+  background:#7dff1a!important;box-shadow:0 0 5px rgba(125,255,26,.45)!important;
+ }
+ #netoReferenceHeader .ns-desktop-benefits{
+  order:5!important;display:block!important;height:auto!important;min-height:0!important;
+  max-height:none!important;padding:12px 2% 14px!important;margin:0!important;
+  background:#050505!important;border:0!important;overflow:hidden!important;
+ }
+ #netoReferenceHeader .nr-reference-benefits-divider{
+  order:6!important;display:block!important;width:100%!important;height:2px!important;
+  min-height:2px!important;margin:0!important;padding:0!important;
+  background:#7dff1a!important;box-shadow:0 0 5px rgba(125,255,26,.45)!important;
+ }
+ #netoReferenceHeader .nr-search-row{order:7!important}
+ #netoReferenceHeader .nr-delivery{order:8!important}
+ #netoReferenceHeader .nr-line-bottom{order:9!important}
 }
 </style>
