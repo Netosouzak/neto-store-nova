@@ -1991,3 +1991,19 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-mobile-nav a.is-active:after{content:""!important;position:absolute!important;left:18%!important;right:18%!important;bottom:0!important;width:auto!important;height:3px!important;border-radius:3px!important;background:#7dff1a!important;box-shadow:0 0 7px rgba(125,255,26,.45)!important}
 }
 </style>
+
+<style id="neto-icons-remove-excess-glow-20261212">
+@media(max-width:767px){
+ /* Ícones específicos sem brilho exagerado: aparência limpa e uniforme com os demais */
+ #netoReferenceHeader .nr-mobile-nav>a:first-child .nr-nav-icon img,
+ #netoReferenceHeader .nr-mobile-nav>a:nth-child(2) .nr-nav-icon img,
+ #netoReferenceHeader .ns-db-inner span:first-child i img,
+ #netoReferenceHeader .ns-db-inner span:nth-child(4) i img{
+  filter:none!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav>a:first-child .nr-nav-icon svg,
+ #netoReferenceHeader .nr-mobile-nav>a:nth-child(2) .nr-nav-icon svg{
+  filter:none!important;
+ }
+}
+</style>
