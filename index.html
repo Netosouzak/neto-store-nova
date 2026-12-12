@@ -441,6 +441,68 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 }
 </style>
 
+
+<style id="neto-mobile-header-clean-layout-20261212">
+/* Refinamento final somente para mobile em pé. Desktop/horizontal preservados. */
+@media screen and (max-width:767px) and (orientation:portrait){
+ #netoReferenceHeader{overflow:hidden!important}
+ #netoReferenceHeader .nr-top{
+  display:grid!important;grid-template-columns:34px minmax(0,1fr) 34px!important;
+  gap:8px!important;padding:12px 15px 9px!important;min-height:76px!important;
+  height:auto!important;align-items:center!important;box-sizing:border-box!important;
+ }
+ #netoReferenceHeader .nr-menu{width:30px!important;height:30px!important}
+ #netoReferenceHeader .nr-menu svg{width:24px!important;height:24px!important}
+ #netoReferenceHeader .nr-brand{display:flex!important;justify-content:center!important;align-items:center!important;
+  width:100%!important;max-width:150px!important;min-width:0!important;justify-self:center!important}
+ #netoReferenceHeader .nr-brand picture{display:block!important;width:100%!important;line-height:0!important}
+ #netoReferenceHeader .nr-logo{display:block!important;width:100%!important;max-width:150px!important;
+  max-height:62px!important;height:auto!important;object-fit:contain!important}
+ #netoReferenceHeader .nr-actions{width:34px!important;min-width:34px!important;justify-self:end!important}
+ #netoReferenceHeader .nr-actions #cartToggle{width:32px!important;height:32px!important;min-width:32px!important}
+ #netoReferenceHeader .nr-actions #cartToggle svg{width:25px!important;height:25px!important}
+ #netoReferenceHeader .nr-cart-count{min-width:16px!important;height:16px!important;font-size:9px!important}
+ #netoReferenceHeader .nr-line{height:8px!important;margin:0!important}
+ #netoReferenceHeader .nr-search-row{padding:12px 15px 0!important}
+ #netoReferenceHeader .nr-search{height:48px!important;min-height:48px!important;max-height:48px!important;border-radius:12px!important}
+ #netoReferenceHeader .nr-lupa{flex:0 0 40px!important;width:40px!important;min-width:40px!important}
+ #netoReferenceHeader .nr-lupa svg{width:23px!important;height:23px!important}
+ #netoReferenceHeader .nr-placeholder{font-size:13px!important;padding:0 5px!important}
+ #netoReferenceHeader .nr-go{flex:0 0 48px!important;width:48px!important;min-width:48px!important}
+ #netoReferenceHeader .nr-go svg{width:23px!important;height:23px!important}
+ #netoReferenceHeader .nr-delivery{gap:7px!important;padding:9px 17px 10px!important;font-size:13px!important;line-height:1.2!important}
+ #netoReferenceHeader .nr-pin{width:23px!important;height:27px!important;flex:0 0 23px!important}
+ #netoReferenceHeader .nr-delivery strong,#netoReferenceHeader .nr-cep{font-size:13px!important}
+ #netoReferenceHeader .nr-line-bottom{height:7px!important;margin:0!important}
+ #netoReferenceHeader .ns-desktop-benefits{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+  padding:10px 8px 11px!important;margin:0!important;overflow:hidden!important;box-sizing:border-box!important}
+ #netoReferenceHeader .ns-db-inner{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;justify-items:center!important;justify-content:initial!important;
+  gap:7px 3px!important;width:100%!important;max-width:100%!important;height:auto!important;min-height:0!important;
+  padding:0!important;margin:0!important;white-space:normal!important;box-sizing:border-box!important}
+ #netoReferenceHeader .ns-db-inner span{display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:4px!important;min-width:0!important;width:100%!important;
+  font-size:10px!important;line-height:1.1!important;text-align:center!important;white-space:normal!important}
+ #netoReferenceHeader .ns-db-inner i{font-size:18px!important;line-height:1!important;font-style:normal!important}
+ #netoReferenceHeader .ns-db-inner b{display:none!important}
+ #netoReferenceHeader .ns-db-inner span:first-child:after{content:"Consultar entrega"!important}
+ #netoReferenceHeader .ns-db-inner span:first-child{font-size:0!important}
+ #netoReferenceHeader .ns-db-inner span:first-child i{font-size:18px!important}
+}
+@media screen and (max-width:390px) and (orientation:portrait){
+ #netoReferenceHeader .nr-top{grid-template-columns:30px minmax(0,1fr) 30px!important;padding:10px 12px 8px!important}
+ #netoReferenceHeader .nr-brand{max-width:132px!important}
+ #netoReferenceHeader .nr-logo{max-width:132px!important;max-height:56px!important}
+ #netoReferenceHeader .nr-search-row{padding:10px 12px 0!important}
+ #netoReferenceHeader .nr-search{height:45px!important;min-height:45px!important;max-height:45px!important}
+ #netoReferenceHeader .nr-placeholder{font-size:12px!important}
+ #netoReferenceHeader .nr-delivery{padding:8px 14px 9px!important}
+ #netoReferenceHeader .ns-desktop-benefits{padding:9px 5px!important}
+ #netoReferenceHeader .ns-db-inner span{font-size:9px!important}
+ #netoReferenceHeader .ns-db-inner i{font-size:16px!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -474,7 +536,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
       </nav>
     </div>
 
-    <a class="nr-brand" href="#top"><img class="nr-logo" src="assets/a_high_resolution_clean_png_style_logo_on_a_trans.png" alt="Neto Store" width="900" height="295"/></a>
+    <a class="nr-brand" href="#top"><picture><source media="(max-width: 767px)" srcset="assets/IMG_3758.png"/><img class="nr-logo" src="assets/a_high_resolution_clean_png_style_logo_on_a_trans.png" alt="Neto Store" width="900" height="295"/></picture></a>
 
     <div class="nr-actions">
       <!-- Busca compacta no desktop -->
