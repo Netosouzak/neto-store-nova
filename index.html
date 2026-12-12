@@ -1620,7 +1620,43 @@ body>nav.categoryShortcuts{display:none!important;height:0!important;min-height:
 #netoReferenceHeader .ns-db-inner i svg{overflow:visible!important;shape-rendering:geometricPrecision!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 @media(min-width:700px){#netoReferenceHeader .ns-db-inner{grid-template-columns:repeat(9,minmax(0,1fr))!important}}
 @media(max-width:699px){#netoReferenceHeader .nr-mobile-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-</style></body>
+</style>
+<style id="neto-nav-active-indicator-logo-links-20261212">
+@media(max-width:767px){
+ #netoReferenceHeader .nr-top{padding-bottom:2px!important;min-height:88px!important}
+ #netoReferenceHeader .nr-brand{width:min(100%,220px)!important;max-width:220px!important}
+ #netoReferenceHeader .nr-logo{max-height:82px!important}
+ #netoReferenceHeader .nr-mobile-nav{padding-top:3px!important;padding-bottom:7px!important}
+ #netoReferenceHeader .nr-mobile-nav>a{padding-bottom:7px!important}
+ #netoReferenceHeader .nr-mobile-nav>a.is-active:after{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:27px!important;height:3px!important;border-radius:4px!important;
+  box-shadow:0 0 5px rgba(124,255,22,.55)!important;
+ }
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom){margin-top:0!important}
+}
+</style>
+<script id="neto-mobile-nav-active-and-targets-20261212">
+document.addEventListener('DOMContentLoaded',function(){
+ const nav=document.querySelector('#netoReferenceHeader .nr-mobile-nav');
+ if(!nav)return;
+ const links=[...nav.querySelectorAll('a')];
+ links.forEach(function(a){
+  a.addEventListener('click',function(){
+   links.forEach(x=>x.classList.remove('is-active'));
+   a.classList.add('is-active');
+  });
+ });
+ const offers=links.find(a=>a.textContent.trim().toLowerCase().includes('ofertas'));
+ if(offers){offers.href='#ofertas';offers.addEventListener('click',function(){setTimeout(function(){const target=document.getElementById('ofertas');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},30);});}
+ const gamer=links.find(a=>a.textContent.trim().toLowerCase().includes('gamer'));
+ if(gamer){gamer.href='#vitrine';gamer.addEventListener('click',function(){const cat=document.getElementById('category');if(cat){cat.value='Games';cat.dispatchEvent(new Event('change',{bubbles:true}));}setTimeout(function(){const target=document.getElementById('vitrine');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},30);});}
+ const novidades=links.find(a=>a.textContent.trim().toLowerCase().includes('novidades'));
+ if(novidades){novidades.href='javascript:void(0)';novidades.setAttribute('aria-disabled','true');novidades.title='Novidades em breve';}
+});
+</script>
+
+</body>
 </html>
 
 <style id="neto-header-reference-final-pass">
