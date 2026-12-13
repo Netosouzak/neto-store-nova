@@ -8,7 +8,7 @@ import { supabase, isConfigured } from "./supabase";
 
 const money = n => new Intl.NumberFormat("pt-BR", { style:"currency", currency:"BRL" }).format(Number(n || 0));
 const dateLabel = d => new Date(d).toLocaleDateString("pt-BR");
-const emptyProduct = { name:"", sku:"", cost:"", price:"", promo_price:"", stock:"", min_stock:"1" };
+const emptyProduct = { name:"", sku:"", category:"", cost:"", price:"", promo_price:"", stock:"", min_stock:"1" };
 const CARD_FEES = {
   Point: { Debito:[1.99], Credito:[4.98,9.90,11.28,12.64,13.97] },
   Tap: { Debito:[0.89], Credito:[3.09,5.79,6.09,7.99,8.09] }
@@ -293,7 +293,7 @@ async function saveProduct(e) {
     const uploadedAdditional = [];
     for (const file of additionalImageFiles) uploadedAdditional.push(await uploadImage(file));
     const payload = {
-      name: productForm.name.trim(), sku: productForm.sku.trim() || null,
+      name: productForm.name.trim(), sku: productForm.sku.trim() || null, category: productForm.category || null,
       cost: Number(productForm.cost || 0), price: Number(productForm.price), promo_price: productForm.promo_price === "" ? null : Number(productForm.promo_price),
       stock: Number(productForm.stock || 0), min_stock: Number(productForm.min_stock || 0),
       image_url: imageUrl, additional_images: [...existingAdditionalImages, ...uploadedAdditional],
@@ -668,7 +668,7 @@ async function registerStockEntry(e) {
                 </tr>
               </thead>
               <tbody>
-                {filteredProducts.map(p=><tr key={p.id} className="product-edit-row" role="button" tabIndex={0} title="Toque para editar produto" onClick={()=>{setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}}}>
+                {filteredProducts.map(p=><tr key={p.id} className="product-edit-row" role="button" tabIndex={0} title="Toque para editar produto" onClick={()=>{setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",category:p.category || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();setEditProductId(p.id);setProductForm({name:p.name,sku:p.sku || "",cost:String(p.cost),price:String(p.price),promo_price:p.promo_price == null ? "" : String(p.promo_price),stock:String(p.stock),min_stock:String(p.min_stock),image_url:p.image_url || null});setExistingAdditionalImages(Array.isArray(p.additional_images) ? p.additional_images : []);setAdditionalImageFiles([]);setImagePreview(p.image_url || "");setProductImage(null);setShowProduct(true);}}}>
                   <td>
                     <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
                       {p.image_url ? (
@@ -693,6 +693,7 @@ async function registerStockEntry(e) {
                           setProductForm({
                             name:p.name,
                             sku:p.sku || "",
+                            category:p.category || "",
                             cost:String(p.cost),
                             price:String(p.price),
                             promo_price:p.promo_price == null ? "" : String(p.promo_price),
@@ -787,6 +788,19 @@ async function registerStockEntry(e) {
                 {existingAdditionalImages.map((url,i)=><img key={url} src={url} alt={"Foto complementar "+(i+1)} loading="lazy" style={{width:"64px",height:"64px",objectFit:"cover",borderRadius:"8px"}} />)}
                 {additionalImageFiles.map((file,i)=><img key={file.name+i} src={URL.createObjectURL(file)} alt={"Nova foto "+(i+1)} style={{width:"64px",height:"64px",objectFit:"cover",borderRadius:"8px"}} />)}
               </div>}
+            </label>
+            <label className="span-2">
+              Categoria do produto
+              <select value={productForm.category || ""} onChange={e=>setProductForm({...productForm,category:e.target.value})}>
+                <option value="">Sem categoria</option>
+                <option value="Setup Gamer">Setup Gamer</option>
+                <option value="Action Figures">Action Figures</option>
+                <option value="Áudio">Áudio</option>
+                <option value="Cabos & Carregadores">Cabos & Carregadores</option>
+                <option value="Ferramentas & Utilidades">Ferramentas & Utilidades</option>
+                <option value="Tech">Tech</option>
+              </select>
+              <small className="muted">A categoria Setup Gamer alimenta o filtro Gamer do cabeçalho da loja.</small>
             </label>
             <label>
               Código / SKU
