@@ -2749,14 +2749,14 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-gestao-menu.nr-gestao-open{display:flex!important;flex-direction:column!important}
 }
 </style>
-<script id="neto-menu-anchor-below-logo">
+<script id="neto-menu-anchor-below-logo-frame">
 (function(){
  function placeMenu(){
   const panel=document.getElementById('nrGestaoMenu');
-  const logo=document.querySelector('#netoReferenceHeader .nr-logo');
-  if(!panel||!logo||!panel.classList.contains('nr-gestao-open'))return;
-  const r=logo.getBoundingClientRect();
-  panel.style.top=Math.min(r.bottom+12,window.innerHeight-240)+'px';
+  const frame=document.querySelector('#netoReferenceHeader .nr-top');
+  if(!panel||!frame||!panel.classList.contains('nr-gestao-open'))return;
+  const r=frame.getBoundingClientRect();
+  panel.style.top=Math.round(r.bottom+8)+'px';
  }
  document.addEventListener('DOMContentLoaded',function(){
   const btn=document.getElementById('toggleCategoriasBtn');
