@@ -79,3 +79,62 @@ loadProducts();renderCart();
  });
  try{const saved=localStorage.getItem("netostore-cep");if(saved&&saved.length===8&&headerCep)headerCep.textContent=saved.replace(/^(\d{5})(\d{3})$/,"$1-$2")}catch(e){}
 })();
+
+
+/* NETO PROMO POPUP - CADASTRO */
+(()=> {
+ const style = document.createElement("style");
+ style.textContent = `
+ #netoPromoOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+ #netoPromoOverlay.is-open{opacity:1;visibility:visible}
+ #netoPromoCard{position:relative;width:min(100%,430px);max-height:calc(100dvh - 36px);overflow:auto;background:#080908;color:#f7f7f7;border:1px solid #58e900;border-radius:22px;box-shadow:0 0 24px rgba(88,233,0,.2),0 24px 80px rgba(0,0,0,.6);padding:30px 26px 25px;font-family:Manrope,Arial,sans-serif}
+ #netoPromoCard:before{content:"";position:absolute;left:25px;right:25px;top:0;height:3px;background:#58e900;box-shadow:0 0 12px #58e900}
+ #netoPromoClose{position:absolute;right:13px;top:12px;width:35px;height:35px;border:1px solid #333;background:#111;color:#fff;border-radius:50%;font-size:24px;line-height:1;cursor:pointer}
+ #netoPromoEyebrow{color:#8aff30;font-size:11px;letter-spacing:2.4px;font-weight:800;margin:0 0 10px;text-transform:uppercase}
+ #netoPromoTitle{font-size:clamp(24px,6vw,32px);line-height:1.12;font-weight:900;margin:0 25px 10px 0;text-transform:uppercase}
+ #netoPromoIntro{color:#c6c6c6;font-size:14px;line-height:1.5;margin:0 0 20px}
+ #netoPromoDiscount{display:flex;align-items:center;gap:12px;margin:0 0 21px;padding:13px 16px;background:linear-gradient(110deg,rgba(88,233,0,.16),rgba(88,233,0,.03));border:1px solid rgba(88,233,0,.45);border-radius:13px}
+ #netoPromoDiscount strong{font-size:38px;line-height:1;color:#7dff1a;font-weight:900}
+ #netoPromoDiscount span{font-size:12px;line-height:1.35;color:#e8e8e8;font-weight:700}
+ #netoPromoForm{display:grid;gap:12px}
+ #netoPromoForm label{display:grid;gap:6px;font-size:12px;color:#d6d6d6;font-weight:700}
+ #netoPromoForm input{width:100%;min-height:44px;box-sizing:border-box;background:#111;color:#fff;border:1px solid #383838;border-radius:9px;padding:11px 12px;font:inherit;font-size:14px;outline:none}
+ #netoPromoForm input:focus{border-color:#58e900;box-shadow:0 0 0 2px rgba(88,233,0,.12)}
+ #netoPromoConsent{display:flex!important;grid-template-columns:18px 1fr!important;align-items:start;gap:9px!important;font-size:11px!important;line-height:1.4;color:#aaa!important;font-weight:500!important}
+ #netoPromoConsent input{width:16px;height:16px;min-height:16px;margin:1px 0 0;accent-color:#58e900}
+ #netoPromoSubmit{min-height:48px;border:0;border-radius:10px;background:#58e900;color:#050505;font-size:14px;font-weight:900;letter-spacing:.3px;cursor:pointer}
+ #netoPromoSubmit:disabled{opacity:.65;cursor:wait}
+ #netoPromoError{color:#ff9a9a;font-size:12px;line-height:1.4;margin:0}
+ #netoPromoSkip{display:block;margin:12px auto 0;padding:8px;border:0;background:transparent;color:#aaa;font-size:12px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+ #netoPromoSuccess{text-align:center;padding:12px 0 2px}
+ #netoPromoSuccess h3{font-size:24px;color:#7dff1a;margin:0 0 10px}
+ #netoPromoSuccess p{font-size:14px;line-height:1.5;color:#ddd}
+ #netoPromoCode{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0;padding:13px;border:1px dashed #58e900;border-radius:11px;background:#111;font-size:19px;font-weight:900;letter-spacing:1px;color:#7dff1a;overflow-wrap:anywhere}
+ #netoPromoCopy{border:1px solid #58e900;background:#14210c;color:#7dff1a;border-radius:7px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer}
+ #netoPromoDone{width:100%;min-height:45px;border:0;border-radius:9px;background:#58e900;color:#050505;font-weight:900;cursor:pointer}
+ @media(max-width:420px){#netoPromoCard{padding:27px 19px 20px;border-radius:18px}#netoPromoDiscount strong{font-size:34px}}
+ @media(prefers-reduced-motion:reduce){#netoPromoOverlay{transition:none}}
+ `;
+ document.head.appendChild(style);
+ let settings=null,opened=false;
+ const close=()=>{const overlay=document.getElementById("netoPromoOverlay");if(!overlay)return;overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";try{sessionStorage.setItem("neto-promo-popup-dismissed","1")}catch(e){}};
+ const escapeText=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ async function show(){
+  if(opened)return;opened=true;
+  const overlay=document.createElement("div");overlay.id="netoPromoOverlay";overlay.setAttribute("aria-hidden","true");
+  overlay.innerHTML='<section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle"><button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><p id="netoPromoEyebrow">NETO STORE • OFERTA ESPECIAL</p><h2 id="netoPromoTitle">'+escapeText(settings.title||"DESCONTO EXCLUSIVO!")+'</h2><p id="netoPromoIntro">Cadastre-se e receba seu cupom para aproveitar uma oferta especial na loja.</p><div id="netoPromoDiscount"><strong>'+escapeText(settings.discount_percent)+'%</strong><span>DE DESCONTO<br/>NO SEU CUPOM DE BOAS-VINDAS</span></div><form id="netoPromoForm"><label>Nome completo<input name="full_name" autocomplete="name" required minlength="3" maxlength="120" placeholder="Como podemos te chamar?"/></label><label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="seuemail@exemplo.com"/></label><label>Telefone / WhatsApp<input name="phone" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="(00) 00000-0000"/></label><label id="netoPromoConsent"><input name="marketing_consent" type="checkbox" required/><span>Concordo em receber ofertas e novidades da Neto Store por e-mail ou WhatsApp. Posso cancelar a qualquer momento.</span></label><p id="netoPromoError" role="alert"></p><button id="netoPromoSubmit" type="submit">QUERO MEU CUPOM</button></form><button type="button" id="netoPromoSkip">Agora não, quero continuar na loja</button></section>';
+  document.body.appendChild(overlay);document.body.style.overflow="hidden";requestAnimationFrame(()=>{overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false")});
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close()});
+  overlay.querySelector("#netoPromoClose").addEventListener("click",close);overlay.querySelector("#netoPromoSkip").addEventListener("click",close);
+  overlay.querySelector("#netoPromoForm").addEventListener("submit",async e=>{
+   e.preventDefault();const form=e.currentTarget,submit=form.querySelector("#netoPromoSubmit"),error=form.querySelector("#netoPromoError");submit.disabled=true;submit.textContent="ENVIANDO...";error.textContent="";
+   const payload={full_name:form.elements.full_name.value,email:form.elements.email.value,phone:form.elements.phone.value,marketing_consent:form.elements.marketing_consent.checked};
+   try{const response=await fetch("/api/promo-signup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Não foi possível concluir seu cadastro.");
+    overlay.querySelector("#netoPromoCard").innerHTML='<button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><div id="netoPromoSuccess"><p id="netoPromoEyebrow">NETO STORE • CADASTRO CONFIRMADO</p><h3>Seu desconto está liberado!</h3><p>Use o cupom abaixo na sua compra e aproveite <strong>'+escapeText(data.discount_percent)+'% de desconto</strong>.</p><div id="netoPromoCode"><span>'+escapeText(data.coupon_code)+'</span><button type="button" id="netoPromoCopy">COPIAR</button></div><p>Guarde esse código para aplicar no pedido.</p><button type="button" id="netoPromoDone">CONTINUAR COMPRANDO</button></div>';
+    overlay.querySelector("#netoPromoClose").addEventListener("click",close);overlay.querySelector("#netoPromoDone").addEventListener("click",close);overlay.querySelector("#netoPromoCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(data.coupon_code);overlay.querySelector("#netoPromoCopy").textContent="COPIADO!";}catch(e){const range=document.createRange();range.selectNodeContents(overlay.querySelector("#netoPromoCode span"));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);overlay.querySelector("#netoPromoCopy").textContent="SELECIONADO";}});
+   }catch(err){error.textContent=err.message||"Erro ao cadastrar. Tente novamente.";submit.disabled=false;submit.textContent="QUERO MEU CUPOM";}
+  });
+ }
+ fetch("/api/promo-signup",{method:"GET",headers:{"Accept":"application/json"}}).then(r=>r.ok?r.json():null).then(data=>{settings=data;if(!settings?.active)return;let dismissed=false;try{dismissed=sessionStorage.getItem("neto-promo-popup-dismissed")==="1"}catch(e){}if(!dismissed)setTimeout(show,6500)}).catch(()=>{});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
