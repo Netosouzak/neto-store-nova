@@ -1,0 +1,9 @@
+Neto Store — elementos visuais gerados de verdade
+
+Arquivos gerados separadamente, não recortados da arte completa:
+- moldura_neon_hud.png — moldura gamer neon com centro vazio
+- presente_desconto.png — presente 3D com símbolo de porcentagem
+- detalhes_geometricos_neon.png — conjunto de linhas, cantos, brilhos e detalhes HUD
+
+A logo oficial da Neto Store não foi incluída nem recriada; deve ser adicionada separadamente no código/arte.
+Os elementos são imagens visuais PNG. Para manter cadastro, checkbox, botão e fechar funcionando, use-os como decoração de fundo/overlay e mantenha os controles HTML do popup.
