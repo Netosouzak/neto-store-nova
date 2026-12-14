@@ -2242,3 +2242,12 @@ document.addEventListener('DOMContentLoaded',function(){
 #netoReferenceHeader .nr-line.ns-geometry-divider path{display:none!important}
 @media(max-width:767px){#netoReferenceHeader .ns-geometry-top{display:none!important}}
 </style>
+
+<style id="neto-desktop-geometric-line-correction-20261214">
+/* Correção exclusiva para desktop: usa o arquivo superior original e o coloca acima da faixa de benefícios. */
+@media screen and (min-width:768px){
+ #netoReferenceHeader .ns-geometry-benefits-top{display:none!important}
+ #netoReferenceHeader .ns-desktop-benefits{position:relative!important;margin-top:0!important;padding-top:29px!important;overflow:visible!important;border-top:0!important}
+ #netoReferenceHeader .ns-desktop-benefits:before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:29px!important;background:#030403 url("assets/linha_geometrica_superior.png") center top/100% 100% no-repeat!important;pointer-events:none!important;z-index:2!important}
+}
+</style>
