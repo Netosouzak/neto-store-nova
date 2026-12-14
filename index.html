@@ -798,7 +798,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
   </div>
 
   <div class="nr-gestao-menu" id="nrGestaoMenu" aria-label="Menu do site">
-<a class="nr-menu-item" href="#sobre" aria-label="Conheça a nossa história" onclick="document.getElementById('nrGestaoMenu').classList.remove('nr-gestao-open');document.getElementById('toggleCategoriasBtn').setAttribute('aria-expanded','false')"><span class="nr-menu-item-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15 20 5l15 10v20H5zM13 35V23h14v12M3 15h34"/></svg></span><span class="nr-menu-item-label">Neto Store</span><svg class="nr-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+<a class="nr-menu-item" href="#sobre" aria-label="Conheça a nossa história" onclick="document.getElementById('nrGestaoMenu').classList.remove('nr-gestao-open');document.getElementById('toggleCategoriasBtn').setAttribute('aria-expanded','false')"><span class="nr-menu-item-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 15 20 5l15 10v20H5zM13 35V23h14v12M3 15h34"/></svg></span><span class="nr-menu-item-label">Nossa História</span><svg class="nr-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 <a class="nr-menu-item" href="https://wa.me/5532998249327?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Neto%20Store%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener" aria-label="Contato pelo WhatsApp" onclick="document.getElementById('nrGestaoMenu').classList.remove('nr-gestao-open');document.getElementById('toggleCategoriasBtn').setAttribute('aria-expanded','false')"><span class="nr-menu-item-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M33 19a14 14 0 0 1-20 13L5 34l2-8A14 14 0 1 1 33 19Z"/><path d="M14 13c1-2 3-1 4 2l-1 2c2 4 4 5 6 5l2-1c2 1 3 3 1 4-3 3-12-3-14-9-1-2 0-3 2-3Z"/></svg></span><span class="nr-menu-item-label">Contato</span><svg class="nr-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 <a class="nr-menu-item" href="https://neto-store-gestao-app.vercel.app/" aria-label="Abrir Gestão da loja" onclick="document.getElementById('nrGestaoMenu').classList.remove('nr-gestao-open');document.getElementById('toggleCategoriasBtn').setAttribute('aria-expanded','false')"><span class="nr-menu-item-icon" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 34V23h8v11M16 34V15h8v19M27 34V6h8v28M3 36h34"/></svg></span><span class="nr-menu-item-label">Gestão</span><svg class="nr-menu-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
 </div>
@@ -2710,5 +2710,36 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon{width:30px!important;height:30px!important}
  #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon svg{width:29px!important;height:29px!important}
  #netoReferenceHeader .nr-gestao-menu .nr-menu-chevron{width:19px!important;height:19px!important}
+}
+</style>
+
+<style id="neto-mobile-menu-compact-icons-final-20261214">
+@media screen and (max-width:767px){
+ #netoReferenceHeader .nr-gestao-menu{
+  top:70px!important;left:12px!important;
+  width:min(268px,calc(100vw - 32px))!important;
+  max-width:268px!important;min-width:0!important;
+  padding:5px 10px!important;box-sizing:border-box!important;
+  border:1.5px solid #58ef00!important;border-radius:12px!important;
+  background:rgba(5,6,5,.98)!important;
+  box-shadow:0 5px 14px rgba(88,239,0,.15)!important
+ }
+ #netoReferenceHeader .nr-gestao-menu.nr-gestao-open{display:flex!important;flex-direction:column!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item{
+  grid-template-columns:28px minmax(0,1fr) 16px!important;
+  gap:9px!important;min-height:48px!important;
+  padding:7px 3px!important;font-size:15px!important;
+  font-weight:600!important;line-height:1.15!important
+ }
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item+.nr-menu-item{border-top:1px solid #343434!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon{width:26px!important;height:26px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon svg{width:25px!important;height:25px!important;stroke-width:2!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-chevron{width:16px!important;height:16px!important;stroke-width:2!important}
+}
+@media screen and (max-width:390px){
+ #netoReferenceHeader .nr-gestao-menu{top:64px!important;left:10px!important;width:min(248px,calc(100vw - 28px))!important;padding:4px 8px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item{min-height:44px!important;grid-template-columns:25px minmax(0,1fr) 15px!important;gap:8px!important;font-size:14px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon{width:24px!important;height:24px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon svg{width:23px!important;height:23px!important}
 }
 </style>
