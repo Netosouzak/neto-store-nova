@@ -1909,6 +1909,58 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader #nrGestaoMenu .nr-menu-chevron{width:13px!important;height:13px!important}
 }
 </style>
+
+<!-- Popup de boas-vindas Neto Store: cadastro para cupom exclusivo -->
+<style id="neto-promo-popup-styles">
+#netoPromoOverlay{position:fixed;inset:0;z-index:200000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#netoPromoOverlay.open{display:flex}
+#netoPromoCard{position:relative;width:min(560px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:#050605;color:#f7f7f7;border:2px solid #58ef00;border-radius:24px;padding:26px 24px 22px;box-shadow:0 0 28px rgba(88,239,0,.24);font-family:Manrope,Arial,sans-serif}
+#netoPromoClose{position:absolute;right:13px;top:12px;width:35px;height:35px;border:1px solid #444;border-radius:50%;background:#111;color:#fff;font-size:23px;line-height:1;cursor:pointer}
+#netoPromoBrand{text-align:center;color:#58ef00;font-size:13px;font-weight:900;letter-spacing:2px;margin:4px 0 15px}
+#netoPromoTitle{text-align:center;font-size:clamp(24px,6vw,34px);font-weight:900;line-height:1.05;margin:0 24px 10px}
+#netoPromoTitle span{color:#58ef00}
+#netoPromoIntro{text-align:center;font-size:15px;line-height:1.5;color:#ddd;margin:0 0 20px}
+#netoPromoForm{display:grid;gap:11px}
+#netoPromoForm input{width:100%;height:47px;padding:0 14px;background:#101210;border:1px solid #58ef00;border-radius:10px;color:#fff;font:inherit;font-size:15px;outline:none}
+#netoPromoConsent{display:flex;align-items:flex-start;gap:9px;color:#bdbdbd;font-size:11px;line-height:1.4;margin:2px 0}
+#netoPromoConsent input{width:16px;height:16px;flex:0 0 16px;margin:0;accent-color:#58ef00}
+#netoPromoSubmit{height:52px;border:0;border-radius:12px;background:#58ef00;color:#050605;font-size:16px;font-weight:900;letter-spacing:.4px;cursor:pointer;box-shadow:0 0 14px rgba(88,239,0,.25)}
+#netoPromoSubmit:disabled{opacity:.6;cursor:wait}
+#netoPromoMessage{font-size:13px;text-align:center;color:#58ef00;line-height:1.4;min-height:18px}
+#netoPromoFine{text-align:center;color:#777;font-size:10px;margin-top:10px}
+@media(max-width:480px){#netoPromoCard{padding:23px 16px 18px;border-radius:20px}#netoPromoBrand{margin-bottom:10px}#netoPromoIntro{font-size:14px;margin-bottom:15px}#netoPromoForm input{height:44px}#netoPromoSubmit{height:48px;font-size:14px}}
+</style>
+<div id="netoPromoOverlay" aria-hidden="true">
+ <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
+  <button id="netoPromoClose" type="button" aria-label="Fechar popup">×</button>
+  <div id="netoPromoBrand">NETO STORE · VANTAGEM EXCLUSIVA</div>
+  <h2 id="netoPromoTitle">DESCONTO <span>EXCLUSIVO!</span></h2>
+  <p id="netoPromoIntro">Cadastre-se e receba um cupom especial para sua primeira compra.</p>
+  <form id="netoPromoForm">
+   <input name="full_name" autocomplete="name" placeholder="Nome completo" aria-label="Nome completo" required minlength="3" maxlength="120"/>
+   <input name="email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required maxlength="254"/>
+   <input name="phone" type="tel" autocomplete="tel" placeholder="Telefone / WhatsApp" aria-label="Telefone ou WhatsApp" required minlength="8" maxlength="30"/>
+   <label id="netoPromoConsent"><input type="checkbox" name="marketing_consent" required/><span>Concordo em receber meu cupom e ofertas da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label>
+   <button id="netoPromoSubmit" type="submit">QUERO MEU CUPOM</button>
+   <div id="netoPromoMessage" role="status" aria-live="polite"></div>
+  </form>
+  <div id="netoPromoFine">Cadastro gratuito · Desconto sujeito às condições da loja</div>
+ </section>
+</div>
+<script id="neto-promo-popup-script">
+(function(){
+ const overlay=document.getElementById('netoPromoOverlay'),form=document.getElementById('netoPromoForm'),close=document.getElementById('netoPromoClose'),submit=document.getElementById('netoPromoSubmit'),msg=document.getElementById('netoPromoMessage'),title=document.getElementById('netoPromoTitle'),intro=document.getElementById('netoPromoIntro');
+ if(!overlay||!form)return;
+ const dismissKey='neto_promo_popup_dismissed_v1';
+ function hide(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');try{localStorage.setItem(dismissKey,String(Date.now()+7*24*60*60*1000));}catch(e){}}
+ close.addEventListener('click',hide);overlay.addEventListener('click',e=>{if(e.target===overlay)hide();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))hide();});
+ async function init(){try{const saved=Number(localStorage.getItem(dismissKey)||0);if(saved>Date.now())return;}catch(e){}
+ try{const r=await fetch('/api/promo-signup');if(!r.ok)return;const cfg=await r.json();if(!cfg.active)return;const pct=Number(cfg.discount_percent)||10;title.innerHTML='DESCONTO <span>'+pct+'% OFF!</span>';intro.textContent='Cadastre-se e receba o cupom '+(cfg.coupon_code||'de boas-vindas')+' para sua primeira compra.';setTimeout(()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');},3500);}catch(e){}
+ }
+ form.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='Enviando seu cadastro...';submit.disabled=true;const fd=new FormData(form);const payload={full_name:fd.get('full_name'),email:fd.get('email'),phone:fd.get('phone'),marketing_consent:fd.get('marketing_consent')==='on'};try{const r=await fetch('/api/promo-signup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok){msg.textContent=data.error||'Não foi possível concluir. Tente novamente.';submit.disabled=false;return;}title.innerHTML='VOCÊ GANHOU <span>'+data.discount_percent+'% OFF!</span>';intro.textContent='Seu cupom exclusivo: '+data.coupon_code+'. Use na sua primeira compra!';form.innerHTML='<div style="text-align:center;padding:12px;color:#58ef00;font-weight:900;font-size:22px;letter-spacing:1px">'+data.coupon_code+'</div><button id="netoPromoSubmit" type="button">CONTINUAR COMPRANDO</button>';document.getElementById('netoPromoSubmit').addEventListener('click',hide);try{localStorage.setItem(dismissKey,String(Date.now()+30*24*60*60*1000));}catch(e){}}catch(err){msg.textContent='Falha de conexão. Tente novamente.';submit.disabled=false;}});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>
 
