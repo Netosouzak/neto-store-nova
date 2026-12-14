@@ -2779,3 +2779,55 @@ document.addEventListener('DOMContentLoaded',function(){
  });
 })();
 </script>
+
+<!-- Ajuste final: menu mobile amplo, sobreposto à página e alinhado abaixo da moldura do logo -->
+<style id="neto-menu-overlay-reference-final-20261214">
+@media(max-width:767px){
+ #netoReferenceHeader{overflow:visible!important;position:relative!important;z-index:100!important}
+ #netoReferenceHeader .nr-gestao-menu{
+  position:fixed!important;top:0!important;left:24px!important;right:24px!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  padding:10px 24px!important;box-sizing:border-box!important;
+  border:2px solid #58ef00!important;border-radius:26px!important;
+  background:rgba(5,6,5,.98)!important;
+  box-shadow:0 0 18px rgba(88,239,0,.2)!important;
+  z-index:10000!important
+ }
+ #netoReferenceHeader .nr-gestao-menu.nr-gestao-open{display:flex!important;flex-direction:column!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item{
+  display:grid!important;grid-template-columns:54px minmax(0,1fr) 28px!important;
+  align-items:center!important;gap:22px!important;
+  min-height:88px!important;padding:12px 4px!important;
+  font-size:clamp(19px,5.2vw,28px)!important;font-weight:600!important;
+  line-height:1.2!important;white-space:nowrap!important
+ }
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item+.nr-menu-item{border-top:1px solid #383838!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:52px!important;height:52px!important;color:#58ef00!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon svg{width:48px!important;height:48px!important;stroke:currentColor!important;stroke-width:2.1!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-chevron{width:27px!important;height:27px!important;stroke:#f5f5f5!important;stroke-width:2.2!important}
+}
+@media(max-width:390px){
+ #netoReferenceHeader .nr-gestao-menu{left:16px!important;right:16px!important;padding:7px 14px!important;border-radius:20px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item{grid-template-columns:40px minmax(0,1fr) 22px!important;gap:14px!important;min-height:68px!important;font-size:19px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon{width:38px!important;height:38px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-item-icon svg{width:36px!important;height:36px!important}
+ #netoReferenceHeader .nr-gestao-menu .nr-menu-chevron{width:22px!important;height:22px!important}
+}
+</style>
+<script id="neto-menu-anchor-logo-frame-final-20261214">
+(function(){
+ function placeMenu(){
+  const panel=document.getElementById('nrGestaoMenu');
+  const frame=document.querySelector('#netoReferenceHeader .nr-top');
+  if(!panel||!frame||!panel.classList.contains('nr-gestao-open'))return;
+  const r=frame.getBoundingClientRect();
+  panel.style.top=Math.round(r.bottom+6)+'px';
+ }
+ document.addEventListener('DOMContentLoaded',function(){
+  const btn=document.getElementById('toggleCategoriasBtn');
+  if(btn)btn.addEventListener('click',function(){requestAnimationFrame(placeMenu);setTimeout(placeMenu,80);});
+  window.addEventListener('resize',placeMenu);
+  window.addEventListener('scroll',placeMenu,{passive:true});
+ });
+})();
+</script>
