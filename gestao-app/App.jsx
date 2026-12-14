@@ -196,7 +196,7 @@ export default function App() {
   async function refreshData(ownerId = member?.owner_id || session?.user?.id) {
     if (!supabase || !session || !ownerId) return;
     setLoading(true);
-    const [p, s, c, m, fc, cp, cu] = await Promise.all([
+    const [p, s, c, m, fc, cp, cu, ps, pl] = await Promise.all([
       supabase.from("products").select("*").order("created_at", { ascending:false }),
       supabase.from("sales").select("*, customer:customers(name,phone,email), sale_items(*, products(name))").order("created_at", { ascending:false }).limit(100),
       supabase.from("customers").select("*").order("name", { ascending:true }),
