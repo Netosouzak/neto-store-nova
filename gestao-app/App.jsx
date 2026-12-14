@@ -555,8 +555,8 @@ async function registerStockEntry(e) {
   const cardFeesTotal = monthSales.reduce((a,s) => a + (s.payment_method === "Cartão" ? Number(s.fee_amount || 0) : 0), 0);
   const lowStock = products.filter(p => Number(p.stock) <= Number(p.min_stock));
   const inventoryCost = products.reduce((a,p) => a + Number(p.cost) * Number(p.stock), 0);
-  const nav = [
-    ["dashboard","Visão geral",LayoutDashboard], ["products","Produtos",Package],
+  async function savePromoSettings(e){\n    e.preventDefault();const pct=Number(promoSettings.discount_percent),code=String(promoSettings.coupon_code||"").trim().toUpperCase().replace(/\\s/g,"");\n    if(!Number.isFinite(pct)||pct<=0||pct>100||!code)return setNotice("Informe uma porcentagem entre 0,01 e 100 e um código de cupom.");\n    setSaving(true);const {error}=await supabase.from("promo_popup_settings").upsert({id:1,active:promoSettings.active,discount_percent:pct,coupon_code:code,title:promoSettings.title||"DESCONTO EXCLUSIVO!",updated_at:new Date().toISOString()},{onConflict:"id"});setSaving(false);\n    if(error)return setNotice("Erro ao salvar popup: "+error.message);setPromoSettings({...promoSettings,discount_percent:String(pct),coupon_code:code});setNotice("Popup e porcentagem do desconto atualizados.");await refreshData();\n  }\n\n  const nav = [
+    ["dashboard","Visão geral",LayoutDashboard], ["products","Produtos",Package], ["marketing","Popup & Leads",TicketPercent],
     ["sales","Nova venda",ShoppingCart], ["coupons","Cupons de desconto",TicketPercent], ["receivables","Contas a receber",HandCoins], ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store], ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
     ...(member?.role === "owner" || member?.role === "admin" ? [["team","Equipe",UserPlus]] : [])
   ];
