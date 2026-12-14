@@ -724,6 +724,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
+  <img class="ns-geometry-top" src="assets/linha_geometrica_superior.svg" alt="" aria-hidden="true"/>
   <div class="nr-top">
     <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
@@ -2182,4 +2183,26 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .ns-db-inner i{width:26px!important;height:26px!important;flex-basis:26px!important}
  #netoReferenceHeader .ns-db-inner i img,#netoReferenceHeader .ns-db-inner i svg{width:24px!important;height:24px!important}
 }
+</style>
+
+<style id="neto-desktop-assets-header-20261214">
+@media screen and (min-width:768px){
+ #netoReferenceHeader{position:relative!important;background:#030403!important}
+ #netoReferenceHeader .ns-geometry-top{display:block!important;width:100%!important;height:36px!important;object-fit:fill!important;margin:0!important;padding:0!important;position:relative!important;z-index:1!important}
+ #netoReferenceHeader .nr-top{padding-top:0!important;min-height:128px!important}
+ #netoReferenceHeader .ns-desktop-left{gap:clamp(10px,1.1vw,18px)!important}
+ #netoReferenceHeader .ns-desktop-links{gap:clamp(10px,1.15vw,20px)!important}
+ #netoReferenceHeader .ns-dlink>span{width:25px!important;height:25px!important;flex:0 0 25px!important}
+ #netoReferenceHeader .ns-dlink>span img{display:block!important;width:25px!important;height:25px!important;object-fit:contain!important;filter:none!important}
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom){display:block!important;height:16px!important;margin:0!important;background:url('assets/linha_geometrica_inferior.svg') center center/100% 100% no-repeat!important}
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom) path{display:none!important}
+ #netoReferenceHeader .ns-desktop-benefits{padding-top:7px!important;padding-bottom:8px!important}
+ #netoReferenceHeader .ns-db-inner span{font-size:clamp(12px,1vw,15px)!important}
+}
+@media screen and (min-width:768px) and (max-width:1100px){
+ #netoReferenceHeader .ns-geometry-top{height:28px!important}
+ #netoReferenceHeader .nr-top{min-height:116px!important}
+ #netoReferenceHeader .ns-dlink>span,#netoReferenceHeader .ns-dlink>span img{width:20px!important;height:20px!important;flex-basis:20px!important}
+}
+@media screen and (max-width:767px){#netoReferenceHeader .ns-geometry-top{display:none!important}}
 </style>
