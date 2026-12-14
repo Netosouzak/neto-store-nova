@@ -2569,3 +2569,13 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-mobile-nav-wrapper{margin-top:-140px!important}
 }
 </style>
+
+<style id="neto-mobile-nav-no-overlap-flow-fix-20261214">
+/* Corrige o excesso de margem negativa que fazia as categorias abertas sobreporem a moldura/logo. Navegação volta ao fluxo natural logo abaixo do cabeçalho; mantém gap pequeno. Só mobile. */
+@media screen and (max-width:767px){
+ #netoReferenceHeader .nr-mobile-nav-wrapper{margin-top:-8px!important;position:relative!important;z-index:5!important}
+}
+@media screen and (max-width:390px){
+ #netoReferenceHeader .nr-mobile-nav-wrapper{margin-top:-7px!important}
+}
+</style>
