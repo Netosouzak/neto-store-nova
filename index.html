@@ -2294,3 +2294,44 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .ns-desktop-benefits:before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;width:100%!important;height:29px!important;background:#030403 url("assets/linha_geometrica_superior.png") center top/100% 100% no-repeat!important;pointer-events:none!important;z-index:2!important}
 }
 </style>
+
+
+<style id="neto-mobile-nav-icons-and-geometry-size-20261214">
+/* Ajuste pedido: somente mobile; ampliar ícones de navegação e linha decorativa */
+@media screen and (max-width:767px){
+ #netoReferenceHeader .nr-mobile-nav{
+  display:flex!important;flex-flow:row nowrap!important;
+  align-items:center!important;justify-content:space-between!important;
+  gap:0!important;width:100%!important;max-width:none!important;
+  padding:12px 3% 15px!important;box-sizing:border-box!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav>a{
+  display:flex!important;flex:1 1 0!important;min-width:0!important;
+  align-items:center!important;justify-content:center!important;
+  gap:6px!important;padding:5px 1px 10px!important;
+  font-size:clamp(12px,3.4vw,16px)!important;white-space:nowrap!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon,
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon img{
+  display:block!important;width:36px!important;height:36px!important;
+  flex:0 0 36px!important;object-fit:contain!important;
+ }
+ #netoReferenceHeader .ns-geometry-top{
+  display:block!important;width:100%!important;height:44px!important;
+  max-height:none!important;object-fit:fill!important;margin:0!important;
+ }
+ #netoReferenceHeader .ns-geometry-benefits-top{
+  display:block!important;width:100%!important;height:38px!important;
+  max-height:none!important;object-fit:fill!important;margin:0!important;
+ }
+}
+@media screen and (max-width:390px){
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon,
+ #netoReferenceHeader .nr-mobile-nav>a .nr-nav-icon img{
+  width:32px!important;height:32px!important;flex-basis:32px!important;
+ }
+ #netoReferenceHeader .nr-mobile-nav>a{font-size:11px!important;gap:4px!important}
+ #netoReferenceHeader .ns-geometry-top{height:38px!important}
+ #netoReferenceHeader .ns-geometry-benefits-top{height:32px!important}
+}
+</style>
