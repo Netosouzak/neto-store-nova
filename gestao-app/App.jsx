@@ -569,10 +569,12 @@ async function registerStockEntry(e) {
     if(!Number.isFinite(pct)||pct<=0||pct>100||!code) return setNotice("Informe uma porcentagem entre 0,01 e 100 e um código de cupom.");
     setSaving(true);
     const {error}=await supabase.from("promo_popup_settings").upsert({id:1,active:promoSettings.active,discount_percent:pct,coupon_code:code,title:promoSettings.title||"DESCONTO EXCLUSIVO!",updated_at:new Date().toISOString()},{onConflict:"id"});
+    if(error){setSaving(false);return setNotice("Erro ao salvar popup: "+error.message);}
+    const couponResult=await supabase.from("discount_coupons").upsert({owner_id:member?.owner_id||session.user.id,code,discount_type:"percent",value:pct,min_purchase:0,max_uses:null,active:promoSettings.active,starts_at:null,ends_at:null},{onConflict:"owner_id,code"});
     setSaving(false);
-    if(error) return setNotice("Erro ao salvar popup: "+error.message);
+    if(couponResult.error) return setNotice("Popup salvo, mas não foi possível sincronizar o cupom com o caixa. Verifique se a migração de cupons foi executada: "+couponResult.error.message);
     setPromoSettings({...promoSettings,discount_percent:String(pct),coupon_code:code});
-    setNotice("Popup e porcentagem do desconto atualizados.");
+    setNotice("Popup salvo e cupom sincronizado com os cupons do caixa.");
     await refreshData();
   }
 
