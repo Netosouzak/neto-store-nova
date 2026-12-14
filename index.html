@@ -726,7 +726,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
   <img class="ns-geometry-top" src="assets/linha_geometrica_superior.svg" alt="" aria-hidden="true"/>
   <div class="nr-top">
-    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="true">
+    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
     </button>
 
@@ -780,7 +780,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     </div>
   </div>
 
-  <div class="nr-mobile-nav-wrapper" id="menuCategorias"><nav class="nr-mobile-nav" aria-label="Navegação principal">
+  <div class="nr-mobile-nav-wrapper is-hidden" id="menuCategorias"><nav class="nr-mobile-nav" aria-label="Navegação principal">
     <a class="is-active" href="#top"><span class="nr-nav-icon"><img src="assets/menu_inicio.png" alt=""/></span>Início</a>
     <a href="#ofertas"><span class="nr-nav-icon"><img src="assets/menu_ofertas.png" alt=""/></span>Ofertas</a>
     <a href="#vitrine" onclick="document.getElementById('category').value='Setup Gamer';document.getElementById('category').dispatchEvent(new Event('change'));document.getElementById('vitrine').scrollIntoView({behavior:'smooth'})"><span class="nr-nav-icon"><img src="assets/menu_gamer.png" alt=""/></span>Gamer</a>
@@ -2205,4 +2205,18 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .ns-dlink>span,#netoReferenceHeader .ns-dlink>span img{width:20px!important;height:20px!important;flex-basis:20px!important}
 }
 @media screen and (max-width:767px){#netoReferenceHeader .ns-geometry-top{display:none!important}}
+</style>
+
+<style id="neto-desktop-categories-toggle-assets-20261214">
+@media (min-width:768px){
+ #netoReferenceHeader .nr-mobile-nav-wrapper{display:flex!important;width:100%!important;justify-content:center!important;align-items:center!important;overflow:hidden!important;max-height:none!important;padding:0!important;background:#050505!important;border:0!important}
+ #netoReferenceHeader .nr-mobile-nav-wrapper.is-hidden{display:none!important}
+ #netoReferenceHeader .nr-mobile-nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:clamp(20px,3vw,48px)!important;width:100%!important;padding:10px 24px 12px!important;box-sizing:border-box!important}
+ #netoReferenceHeader .nr-mobile-nav a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:76px!important;color:#f5f5f5!important;text-decoration:none!important;font-size:15px!important;font-weight:600!important;white-space:nowrap!important}
+ #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon{display:block!important;width:42px!important;height:42px!important;line-height:0!important}
+ #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+ #netoReferenceHeader .nr-mobile-nav a.is-active{color:#fff!important;border-bottom:2px solid #65f000!important;padding-bottom:5px!important}
+ #netoReferenceHeader .ns-geometry-top{display:block!important;width:100%!important;height:36px!important;object-fit:fill!important;margin:0!important;padding:0!important}
+ #netoReferenceHeader .nr-line{display:none!important}
+}
 </style>
