@@ -2558,3 +2558,14 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-top{background-size:100% 204px!important;background-position:center top!important}
 }
 </style>
+
+<style id="neto-mobile-header-gap-under-frame-reduce-20261214">
+/* Reduz somente o espaço ocioso abaixo da moldura mobile, aproximando a navegação e a faixa de benefícios da linha inferior. Desktop preservado. */
+@media screen and (max-width:767px){
+ #netoReferenceHeader .nr-mobile-nav-wrapper{margin-top:-155px!important;position:relative!important;z-index:5!important}
+ #netoReferenceHeader .ns-desktop-benefits{margin-top:0!important}
+}
+@media screen and (max-width:390px){
+ #netoReferenceHeader .nr-mobile-nav-wrapper{margin-top:-140px!important}
+}
+</style>
