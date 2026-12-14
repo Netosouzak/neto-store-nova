@@ -719,12 +719,22 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
  #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon{width:22px!important;height:22px!important;flex-shrink:0!important}
  #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon img{width:22px!important;height:22px!important;object-fit:contain!important}
 }
+
+<style id="neto-desktop-nav-real-assets-20261214">
+@media(min-width:768px){
+ #netoReferenceHeader .ns-desktop-links{display:flex!important;align-items:center!important;gap:clamp(8px,1.2vw,18px)!important}
+ #netoReferenceHeader .ns-dlink{display:flex!important;align-items:center!important;gap:6px!important;white-space:nowrap!important;font-size:clamp(12px,1.1vw,16px)!important}
+ #netoReferenceHeader .ns-dlink>span{display:inline-flex!important;width:clamp(24px,2.2vw,34px)!important;height:clamp(24px,2.2vw,34px)!important;flex:0 0 clamp(24px,2.2vw,34px)!important}
+ #netoReferenceHeader .ns-dlink>span img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+ #netoReferenceHeader .ns-geometry-top{display:block!important;width:100%!important;height:36px!important;object-fit:fill!important}
+}
+</style>
 </style>
 </head>
 
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
-  <img class="ns-geometry-top" src="assets/linha_geometrica_superior.svg" alt="" aria-hidden="true"/>
+  <img class="ns-geometry-top" src="assets/linha_geometrica_superior.png" alt="" aria-hidden="true"/>
   <div class="nr-top">
     <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
@@ -747,10 +757,10 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
       </div>
 
       <nav class="ns-desktop-links" aria-label="Atalhos principais">
-        <a href="#top" class="ns-dlink is-active"><span><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21H3z"/></svg></span> Início</a>
-        <a href="#ofertas" class="ns-dlink"><span><svg viewBox="0 0 24 24"><path d="M5 21V3m1 1h13l-4 5 4 5H6"/></svg></span> Ofertas</a>
-        <a href="#vitrine" class="ns-dlink" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span><svg viewBox="0 0 24 24"><path d="M6 8h12a4 4 0 0 1 3.8 5l-1.2 4a2.5 2.5 0 0 1-4.3 1L14 15h-4l-2.3 3a2.5 2.5 0 0 1-4.3-1l-1.2-4A4 4 0 0 1 6 8Z"/><path d="M7 11v4m-2-2h4m8-1h.1m2 3h.1"/></svg></span> Gamer</a>
-        <a href="#sobre" class="ns-dlink"><span><svg viewBox="0 0 24 24"><path d="m12 2.5 3 6.2 6.8 1-4.9 4.8 1.2 6.8-6.1-3.2-6.1 3.2 1.2-6.8L2.2 9.7l6.8-1z"/></svg></span> Novidades</a>
+        <a href="#top" class="ns-dlink is-active"><span><img src="assets/inicio.png" alt=""/></span> Início</a>
+        <a href="#ofertas" class="ns-dlink"><span><img src="assets/ofertas.png" alt=""/></span> Ofertas</a>
+        <a href="#vitrine" class="ns-dlink" onclick="document.getElementById('category').value='Games';document.getElementById('category').dispatchEvent(new Event('change'))"><span><img src="assets/gamer.png" alt=""/></span> Gamer</a>
+        <a href="#sobre" class="ns-dlink"><span><img src="assets/novidades.png" alt=""/></span> Novidades</a>
       </nav>
     </div>
 
@@ -2194,7 +2204,7 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .ns-desktop-links{gap:clamp(10px,1.15vw,20px)!important}
  #netoReferenceHeader .ns-dlink>span{width:25px!important;height:25px!important;flex:0 0 25px!important}
  #netoReferenceHeader .ns-dlink>span img{display:block!important;width:25px!important;height:25px!important;object-fit:contain!important;filter:none!important}
- #netoReferenceHeader .nr-line:not(.nr-line-bottom){display:block!important;height:16px!important;margin:0!important;background:url('assets/linha_geometrica_inferior.svg') center center/100% 100% no-repeat!important}
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom){display:block!important;height:16px!important;margin:0!important;background:url('assets/linha_geometrica_inferior.png') center center/100% 100% no-repeat!important}
  #netoReferenceHeader .nr-line:not(.nr-line-bottom) path{display:none!important}
  #netoReferenceHeader .ns-desktop-benefits{padding-top:7px!important;padding-bottom:8px!important}
  #netoReferenceHeader .ns-db-inner span{font-size:clamp(12px,1vw,15px)!important}
