@@ -743,7 +743,7 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
   <div class="nr-top">
-    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="false">
+    <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const panel=document.getElementById('nrGestaoMenu');const open=panel.classList.toggle('nr-gestao-open');this.setAttribute('aria-expanded',String(open))" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
     </button>
 
@@ -796,6 +796,8 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
       </button>
     </div>
   </div>
+
+  <div class="nr-gestao-menu" id="nrGestaoMenu" aria-label="Acesso administrativo"><a href="https://neto-store-gestao-app.vercel.app/" aria-label="Abrir Gestão da loja">Gestão</a></div>
 
   <div class="nr-mobile-nav-wrapper is-hidden" id="menuCategorias"><nav class="nr-mobile-nav" aria-label="Navegação principal">
     <a class="is-active" href="#top"><span class="nr-nav-icon"><img src="assets/inicio.png" alt="" /></span>Início</a>
@@ -2635,3 +2637,25 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-mobile-nav a .nr-nav-icon img{object-fit:contain!important}
 }
 </style>
+
+<style id="neto-mobile-hamburger-small-cart-and-gestao-menu-20261214">
+@media screen and (max-width:767px){
+ #netoReferenceHeader .nr-menu{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+ #netoReferenceHeader .nr-menu svg{width:22px!important;height:22px!important;stroke-width:2.4!important}
+ #netoReferenceHeader #cartToggle{width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important}
+ #netoReferenceHeader #cartToggle svg{width:24px!important;height:24px!important;stroke-width:2!important}
+ #netoReferenceHeader #cartToggle .nr-cart-count{min-width:18px!important;height:18px!important;font-size:10px!important;padding:0 4px!important;top:0!important;right:-4px!important}
+ #netoReferenceHeader .nr-gestao-menu{display:none!important;position:absolute!important;top:66px!important;left:12px!important;z-index:9999!important;min-width:112px!important;padding:0!important;background:#050505!important;border:1px solid #58ef00!important;border-radius:8px!important;box-shadow:0 0 12px rgba(88,239,0,.22)!important}
+ #netoReferenceHeader .nr-gestao-menu.nr-gestao-open{display:block!important}
+ #netoReferenceHeader .nr-gestao-menu a{display:block!important;padding:12px 16px!important;color:#f5f5f5!important;font-size:15px!important;font-weight:600!important;text-decoration:none!important;white-space:nowrap!important}
+ #netoReferenceHeader .nr-gestao-menu a:active{color:#58ef00!important}
+}
+</style>
+<script id="neto-mobile-hamburger-gestao-only">
+document.addEventListener('DOMContentLoaded',function(){
+ const btn=document.getElementById('toggleCategoriasBtn');
+ const panel=document.getElementById('nrGestaoMenu');
+ if(!btn||!panel)return;
+ document.addEventListener('click',function(e){if(!panel.contains(e.target)&&!btn.contains(e.target)){panel.classList.remove('nr-gestao-open');btn.setAttribute('aria-expanded','false');}});
+});
+</script>
