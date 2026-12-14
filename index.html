@@ -2110,6 +2110,58 @@ document.addEventListener('DOMContentLoaded',function(){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<style id="neto-promo-popup-layout-fix-20261214">
+/* Popup promocional: decoração atrás, conteúdo sempre acima e layout compacto */
+#netoPromoCard{box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin!important;scrollbar-color:#58ef00 #080808!important}
+#netoPromoCard>*{position:relative;z-index:2}
+#netoPromoCard:before,#netoPromoCard:after{z-index:0!important;pointer-events:none!important}
+#netoPromoClose{position:absolute!important;z-index:10!important}
+#netoPromoLogo{height:auto!important;object-fit:contain!important}
+#netoPromoGift{min-width:0!important}
+#netoPromoGift img{display:block;width:100%;max-width:280px;height:auto;object-fit:contain}
+@media(max-width:650px){
+ #netoPromoOverlay{padding:10px!important;align-items:center!important}
+ #netoPromoCard{width:min(540px,96vw)!important;max-height:calc(100dvh - 20px)!important;padding:14px 13px 13px!important;border-radius:22px!important;border-width:1.5px!important}
+ #netoPromoCard:before{top:10px!important;left:12px!important;right:12px!important;height:18px!important}
+ #netoPromoCard:after{bottom:10px!important;left:12px!important;right:12px!important;height:18px!important}
+ #netoPromoClose{right:9px!important;top:9px!important;width:34px!important;height:34px!important;font-size:24px!important}
+ #netoPromoLogo{width:clamp(95px,27vw,135px)!important;max-width:calc(100% - 50px)!important;height:auto!important;max-height:70px!important;margin:0 auto 3px!important}
+ #netoPromoHero{grid-template-columns:minmax(95px,.72fr) minmax(0,1.28fr)!important;gap:12px!important;margin:0 0 12px!important}
+ #netoPromoGift{min-height:0!important;padding:0!important}
+ #netoPromoGift img{width:100%!important;max-width:155px!important;max-height:150px!important;object-fit:contain!important}
+ #netoPromoCopy{text-align:left!important;min-width:0!important}
+ #netoPromoEyebrow{font-size:10px!important;letter-spacing:1px!important;text-align:left!important;margin:0 0 6px!important}
+ #netoPromoTitle{font-size:clamp(25px,7vw,36px)!important;line-height:.96!important;margin:0 0 8px!important}
+ #netoPromoTitle span{font-size:1.03em!important}
+ #netoPromoIntro{font-size:clamp(13px,3.8vw,17px)!important;line-height:1.25!important}
+ #netoPromoForm{gap:8px!important}
+ .netopromo-field{min-height:47px!important;height:47px!important;padding:0 11px!important;gap:10px!important;border-radius:12px!important}
+ .netopromo-field svg{width:22px!important;height:22px!important;flex-basis:22px!important}
+ .netopromo-field input{height:44px!important;font-size:15px!important}
+ #netoPromoConsent{gap:9px!important;font-size:11px!important;line-height:1.32!important;margin:2px 0!important}
+ #netoPromoConsent input{width:19px!important;height:19px!important;flex-basis:19px!important;margin-top:1px!important}
+ #netoPromoSubmit{min-height:55px!important;height:auto!important;padding:8px 10px!important;gap:9px!important;border-radius:14px!important;font-size:clamp(16px,4.6vw,21px)!important;line-height:1.1!important}
+ #netoPromoSubmit svg{width:26px!important;height:26px!important;flex:0 0 26px!important}
+ #netoPromoBenefits{flex-wrap:wrap!important;white-space:normal!important;gap:7px 10px!important;margin:10px 0 0!important;font-size:10px!important;line-height:1.2!important}
+ #netoPromoBenefits span{gap:4px!important}
+ #netoPromoBenefits svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+ #netoPromoBenefits i{height:16px!important}
+ #netoPromoMessage{font-size:11px!important}
+ #netoPromoFine{font-size:9px!important;line-height:1.25!important;margin-top:7px!important}
+}
+@media(max-width:380px){
+ #netoPromoCard{padding:12px 11px 11px!important}
+ #netoPromoHero{grid-template-columns:minmax(82px,.68fr) minmax(0,1.32fr)!important;gap:9px!important}
+ #netoPromoGift img{max-height:125px!important}
+ #netoPromoTitle{font-size:clamp(23px,6.8vw,30px)!important}
+ #netoPromoIntro{font-size:12.5px!important}
+ .netopromo-field{height:44px!important;min-height:44px!important}
+ .netopromo-field input{height:41px!important;font-size:14px!important}
+ #netoPromoBenefits{gap:6px!important;font-size:9px!important}
+}
+</style>
+
 </body>
 </html>
 
