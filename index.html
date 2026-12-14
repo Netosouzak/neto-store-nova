@@ -1914,7 +1914,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <style id="neto-promo-popup-styles">
 #netoPromoOverlay{position:fixed;inset:0;z-index:200000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #netoPromoOverlay.open{display:flex}
-#netoPromoCard{position:relative;width:min(940px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:radial-gradient(ellipse at 50% 5%,rgba(60,255,0,.09),transparent 48%),#030503;color:#f7f7f7;border:2px solid #58ef00;border-radius:30px;padding:30px 42px 26px;box-shadow:0 0 18px rgba(88,239,0,.45),inset 0 0 22px rgba(88,239,0,.05);font-family:Manrope,Arial,sans-serif}
+#netoPromoCard{position:relative;width:min(940px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:radial-gradient(ellipse at 50% 5%,rgba(60,255,0,.12),transparent 48%),#030503;color:#f7f7f7;border:2px solid #58ef00;border-radius:30px;padding:24px 42px 24px;box-shadow:0 0 18px rgba(88,239,0,.45),inset 0 0 22px rgba(88,239,0,.05);font-family:Manrope,Arial,sans-serif}
 #netoPromoCard:before,#netoPromoCard:after{content:"";position:absolute;left:24px;right:24px;height:22px;pointer-events:none;border-color:#58ef00;border-style:solid}
 #netoPromoCard:before{top:17px;border-width:2px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,85% 100%,82% 0,18% 0,15% 100%,0 100%)}
 #netoPromoCard:after{bottom:17px;border-width:0 0 2px;clip-path:polygon(0 0,15% 0,18% 100%,82% 100%,85% 0,100% 0,100% 100%,0 100%)}
@@ -1923,12 +1923,12 @@ document.addEventListener('DOMContentLoaded',function(){
 #netoPromoGift{display:flex;align-items:center;justify-content:center;min-height:190px;filter:drop-shadow(0 0 16px rgba(88,239,0,.45))}
 #netoPromoGift svg{width:100%;max-width:270px;height:auto}
 #netoPromoCopy{text-align:left}
-#netoPromoLogo{display:block;width:220px;height:auto;max-height:82px;object-fit:contain;margin:0 auto 8px;position:relative;z-index:1}
+#netoPromoLogo{display:block;width:190px;height:115px;max-height:none;object-fit:contain;margin:0 auto 8px;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(88,239,0,.22))}
 #netoPromoEyebrow{font-size:12px;color:#58ef00;font-weight:900;letter-spacing:2px;text-align:center;margin:0 0 10px}
 #netoPromoTitle{text-align:left;font-size:clamp(31px,5vw,58px);font-weight:950;font-style:italic;line-height:.98;margin:0 0 14px;text-transform:uppercase}
 #netoPromoTitle span{display:block;color:#58ef00;font-size:1.08em}
 #netoPromoIntro{text-align:left;font-size:clamp(15px,2vw,21px);line-height:1.38;color:#eee;margin:0}
-#netoPromoIntro strong{color:#58ef00}\n#netoPromoCard>#netoPromoLogo{margin:0 auto 12px;width:min(220px,48%)}
+#netoPromoIntro strong{color:#58ef00}\n#netoPromoCard>#netoPromoLogo{margin:0 auto 8px;width:190px;height:115px}
 #netoPromoForm{display:grid;gap:12px}
 .netopromo-field{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 17px;background:#090d09;border:1.5px solid #58ef00;border-radius:17px;box-shadow:inset 0 0 10px rgba(88,239,0,.04)}
 .netopromo-field svg{width:27px;height:27px;flex:0 0 27px;stroke:#58ef00;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1945,13 +1945,13 @@ document.addEventListener('DOMContentLoaded',function(){
 #netoPromoBenefits i{height:25px;width:1px;background:#58ef00;opacity:.7}
 #netoPromoMessage{font-size:13px;text-align:center;color:#58ef00;line-height:1.4;min-height:18px}
 #netoPromoFine{text-align:center;color:#777;font-size:11px;margin-top:15px}
-@media(max-width:600px){#netoPromoCard{padding:24px 20px 18px;border-radius:25px}#netoPromoCard>#netoPromoLogo{width:180px;max-height:68px;margin:0 auto 7px}#netoPromoHero{grid-template-columns:110px minmax(0,1fr);gap:12px;margin:3px 0 12px}#netoPromoGift{min-height:105px}#netoPromoGift svg{width:125px}#netoPromoLogo{width:105px;max-height:58px;margin-bottom:4px}#netoPromoEyebrow{font-size:9px;letter-spacing:1px;margin-bottom:7px}#netoPromoTitle{font-size:clamp(25px,7.3vw,36px;margin-bottom:7px}#netoPromoIntro{font-size:13px;line-height:1.3}#netoPromoClose{right:12px;top:12px;width:35px;height:35px;font-size:25px}#netoPromoForm{gap:8px}.netopromo-field{min-height:47px;border-radius:13px;padding:0 12px;gap:10px}.netopromo-field svg{width:22px;height:22px;flex-basis:22px}.netopromo-field input{height:45px;font-size:15px}#netoPromoConsent{font-size:11px;gap:9px}#netoPromoConsent input{width:19px;height:19px;flex-basis:19px}#netoPromoSubmit{min-height:56px;border-radius:15px;font-size:18px;gap:9px}#netoPromoSubmit svg{width:27px;height:27px}#netoPromoBenefits{gap:7px;font-size:9px;margin-top:10px}#netoPromoBenefits span{gap:4px}#netoPromoBenefits svg{width:15px;height:15px}#netoPromoBenefits i{height:20px}#netoPromoFine{font-size:9px;margin-top:8px}}
+@media(max-width:600px){#netoPromoCard{padding:24px 20px 18px;border-radius:25px}#netoPromoCard>#netoPromoLogo{width:145px;height:90px;max-height:none;margin:0 auto 5px}#netoPromoHero{grid-template-columns:110px minmax(0,1fr);gap:12px;margin:3px 0 12px}#netoPromoGift{min-height:105px}#netoPromoGift svg{width:125px}#netoPromoLogo{width:105px;max-height:58px;margin-bottom:4px}#netoPromoEyebrow{font-size:9px;letter-spacing:1px;margin-bottom:7px}#netoPromoTitle{font-size:clamp(25px,7.3vw,36px;margin-bottom:7px}#netoPromoIntro{font-size:13px;line-height:1.3}#netoPromoClose{right:12px;top:12px;width:35px;height:35px;font-size:25px}#netoPromoForm{gap:8px}.netopromo-field{min-height:47px;border-radius:13px;padding:0 12px;gap:10px}.netopromo-field svg{width:22px;height:22px;flex-basis:22px}.netopromo-field input{height:45px;font-size:15px}#netoPromoConsent{font-size:11px;gap:9px}#netoPromoConsent input{width:19px;height:19px;flex-basis:19px}#netoPromoSubmit{min-height:56px;border-radius:15px;font-size:18px;gap:9px}#netoPromoSubmit svg{width:27px;height:27px}#netoPromoBenefits{gap:7px;font-size:9px;margin-top:10px}#netoPromoBenefits span{gap:4px}#netoPromoBenefits svg{width:15px;height:15px}#netoPromoBenefits i{height:20px}#netoPromoFine{font-size:9px;margin-top:8px}}
 @media(max-width:360px){#netoPromoCard{padding:24px 14px 18px}#netoPromoHero{grid-template-columns:88px minmax(0,1fr);gap:8px}#netoPromoTitle{font-size:24px}#netoPromoIntro{font-size:12px}#netoPromoBenefits{font-size:9px;gap:5px}}
 </style>
 <div id="netoPromoOverlay" aria-hidden="true">
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
   <button id="netoPromoClose" type="button" aria-label="Fechar popup">×</button>
-  <img id="netoPromoLogo" src="assets/logo-neto-header.svg" alt="Neto Store"/>\n  <div id="netoPromoHero">
+  <img id="netoPromoLogo" src="assets/a_high_resolution_clean_png_style_logo_on_a_trans.png" alt="Neto Store"/>\n  <div id="netoPromoHero">
    <div id="netoPromoGift" aria-hidden="true">
     <svg viewBox="0 0 260 230" xmlns="http://www.w3.org/2000/svg">
      <defs><linearGradient id="netoGiftGreen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#baff52"/><stop offset=".48" stop-color="#58ef00"/><stop offset="1" stop-color="#167800"/></linearGradient><linearGradient id="netoGiftDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#222b20"/><stop offset="1" stop-color="#020402"/></linearGradient></defs>
