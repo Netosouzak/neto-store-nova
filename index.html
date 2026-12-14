@@ -1821,6 +1821,35 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+
+<style id="neto-menu-overlay-anchor-corrected-20261214">
+@media(max-width:767px){
+ #netoReferenceHeader .nr-gestao-menu{position:fixed!important;top:0!important;left:4vw!important;right:4vw!important;width:92vw!important;max-width:92vw!important;margin:0!important;transform:none!important;z-index:100000!important;background:#050505!important;border:2px solid #58ef00!important;border-radius:22px!important;box-shadow:0 0 16px rgba(88,239,0,.22)!important}
+ #netoReferenceHeader .nr-gestao-menu.nr-gestao-open{display:flex!important;flex-direction:column!important}
+}
+</style>
+<script id="neto-menu-position-after-header-row-20261214">
+(function(){
+ function positionMenu(){
+  const panel=document.getElementById('nrGestaoMenu');
+  const anchor=document.querySelector('#netoReferenceHeader .nr-top');
+  if(!panel||!anchor||!panel.classList.contains('nr-gestao-open'))return;
+  const rect=anchor.getBoundingClientRect();
+  panel.style.setProperty('position','fixed','important');
+  panel.style.setProperty('top',Math.round(rect.bottom+8)+'px','important');
+  panel.style.setProperty('left','4vw','important');
+  panel.style.setProperty('right','4vw','important');
+  panel.style.setProperty('width','92vw','important');
+  panel.style.setProperty('max-width','92vw','important');
+  panel.style.setProperty('margin','0','important');
+ }
+ document.addEventListener('DOMContentLoaded',function(){
+  const btn=document.getElementById('toggleCategoriasBtn');
+  if(btn){btn.addEventListener('click',function(){requestAnimationFrame(positionMenu);setTimeout(positionMenu,100);});}
+  window.addEventListener('resize',positionMenu);
+ });
+})();
+</script>
 </body>
 </html>
 
