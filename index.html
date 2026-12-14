@@ -730,11 +730,18 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
 }
 </style>
 </style>
+
+<style id="neto-header-geometry-benefits-position-fix-20261214">
+/* Usa o PNG original como acabamento superior da faixa, sem duplicar o desenho. */
+#netoReferenceHeader .ns-geometry-benefits-top{display:block!important;width:100%!important;height:26px!important;object-fit:fill!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;background:#030403!important;box-sizing:border-box!important}
+#netoReferenceHeader .ns-geometry-top,#netoReferenceHeader .ns-geometry-divider,#netoReferenceHeader .nr-reference-straight-divider,#netoReferenceHeader .nr-reference-benefits-divider{display:none!important}
+#netoReferenceHeader .ns-desktop-benefits{margin-top:0!important;border-top:0!important}
+@media(max-width:767px){#netoReferenceHeader .ns-geometry-benefits-top{height:18px!important}}
+</style>
 </head>
 
 <body>
 <header id="netoReferenceHeader" aria-label="Cabeçalho Neto Store">
-  <img class="ns-geometry-top" src="assets/DC067A31-2E50-4452-B917-A264ECC4A171(1).png" alt="" aria-hidden="true"/>
   <div class="nr-top">
     <button class="nr-icon nr-menu ns-categories-toggle" id="toggleCategoriasBtn" type="button" aria-label="Abrir navegação" aria-controls="menuCategorias" onclick="const nav=document.getElementById('menuCategorias');const hidden=nav.classList.toggle('is-hidden');this.classList.toggle('closed',hidden);this.setAttribute('aria-expanded',String(!hidden))" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
@@ -797,8 +804,6 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     <a href="#sobre"><span class="nr-nav-icon"><img src="assets/menu_novidades.png" alt=""/></span>Novidades</a>
   </nav></div>
 
-  <img class="nr-line ns-geometry-divider" src="assets/DC067A31-2E50-4452-B917-A264ECC4A171(1).png" alt="" aria-hidden="true"/>
-  <div class="nr-reference-straight-divider" aria-hidden="true"></div>
 
   <div class="nr-search-row">
     <button class="nr-search" type="button" aria-label="Buscar produtos" onclick="document.getElementById('vitrine').scrollIntoView({behavior:'smooth'});document.getElementById('search').focus()">
@@ -814,11 +819,10 @@ body>main>section{padding-left:4%!important;padding-right:4%!important}}
     <button class="nr-cep" type="button" onclick="const cep=prompt('Digite seu CEP:');if(cep){localStorage.setItem('netoStoreCep',cep);this.textContent=cep}">Digite o CEP</button>
   </div>
 
-  <img class="nr-line nr-line-bottom ns-geometry-divider" src="assets/DC067A31-2E50-4452-B917-A264ECC4A171(1).png" alt="" aria-hidden="true"/>
+  <!-- Acabamento geométrico original imediatamente acima da faixa de benefícios -->
+  <img class="ns-geometry-benefits-top" src="assets/DC067A31-2E50-4452-B917-A264ECC4A171(1).png" alt="" aria-hidden="true"/>
 
-  <div class="nr-reference-benefits-divider" aria-hidden="true"></div>
-
-  <!-- Faixa inferior de benefícios -->
+  <!-- Faixa de benefícios: ícones originais, uma única ocorrência por item -->
   <div class="ns-desktop-benefits" aria-label="Benefícios da loja">
     <div class="ns-db-inner">
       <span><i><img src="assets/01_entrega.svg" alt="" /></i><label>Consultar<br>entrega</label></span>
