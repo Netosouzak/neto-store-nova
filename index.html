@@ -2486,3 +2486,19 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoReferenceHeader .nr-logo{max-width:150px!important;max-height:96px!important}
 }
 </style>
+
+<style id="neto-mobile-header-geometry-spacing-cleanup-20261214">
+/* Somente composição geométrica do cabeçalho mobile: linhas mais abertas, sem halo verde atrás da marca e linha inferior mais baixa. */
+@media screen and (max-width:767px){
+ #netoReferenceHeader{background-color:#050505!important;background-image:none!important}
+ #netoReferenceHeader .nr-brand:before{content:none!important;display:none!important;background:none!important;filter:none!important}
+ #netoReferenceHeader .nr-logo{filter:none!important;box-shadow:none!important;background:transparent!important}
+ #netoReferenceHeader .nr-top{height:198px!important;min-height:198px!important;padding-top:18px!important;padding-bottom:18px!important;overflow:visible!important}
+ #netoReferenceHeader .nr-line:not(.nr-line-bottom){height:24px!important;margin:0!important;background-position:center center!important}
+ #netoReferenceHeader .nr-line-bottom{height:14px!important;margin-top:38px!important;transform:translateY(22px)!important}
+}
+@media screen and (max-width:390px){
+ #netoReferenceHeader .nr-top{height:188px!important;min-height:188px!important}
+ #netoReferenceHeader .nr-line-bottom{margin-top:34px!important;transform:translateY(20px)!important}
+}
+</style>
