@@ -87,7 +87,7 @@ loadProducts();renderCart();
  style.textContent=`
  #netoPromoOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
  #netoPromoOverlay.is-open{opacity:1;visibility:visible}
- #netoPromoCard{position:relative;isolation:isolate;width:min(100%,940px);max-height:calc(100dvh - 30px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55e900 #080908;box-sizing:border-box;padding:22px 48px 25px;color:#f6f6f6;background:radial-gradient(ellipse at 18% 35%,rgba(61,255,0,.13),transparent 38%),radial-gradient(ellipse at 85% 70%,rgba(61,255,0,.08),transparent 35%),#030503;border:3px solid #65f000;border-radius:48px;box-shadow:0 0 22px #58e90066,0 0 65px #000, inset 0 0 25px #58e9000b;font-family:Manrope,Arial,sans-serif}
+ #netoPromoCard{position:relative;isolation:isolate;width:min(100%,900px);max-height:calc(100dvh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55e900 #080908;box-sizing:border-box;padding:24px 42px 25px;color:#f6f6f6;background:radial-gradient(ellipse at 20% 36%,rgba(61,255,0,.12),transparent 38%),#030503;border:2px solid #65f000;border-radius:38px;box-shadow:0 0 20px #58e90055,0 0 55px #000,inset 0 0 20px #58e9000b;font-family:Manrope,Arial,sans-serif}
  .np-geometry{position:absolute;z-index:0;left:5%;width:90%;height:auto;pointer-events:none;filter:drop-shadow(0 0 5px #5cff00);opacity:.92}
  .np-geometry-top{top:42px}.np-geometry-bottom{bottom:38px}
  #netoPromoClose{position:absolute;right:22px;top:19px;width:42px;height:42px;border:0;background:transparent;color:#fff;border-radius:8px;font-size:42px;line-height:1;cursor:pointer;z-index:4}
@@ -126,11 +126,13 @@ loadProducts();renderCart();
  #netoPromoDone{width:100%;min-height:52px}
  @media(max-width:700px){
   #netoPromoOverlay{padding:10px}
-  #netoPromoCard{width:min(100%,560px);max-height:calc(100dvh - 20px);padding:15px 18px 19px;border-width:2px;border-radius:30px}
+  #netoPromoCard{width:min(100%,560px);max-height:calc(100dvh - 20px);padding:15px 17px 17px;border-width:1.5px;border-radius:27px}
+  .np-geometry{left:3%;width:94%;opacity:.85}.np-geometry-top{top:26px}.np-geometry-bottom{bottom:25px}
   #netoPromoClose{right:12px;top:10px;width:34px;height:34px;font-size:31px}
-  .np-logo-wrap{height:78px;margin-bottom:3px}.np-logo{width:130px;max-height:76px}
+  .np-logo-wrap{height:70px;margin-bottom:3px}.np-logo{width:42%;max-height:65px}
   .np-head{grid-template-columns:34% minmax(0,1fr);gap:12px;margin:0 0 16px;padding:0 0 5px}
-  .np-present{height:150px}.np-gift-svg{width:100%;max-width:175px}
+  .np-present{height:145px}.np-gift-img{width:100%;max-width:170px}
+  #netoPromoEyebrow{font-size:clamp(11px,3vw,16px);letter-spacing:1px;margin-bottom:10px}
   #netoPromoTitle{font-size:clamp(23px,6.1vw,35px);letter-spacing:-.5px;margin-bottom:9px}
   #netoPromoIntro{font-size:clamp(14px,3.7vw,19px);line-height:1.25}
   #netoPromoForm{gap:9px;margin:0}
@@ -138,10 +140,10 @@ loadProducts();renderCart();
   .np-icon{flex-basis:25px;font-size:23px}
   #netoPromoForm input:not([type=checkbox]){min-height:45px;font-size:16px}
   #netoPromoConsent{font-size:10px!important}
-  #netoPromoSubmit{min-height:59px;margin-top:3px;border-radius:16px;font-size:clamp(17px,4.4vw,23px)}
+  #netoPromoSubmit{margin-top:2px}#netoPromoSubmit img{max-height:68px}
   .np-benefits{gap:9px;margin:14px 0 0;font-size:10px}
   .np-benefits span{gap:6px}.np-benefits span:before{width:18px;height:18px;font-size:12px;border-width:1.5px}
-  .np-benefits b{height:20px;width:1px}
+  .np-benefits b{height:20px;width:1px}.np-legal{font-size:10px;margin-top:8px}
  }
  @media(max-width:390px){#netoPromoCard{padding:13px 12px 16px;border-radius:24px}.np-logo-wrap{height:68px}.np-logo{width:115px}.np-head{grid-template-columns:30% minmax(0,1fr);gap:8px}.np-present{height:125px}#netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:13px}.np-benefits{font-size:9px;gap:5px}}
  @media(max-height:700px) and (min-width:701px){#netoPromoCard{padding-top:10px;padding-bottom:15px}.np-logo-wrap{height:85px}.np-logo{max-height:82px}.np-present{height:200px}#netoPromoSubmit{min-height:65px}.np-benefits{margin-top:15px}}
@@ -155,7 +157,7 @@ loadProducts();renderCart();
  async function show(){
   if(opened)return;opened=true;
   const overlay=document.createElement("div");overlay.id="netoPromoOverlay";overlay.setAttribute("aria-hidden","true");
-  overlay.innerHTML='<section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle"><img class="np-geometry np-geometry-top" src="assets/linha_geometrica_superior.svg" alt="" aria-hidden="true"/><img class="np-geometry np-geometry-bottom" src="assets/linha_geometrica_inferior.svg" alt="" aria-hidden="true"/><button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><div class="np-logo-wrap"><img class="np-logo" src="assets/logo-neto-header.svg" alt="Neto Store"/></div><div class="np-head"><div class="np-present" aria-hidden="true">'+giftSVG+'</div><div class="np-copy"><p id="netoPromoEyebrow">DESCONTO EXCLUSIVO</p><h2 id="netoPromoTitle">DESCONTO <em>'+escapeText(settings.discount_percent)+'% OFF!</em></h2><p id="netoPromoIntro">Cadastre-se e receba um cupom de <strong>'+escapeText(settings.discount_percent)+'% OFF</strong> na sua primeira compra!</p></div></div><form id="netoPromoForm"><label><span class="np-icon">♙</span><input name="full_name" autocomplete="name" required minlength="3" maxlength="120" placeholder="Nome completo"/></label><label><span class="np-icon">✉</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="E-mail"/></label><label><span class="np-icon">◉</span><input name="phone" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="Telefone (WhatsApp)"/></label><label id="netoPromoConsent"><input name="marketing_consent" type="checkbox" required/><span>Concordo em receber ofertas e novidades da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label><p id="netoPromoError" role="alert"></p><button id="netoPromoSubmit" type="submit" aria-label="Quero meu cupom"><img src="assets/03_botao_quero_meu_cupom.png" alt="QUERO MEU CUPOM"/></button></form><div class="np-benefits"><span>Ofertas exclusivas</span><b></b><span>Lançamentos</span><b></b><span>Promoções no WhatsApp</span></div></section>';
+  overlay.innerHTML='<section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle"><img class="np-geometry np-geometry-top" src="assets/linha_geometrica_superior.svg" alt="" aria-hidden="true"/><img class="np-geometry np-geometry-bottom" src="assets/linha_geometrica_inferior.svg" alt="" aria-hidden="true"/><button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><div class="np-logo-wrap"><img class="np-logo" src="assets/logo-neto-header.svg" alt="Neto Store"/></div><div class="np-head"><div class="np-present" aria-hidden="true">'+giftSVG+'</div><div class="np-copy"><p id="netoPromoEyebrow">DESCONTO EXCLUSIVO</p><h2 id="netoPromoTitle">DESCONTO <em>'+escapeText(settings.discount_percent)+'% OFF!</em></h2><p id="netoPromoIntro">Cadastre-se e receba um cupom de <strong>'+escapeText(settings.discount_percent)+'% OFF</strong> na sua primeira compra!</p></div></div><form id="netoPromoForm"><label><span class="np-icon">♙</span><input name="full_name" autocomplete="name" required minlength="3" maxlength="120" placeholder="Nome completo"/></label><label><span class="np-icon">✉</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="E-mail"/></label><label><span class="np-icon">◉</span><input name="phone" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="Telefone (WhatsApp)"/></label><label id="netoPromoConsent"><input name="marketing_consent" type="checkbox" required/><span>Concordo em receber ofertas e novidades da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label><p id="netoPromoError" role="alert"></p><button id="netoPromoSubmit" type="submit" aria-label="Quero meu cupom"><img src="assets/03_botao_quero_meu_cupom.png" alt="QUERO MEU CUPOM"/></button></form><div class="np-benefits"><span>Ofertas exclusivas</span><b></b><span>Lançamentos</span><b></b><span>Promoções no WhatsApp</span></div><p class="np-legal">Cadastro gratuito · Desconto sujeito às condições da loja</p></section>';
   document.body.appendChild(overlay);document.body.style.overflow="hidden";requestAnimationFrame(()=>{overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false")});
   overlay.addEventListener("click",e=>{if(e.target===overlay)close()});overlay.querySelector("#netoPromoClose").addEventListener("click",close);
   overlay.querySelector("#netoPromoForm").addEventListener("submit",async e=>{
