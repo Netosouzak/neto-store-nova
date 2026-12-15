@@ -1911,6 +1911,32 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 
 <!-- Popup de boas-vindas Neto Store: cadastro para cupom exclusivo -->
+<style id="neto-promo-reference-assets-final">
+/* Referência visual: elementos individuais, sem moldura HUD */
+#netoPromoCard{border:0!important;border-radius:0!important;background:#030503!important;box-shadow:none!important;padding:26px 38px 22px!important}
+#netoPromoCard:before,#netoPromoCard:after{display:none!important}
+#netoPromoFrame,#netoPromoTechDetails{display:none!important}
+#netoPromoGeoTop,#netoPromoGeoBottom{position:absolute!important;left:0!important;width:100%!important;height:auto!important;object-fit:contain!important;pointer-events:none!important;z-index:0!important;opacity:1!important}
+#netoPromoGeoTop{top:0!important}
+#netoPromoGeoBottom{bottom:0!important}
+#netoPromoLogo{position:relative!important;z-index:2!important}
+#netoPromoGift img{max-width:320px!important;max-height:300px!important;object-fit:contain!important}
+#netoPromoSubmit{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-height:0!important;overflow:visible!important}
+#netoPromoSubmit img{display:block;width:100%!important;height:auto!important;max-height:120px!important;object-fit:contain!important}
+@media(max-width:650px){
+ #netoPromoCard{padding:20px 16px 18px!important;border-radius:0!important}
+ #netoPromoGeoTop{top:0!important}
+ #netoPromoGeoBottom{bottom:0!important}
+ #netoPromoGift img{max-width:170px!important;max-height:160px!important}
+ #netoPromoSubmit img{max-height:90px!important}
+}
+@media(max-width:390px){
+ #netoPromoCard{padding:16px 11px 14px!important}
+ #netoPromoGift img{max-width:115px!important;max-height:125px!important}
+ #netoPromoSubmit img{max-height:76px!important}
+}
+</style>
+
 <style id="neto-promo-popup-styles">
 #netoPromoOverlay{position:fixed;inset:0;z-index:200000;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #netoPromoOverlay.open{display:flex}
@@ -2072,12 +2098,12 @@ document.addEventListener('DOMContentLoaded',function(){
 </style>
 <div id="netoPromoOverlay" aria-hidden="true">
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
-  <img id="netoPromoFrame" src="assets/moldura_neon_hud.png" alt="" aria-hidden="true" loading="eager"/>
+  <img id="netoPromoGeoTop" src="assets/linha_geometrica_superior.png" alt="" aria-hidden="true" loading="eager"/><img id="netoPromoGeoBottom" src="assets/linha_geometrica_inferior.png" alt="" aria-hidden="true" loading="eager"/>
   <img id="netoPromoTechDetails" src="assets/detalhes_geometricos_neon.png" alt="" aria-hidden="true" loading="eager"/>
   <button id="netoPromoClose" type="button" aria-label="Fechar popup">×</button>
   <img id="netoPromoLogo" src="assets/IMG_3758.png" alt="Neto Store"/>
   <div id="netoPromoHero">
-   <div id="netoPromoGift" aria-hidden="true"><img src="assets/presente_desconto.png" alt="" loading="eager"/></div>
+   <div id="netoPromoGift" aria-hidden="true"><img src="assets/02_presente_desconto.png" alt="" loading="eager"/></div>
    <div id="netoPromoCopy">
     <div id="netoPromoEyebrow">DESCONTO EXCLUSIVO</div>
     <h2 id="netoPromoTitle">DESCONTO <span>10% OFF!</span></h2>
@@ -2089,7 +2115,7 @@ document.addEventListener('DOMContentLoaded',function(){
    <label class="netopromo-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg><input name="email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" required maxlength="254"/></label>
    <label class="netopromo-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L4 20l1.2-4.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 8.5c.3-.5.7-.5 1-.4l1 1.7c.2.3 0 .6-.2.8l-.5.5a5.4 5.4 0 0 0 2.5 2.4l.6-.6c.2-.2.5-.3.8-.1l1.6.8c.3.2.3.5.2.8-.3.7-1 1.1-1.7 1.1-2.4-.1-6.5-3.7-6.7-6.1-.1-.6.4-1.3.8-1.7Z"/></svg><input name="phone" type="tel" autocomplete="tel" placeholder="Telefone (WhatsApp)" aria-label="Telefone ou WhatsApp" required minlength="8" maxlength="30"/></label>
    <label id="netoPromoConsent"><input type="checkbox" name="marketing_consent" required/><span>Concordo em receber meu cupom e ofertas da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label>
-   <button id="netoPromoSubmit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3zM7 7V4h10v3M8 12h8"/></svg>QUERO MEU CUPOM</button>
+   <button id="netoPromoSubmit" type="submit" aria-label="Quero meu cupom"><img src="assets/03_botao_quero_meu_cupom.png" alt="QUERO MEU CUPOM" loading="eager"/></button>
    <div id="netoPromoMessage" role="status" aria-live="polite"></div>
   </form>
   <div id="netoPromoBenefits"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Ofertas exclusivas</span><i></i><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Lançamentos</span><i></i><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Promoções no WhatsApp</span></div>
