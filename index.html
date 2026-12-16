@@ -2846,6 +2846,62 @@ document.addEventListener('DOMContentLoaded',function(){
   #netoPromoBenefits{margin-top:9px!important}
 }
 </style>
+
+<style id="neto-promo-logo-footer-fix-20261216">
+/* Logo maior e elevada; rodapé deslocado para a área livre acima dos detalhes inferiores */
+#netoPromoLogo{
+  width:250px!important;
+  height:116px!important;
+  max-width:78%!important;
+  margin-top:-12px!important;
+  margin-bottom:0!important;
+  object-fit:contain!important;
+}
+#netoPromoBenefits{
+  margin-top:7px!important;
+  margin-bottom:0!important;
+  position:relative!important;
+  z-index:4!important;
+}
+#netoPromoFine{
+  position:relative!important;
+  z-index:6!important;
+  margin-top:-3px!important;
+  margin-bottom:14px!important;
+  padding:4px 8px 5px!important;
+  width:calc(100% - 12px)!important;
+  align-self:center!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  line-height:1.3!important;
+  color:#bfc5bf!important;
+  background:rgba(0,5,0,.94)!important;
+  border-radius:6px!important;
+  text-shadow:0 1px 3px #000!important;
+}
+@media(max-width:650px){
+  #netoPromoLogo{
+    width:clamp(210px,62vw,250px)!important;
+    height:clamp(94px,27vw,116px)!important;
+    max-width:82%!important;
+    margin-top:-13px!important;
+    margin-bottom:0!important;
+  }
+  #netoPromoBenefits{margin-top:7px!important}
+  #netoPromoFine{
+    margin-top:-2px!important;
+    margin-bottom:13px!important;
+    padding:5px 7px 6px!important;
+    width:calc(100% - 8px)!important;
+    font-size:clamp(8px,2.15vw,9px)!important;
+    line-height:1.35!important;
+  }
+}
+@media(max-width:390px){
+  #netoPromoLogo{width:clamp(198px,60vw,225px)!important;height:90px!important;margin-top:-12px!important}
+  #netoPromoFine{font-size:7.5px!important;margin-bottom:12px!important}
+}
+</style>
 </body>
 </html>
 
