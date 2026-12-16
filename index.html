@@ -2546,8 +2546,9 @@ document.addEventListener('DOMContentLoaded',function(){
    <div id="netoPromoMessage" role="status" aria-live="polite"></div>
   </form>
   <div id="netoPromoBenefits"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Ofertas exclusivas</span><i></i><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Lançamentos</span><i></i><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>Promoções no WhatsApp</span></div>
-  <div id="netoPromoFine">Cadastro gratuito · Desconto sujeito às condições da loja</div>
+  
  </section>
+ <div id="netoPromoFine">Cadastro gratuito · Desconto sujeito às condições da loja</div>
 </div>
 <script id="neto-promo-popup-script">
 (function(){
@@ -2902,6 +2903,75 @@ document.addEventListener('DOMContentLoaded',function(){
 @media(max-width:390px){
   #netoPromoLogo{width:clamp(198px,60vw,225px)!important;height:90px!important;margin-top:-12px!important}
   #netoPromoFine{font-size:7.5px!important;margin-bottom:12px!important}
+}
+</style>
+
+<style id="neto-promo-logo-natural-footer-outside-20261216">
+/* Rodapé agora fica fora do card/moldura; logo cresce sem deformar */
+#netoPromoOverlay{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:5px!important;
+  padding:12px 8px!important;
+  box-sizing:border-box!important;
+}
+#netoPromoCard{flex:0 1 auto!important;min-height:0!important}
+#netoPromoLogo{
+  display:block!important;
+  width:clamp(210px,58vw,270px)!important;
+  height:auto!important;
+  max-width:78%!important;
+  max-height:128px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  flex:0 0 auto!important;
+  margin:-12px auto 0!important;
+  transform:none!important;
+}
+#netoPromoFine{
+  position:static!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:92vw!important;
+  margin:0 auto!important;
+  padding:2px 8px!important;
+  transform:none!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  color:#bfc5bf!important;
+  background:transparent!important;
+  border-radius:0!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+  text-shadow:0 1px 4px #000!important;
+  z-index:10!important;
+}
+@media(max-width:650px){
+ #netoPromoOverlay{gap:4px!important;padding:9px 7px!important}
+ #netoPromoLogo{
+   width:clamp(220px,64vw,275px)!important;
+   height:auto!important;
+   max-width:80%!important;
+   max-height:122px!important;
+   margin:-14px auto 0!important;
+ }
+ #netoPromoFine{
+   max-width:94vw!important;
+   font-size:clamp(9px,2.5vw,11px)!important;
+   padding:2px 5px!important;
+ }
+}
+@media(max-width:390px){
+ #netoPromoLogo{
+   width:clamp(205px,62vw,245px)!important;
+   height:auto!important;
+   max-height:110px!important;
+   margin-top:-12px!important;
+ }
+ #netoPromoFine{font-size:9px!important}
 }
 </style>
 </body>
