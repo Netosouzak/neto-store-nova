@@ -2340,6 +2340,91 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+
+<style id="neto-promo-flow-correction-20261216">
+@media(max-width:650px){
+  /* Corrige o fluxo: botão, benefícios e rodapé ficam em sequência, sem sobreposição */
+  #netoPromoSubmit,
+  #netoPromoBenefits,
+  #netoPromoFine{
+    position:relative!important;
+    top:0!important;
+    transform:none!important;
+  }
+  #netoPromoSubmit{
+    display:flex!important;
+    width:100%!important;
+    margin:8px auto 0!important;
+  }
+  #netoPromoSubmit img{
+    width:100%!important;
+    max-width:100%!important;
+    max-height:100px!important;
+  }
+  #netoPromoBenefits{
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    margin:10px auto 0!important;
+    padding:0!important;
+    gap:3px!important;
+    white-space:nowrap!important;
+    font-size:clamp(7px,2vw,8.5px)!important;
+    line-height:1.1!important;
+  }
+  #netoPromoBenefits span{
+    display:inline-flex!important;
+    flex:0 1 auto!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    white-space:nowrap!important;
+    gap:2px!important;
+  }
+  #netoPromoBenefits svg{
+    width:12px!important;
+    height:12px!important;
+    flex:0 0 12px!important;
+  }
+  #netoPromoBenefits i{
+    display:block!important;
+    height:14px!important;
+    flex:0 0 1px!important;
+  }
+  #netoPromoFine{
+    display:block!important;
+    width:100%!important;
+    margin:7px auto 0!important;
+    padding:0 0 22px!important;
+    text-align:center!important;
+    white-space:normal!important;
+    font-size:8.5px!important;
+    line-height:1.25!important;
+  }
+  /* Amplia os elementos principais mantendo a proporção */
+  #netoPromoLogo{
+    width:290px!important;
+    max-width:78vw!important;
+    height:168px!important;
+  }
+  #netoPromoGift{min-height:205px!important}
+  #netoPromoGift img{
+    max-width:270px!important;
+    max-height:235px!important;
+  }
+}
+@media(max-width:390px){
+  #netoPromoLogo{width:270px!important;max-width:76vw!important;height:158px!important}
+  #netoPromoGift{min-height:190px!important}
+  #netoPromoGift img{max-width:245px!important;max-height:215px!important}
+  #netoPromoBenefits{font-size:6.8px!important;gap:2px!important}
+  #netoPromoBenefits svg{width:11px!important;height:11px!important;flex-basis:11px!important}
+  #netoPromoFine{font-size:8px!important}
+}
+</style>
+
 <div id="netoPromoOverlay" aria-hidden="true">
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
   <img id="netoPromoFrame" src="assets/neto-store-popup-frame.png" alt="" aria-hidden="true" loading="eager"/>
