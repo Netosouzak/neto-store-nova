@@ -2782,6 +2782,70 @@ document.addEventListener('DOMContentLoaded',function(){
   #netoPromoBenefits{margin-top:6px!important}
 }
 </style>
+
+<style id="neto-promo-final-fit-20261216">
+/* Ajuste de altura útil: preserva o tamanho dos campos e dá espaço real ao rodapé */
+#netoPromoCard{
+  aspect-ratio: .70 / 1!important;
+  max-height:92svh!important;
+}
+#netoPromoLogo{
+  width:220px!important;height:104px!important;max-width:72%!important;
+  margin-bottom:5px!important;
+}
+#netoPromoEyebrow{font-size:11px!important}
+#netoPromoTitle{font-size:clamp(24px,4.2vw,36px)!important;line-height:.98!important}
+#netoPromoBenefits{
+  position:relative!important;
+  margin-top:12px!important;
+  margin-bottom:0!important;
+  padding:5px 0!important;
+  z-index:2!important;
+}
+#netoPromoFine{
+  position:relative!important;
+  margin-top:5px!important;
+  padding:0 0 7px!important;
+  z-index:2!important;
+}
+@media(max-width:650px){
+  #netoPromoCard{
+    width:min(94vw,68svh)!important;
+    aspect-ratio:.70 / 1!important;
+    max-height:92svh!important;
+    padding:15px 14px 13px!important;
+  }
+  #netoPromoLogo{
+    width:clamp(180px,54vw,225px)!important;
+    height:clamp(80px,23vw,100px)!important;
+    max-width:75%!important;
+    margin-bottom:5px!important;
+  }
+  #netoPromoEyebrow{font-size:clamp(8px,2.35vw,10px)!important}
+  #netoPromoTitle{font-size:clamp(21px,5.7vw,28px)!important;line-height:.96!important}
+  #netoPromoBenefits{
+    margin-top:12px!important;
+    padding:6px 0!important;
+    font-size:clamp(7px,2.05vw,8.2px)!important;
+    gap:clamp(3px,1vw,5px)!important;
+  }
+  #netoPromoBenefits svg{width:13px!important;height:13px!important;flex-basis:13px!important}
+  #netoPromoBenefits i{height:17px!important}
+  #netoPromoFine{margin-top:6px!important;padding-bottom:8px!important;font-size:clamp(7px,1.95vw,8px)!important}
+}
+@media(max-width:390px){
+  #netoPromoCard{aspect-ratio:.68 / 1!important}
+  #netoPromoLogo{width:clamp(172px,52vw,205px)!important;height:78px!important}
+  #netoPromoTitle{font-size:clamp(20px,5.5vw,24px)!important}
+  #netoPromoBenefits{font-size:6.7px!important;gap:2px!important}
+  #netoPromoBenefits svg{width:11px!important;height:11px!important;flex-basis:11px!important}
+}
+@media(max-height:740px){
+  #netoPromoCard{aspect-ratio:.68 / 1!important;max-height:92svh!important}
+  #netoPromoLogo{height:74px!important}
+  #netoPromoBenefits{margin-top:9px!important}
+}
+</style>
 </body>
 </html>
 
