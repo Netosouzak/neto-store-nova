@@ -149,30 +149,30 @@ loadProducts();renderCart();
  }
  @media(max-width:420px){
   #netoPromoCard{padding:14px 15px 16px;border-radius:25px}
-  #netoPromoClose{right:19px;top:19px;width:34px;height:34px;font-size:28px}
-  .np-logo-wrap{height:112px}.np-logo{width:215px;max-height:112px}
+  #netoPromoClose{right:19px;top:19px;width:42px;height:42px;font-size:34px}
+  .np-logo-wrap{height:138px}.np-logo{width:265px;max-height:138px}
   .np-head{grid-template-columns:40% minmax(0,1fr);gap:8px;margin-bottom:13px}
-  .np-present{height:215px}.np-gift-img{width:160%;max-width:280px}
+  .np-present{height:245px}.np-gift-img{width:170%;max-width:340px}
   #netoPromoEyebrow{font-size:11px;letter-spacing:.5px;margin-bottom:7px}
   #netoPromoTitle{font-size:clamp(23px,6.2vw,29px);margin-bottom:7px}
   #netoPromoIntro{font-size:clamp(13px,3.65vw,16px)}
   #netoPromoForm>label:not(#netoPromoConsent){min-height:52px;padding:0 10px;gap:9px;border-radius:14px}
   #netoPromoForm input:not([type=checkbox]){min-height:48px;font-size:16px}
-  .np-icon{flex-basis:24px;font-size:22px}
+  .np-icon{flex-basis:35px;font-size:32px}
   #netoPromoConsent{font-size:10px!important;gap:8px!important}
-  #netoPromoConsent input{width:18px;height:18px;flex-basis:18px}
-  #netoPromoSubmit img{max-height:82px}
+  #netoPromoConsent input{width:27px;height:27px;flex-basis:27px}
+  #netoPromoSubmit img{max-height:106px}
   .np-benefits{font-size:9px;gap:5px;margin-top:10px}
-  .np-benefits span{gap:4px}.np-benefits span:before{width:17px;height:17px;font-size:11px;border-width:1px}
+  .np-benefits span{gap:5px}.np-benefits span:before{width:27px;height:27px;font-size:17px;border-width:1.5px}
   .np-benefits b{height:18px}.np-legal{font-size:9px;margin-top:7px}
  }
  @media(max-width:360px){
   #netoPromoCard{padding:12px 12px 14px}
-  .np-logo-wrap{height:94px}.np-logo{width:180px}
+  .np-logo-wrap{height:120px}.np-logo{width:225px;max-height:120px}
   .np-head{grid-template-columns:40% minmax(0,1fr);gap:7px}
-  .np-present{height:185px}.np-gift-img{max-width:240px}
+  .np-present{height:215px}.np-gift-img{max-width:290px}
   #netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:12px}
-  .np-benefits{font-size:8px;gap:4px}
+  .np-benefits{font-size:8px;gap:4px}.np-benefits span:before{width:24px;height:24px;font-size:15px}
  }
  @media(max-height:760px) and (min-width:701px){
   #netoPromoCard{padding-top:10px;padding-bottom:14px}
