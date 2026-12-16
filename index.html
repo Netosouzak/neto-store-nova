@@ -2225,6 +2225,45 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+<style id="neto-promo-mobile-final-tuning-20261216">
+/* Ajuste fino conforme a referência: logo e presente maiores; textos afastados da moldura inferior */
+@media(max-width:650px){
+  #netoPromoLogo{
+    width:clamp(170px,48vw,205px)!important;
+    height:112px!important;
+    margin:0 auto 2px!important;
+  }
+  #netoPromoGift{min-height:158px!important}
+  #netoPromoGift img{
+    max-width:184px!important;
+    max-height:178px!important;
+  }
+  #netoPromoBenefits{
+    position:relative!important;
+    top:-30px!important;
+    margin-top:5px!important;
+  }
+  #netoPromoFine{
+    position:relative!important;
+    top:-30px!important;
+    margin-top:5px!important;
+  }
+}
+@media(max-width:390px){
+  #netoPromoLogo{width:165px!important;height:104px!important}
+  #netoPromoGift{min-height:145px!important}
+  #netoPromoGift img{max-width:158px!important;max-height:155px!important}
+  #netoPromoBenefits,#netoPromoFine{top:-26px!important}
+}
+@media(max-height:740px){
+  #netoPromoLogo{height:100px!important}
+  #netoPromoGift{min-height:145px!important}
+  #netoPromoGift img{max-height:165px!important}
+  #netoPromoBenefits,#netoPromoFine{top:-30px!important}
+}
+</style>
+
+
 <div id="netoPromoOverlay" aria-hidden="true">
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
   <img id="netoPromoFrame" src="assets/neto-store-popup-frame.png" alt="" aria-hidden="true" loading="eager"/>
