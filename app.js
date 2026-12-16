@@ -85,39 +85,40 @@ loadProducts();renderCart();
 (()=> {
  const style=document.createElement("style");
  style.textContent=`
- #netoPromoOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.76);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
+ #netoPromoOverlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease}
  #netoPromoOverlay.is-open{opacity:1;visibility:visible}
- #netoPromoCard{position:relative;isolation:isolate;width:min(100%,960px);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55e900 #080908;box-sizing:border-box;padding:22px 38px 24px;color:#f6f6f6;background:#030503;border:1px solid #65f000;border-radius:24px;box-shadow:0 0 12px #55e90055,0 0 48px #000;font-family:Manrope,Arial,sans-serif}
- .np-geometry{position:absolute;z-index:0;left:4%;width:92%;height:auto;pointer-events:none;filter:drop-shadow(0 0 3px #5cff00);opacity:.85;mix-blend-mode:screen}
- .np-geometry-frame{inset:0;width:100%;height:100%;object-fit:fill;opacity:.72;mix-blend-mode:normal}.np-geometry-top{top:28px}.np-geometry-bottom{bottom:24px}
- #netoPromoClose{position:absolute;right:22px;top:19px;width:42px;height:42px;border:0;background:transparent;color:#fff;border-radius:8px;font-size:42px;line-height:1;cursor:pointer;z-index:4}
- .np-logo-wrap{height:125px;display:flex;align-items:center;justify-content:center;margin:0 0 2px}
- .np-logo{width:210px;height:auto;max-height:120px;object-fit:contain;filter:drop-shadow(0 0 9px #58e90055)}
- .np-head{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:24px;align-items:center;margin:0 8px 23px;padding:0 10px 18px}
- .np-present{height:255px;display:grid;place-items:center;overflow:visible;min-width:0}
- .np-gift-img{width:min(100%,310px);height:100%;object-fit:contain;display:block;background:transparent;filter:drop-shadow(0 0 12px #48f00044);mix-blend-mode:normal;background:transparent}
+ #netoPromoCard{position:relative;isolation:isolate;width:min(94vw,780px);max-height:calc(100dvh - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#55e900 #080908;box-sizing:border-box;padding:22px 42px 26px;color:#f6f6f6;background:radial-gradient(ellipse at 50% 38%,#071006 0%,#030503 68%);border:0;border-radius:32px;box-shadow:0 0 22px #55e90044,0 0 65px #000;font-family:Manrope,Arial,sans-serif}
+ #netoPromoCard>*:not(.np-geometry-frame){position:relative;z-index:1}
+ .np-geometry-frame{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;opacity:1;filter:drop-shadow(0 0 5px #55f000)}
+ #netoPromoClose{position:absolute;right:34px;top:34px;width:48px;height:48px;border:2px solid #6af000;background:#050805;color:#fff;border-radius:50%;font-size:39px;line-height:1;cursor:pointer;z-index:5}
+ .np-logo-wrap{height:150px;display:flex;align-items:center;justify-content:center;margin:-4px 0 4px}
+ .np-logo{width:250px;height:100%;max-height:150px;object-fit:contain;filter:drop-shadow(0 0 12px #58e90066)}
+ .np-head{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:26px;align-items:center;margin:0 0 22px;padding:0 0 8px}
+ .np-present{height:300px;display:grid;place-items:center;overflow:visible;min-width:0}
+ .np-gift-img{width:116%;max-width:360px;height:100%;object-fit:contain;display:block;background:transparent;filter:drop-shadow(0 0 16px #48f00055)}
  .np-copy{min-width:0}
- #netoPromoEyebrow{display:block;margin:0 0 18px;color:#5df000;font-size:clamp(16px,2.3vw,24px);font-weight:800;letter-spacing:2px;text-transform:uppercase}
- #netoPromoTitle{margin:0 0 16px;font-size:clamp(36px,5vw,66px);line-height:1.02;letter-spacing:-1.5px;font-weight:950;text-transform:uppercase;color:#eee}
- #netoPromoTitle em{display:block;font-style:italic;color:#65ef00;font-size:1.05em}
- #netoPromoIntro{margin:0;color:#f2f2f2;font-size:clamp(20px,2.7vw,30px);line-height:1.28;font-weight:450}
+ #netoPromoEyebrow{display:block;margin:0 0 14px;color:#5df000;font-size:clamp(17px,2.2vw,25px);font-weight:850;letter-spacing:1.6px;text-transform:uppercase}
+ #netoPromoTitle{margin:0 0 14px;font-size:clamp(38px,5vw,68px);line-height:1.02;letter-spacing:-1.6px;font-weight:950;text-transform:uppercase;color:#f4f4f4}
+ #netoPromoTitle em{display:block;font-style:italic;color:#65ef00;font-size:1.08em}
+ #netoPromoIntro{margin:0;color:#f2f2f2;font-size:clamp(20px,2.55vw,29px);line-height:1.27;font-weight:450}
  #netoPromoIntro strong{color:#69f000;font-weight:900}
- #netoPromoForm{position:relative;z-index:1;display:grid;gap:13px;margin:0 8px}
- #netoPromoForm>label:not(#netoPromoConsent){display:flex;align-items:center;gap:17px;min-height:66px;padding:0 22px;box-sizing:border-box;border:2px solid #64e900;border-radius:20px;background:linear-gradient(100deg,#101410,#080908);box-shadow:inset 0 0 12px #55e90008}
- .np-icon{flex:0 0 34px;display:grid;place-items:center;color:#68f000;font-size:31px;line-height:1}
- #netoPromoForm input:not([type=checkbox]){width:100%;min-width:0;min-height:60px;padding:8px 0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:25px;box-shadow:none}
+ #netoPromoForm{display:grid;gap:13px;margin:0}
+ #netoPromoForm>label:not(#netoPromoConsent){display:flex;align-items:center;gap:18px;min-height:70px;padding:0 22px;box-sizing:border-box;border:2px solid #64e900;border-radius:22px;background:rgba(5,9,5,.72);box-shadow:inset 0 0 12px #55e90008}
+ .np-icon{flex:0 0 36px;display:grid;place-items:center;color:#68f000;font-size:33px;line-height:1}
+ #netoPromoForm input:not([type=checkbox]){width:100%;min-width:0;min-height:64px;padding:8px 0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:25px;box-shadow:none}
  #netoPromoForm input:not([type=checkbox])::placeholder{color:#bdbdbd;opacity:1}
  #netoPromoForm>label:focus-within{box-shadow:0 0 0 2px #58e90033,0 0 14px #58e90033}
- #netoPromoConsent{display:flex!important;align-items:flex-start;gap:10px!important;margin:1px 0 0;padding:0 5px;grid-template-columns:20px 1fr!important;color:#aaa!important;font-size:12px!important;line-height:1.45!important;font-weight:500!important}
- #netoPromoConsent input{flex:0 0 18px;width:18px;height:18px;min-height:18px;margin:1px 0 0;accent-color:#58e900}
- #netoPromoSubmit{display:block;width:100%;padding:0;margin-top:7px;border:0;background:transparent;cursor:pointer;line-height:0}
- #netoPromoSubmit img{display:block;width:100%;height:auto;max-height:112px;object-fit:contain;mix-blend-mode:normal;background:transparent;filter:drop-shadow(0 0 8px #58e90040)}
+ #netoPromoConsent{display:flex!important;align-items:flex-start;gap:14px!important;margin:2px 0 0;padding:0 10px;color:#ddd!important;font-size:clamp(13px,1.55vw,17px)!important;line-height:1.4!important;font-weight:500!important}
+ #netoPromoConsent input{flex:0 0 22px;width:22px;height:22px;min-height:22px;margin:2px 0 0;accent-color:#58e900}
+ #netoPromoSubmit{display:block;width:100%;padding:0;margin:8px 0 0;border:0;background:transparent;cursor:pointer;line-height:0}
+ #netoPromoSubmit img{display:block;width:100%;height:auto;max-height:142px;object-fit:contain;filter:drop-shadow(0 0 12px #58e90066)}
  #netoPromoSubmit:disabled{opacity:.65;cursor:wait}
  #netoPromoError{color:#ff9a9a;font-size:13px;line-height:1.4;margin:0}
- .np-benefits{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:20px;margin:22px 0 0;color:#f1f1f1;font-size:clamp(13px,1.6vw,19px);flex-wrap:wrap}
- .np-benefits span{white-space:nowrap;display:flex;align-items:center;gap:12px}
- .np-benefits span:before{content:"✓";display:grid;place-items:center;width:30px;height:30px;border:2px solid #61ed00;border-radius:50%;color:#61ed00;font-weight:900;font-size:19px}
+ .np-benefits{display:flex;justify-content:center;align-items:center;gap:18px;margin:20px 0 0;color:#f1f1f1;font-size:clamp(13px,1.55vw,18px);flex-wrap:wrap}
+ .np-benefits span{white-space:nowrap;display:flex;align-items:center;gap:10px}
+ .np-benefits span:before{content:"✓";display:grid;place-items:center;width:29px;height:29px;border:2px solid #61ed00;border-radius:50%;color:#61ed00;font-weight:900;font-size:18px}
  .np-benefits b{height:34px;width:2px;background:#58e900}
+ .np-legal{position:relative;z-index:1;text-align:center;color:#929292;font-size:14px;line-height:1.35;margin:14px 0 0}
  #netoPromoSuccess{text-align:center;padding:25px 0 4px}
  #netoPromoSuccess h3{font-size:clamp(25px,4vw,42px);color:#7dff1a;margin:0 0 12px}
  #netoPromoSuccess p{font-size:17px;line-height:1.5;color:#ddd}
@@ -125,48 +126,62 @@ loadProducts();renderCart();
  #netoPromoCopy,#netoPromoDone{border:0;background:#65ed00;color:#080908;border-radius:12px;padding:13px 17px;font-weight:900;cursor:pointer}
  #netoPromoDone{width:100%;min-height:52px}
  @media(max-width:700px){
-  #netoPromoOverlay{padding:8px;align-items:center}
-  #netoPromoCard{width:min(96vw,650px);max-height:calc(100dvh - 16px);padding:18px 20px 20px;border-width:1px;border-radius:22px}
-  .np-geometry{left:2%;width:96%;opacity:.9}.np-geometry-frame{inset:0;width:100%;height:100%;}
-  #netoPromoClose{right:12px;top:10px;width:38px;height:38px;font-size:34px}
-  .np-logo-wrap{height:100px;margin-bottom:4px}.np-logo{width:175px;max-height:110px}
-  .np-head{grid-template-columns:36% minmax(0,1fr);gap:14px;margin:0 0 18px;padding:0 0 8px}
-  .np-present{height:190px}.np-gift-img{width:135%;max-width:260px}
-  #netoPromoEyebrow{font-size:clamp(13px,3.4vw,19px);letter-spacing:1.2px;margin-bottom:12px}
-  #netoPromoTitle{font-size:clamp(28px,7vw,43px);letter-spacing:-.6px;margin-bottom:11px}
-  #netoPromoIntro{font-size:clamp(17px,4.3vw,23px);line-height:1.28}
-  #netoPromoForm{gap:11px;margin:0}
-  #netoPromoForm>label:not(#netoPromoConsent){min-height:66px;padding:0 16px;border-radius:16px;border-width:1.5px;gap:13px}
-  .np-icon{flex-basis:30px;font-size:27px}
-  #netoPromoForm input:not([type=checkbox]){min-height:60px;font-size:20px}
-  #netoPromoConsent{font-size:12px!important;gap:12px!important}
+  #netoPromoOverlay{padding:7px;align-items:center}
+  #netoPromoCard{width:min(96vw,620px);max-height:calc(100dvh - 14px);padding:18px 23px 20px;border-radius:28px}
+  #netoPromoClose{right:24px;top:25px;width:40px;height:40px;font-size:32px}
+  .np-logo-wrap{height:120px;margin:0 0 5px}.np-logo{width:220px;max-height:120px}
+  .np-head{grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:13px;margin:0 0 17px;padding:0}
+  .np-present{height:220px}.np-gift-img{width:125%;max-width:270px}
+  #netoPromoEyebrow{font-size:clamp(13px,3.2vw,19px);letter-spacing:1px;margin-bottom:10px}
+  #netoPromoTitle{font-size:clamp(29px,7vw,45px);letter-spacing:-.7px;margin-bottom:10px}
+  #netoPromoIntro{font-size:clamp(16px,4.15vw,23px);line-height:1.27}
+  #netoPromoForm{gap:10px}
+  #netoPromoForm>label:not(#netoPromoConsent){min-height:62px;padding:0 15px;border-radius:17px;border-width:1.5px;gap:12px}
+  .np-icon{flex-basis:30px;font-size:28px}
+  #netoPromoForm input:not([type=checkbox]){min-height:58px;font-size:20px}
+  #netoPromoConsent{font-size:12px!important;gap:11px!important;padding:0 3px}
   #netoPromoConsent input{width:20px;height:20px;flex-basis:20px}
-  #netoPromoSubmit{margin-top:4px}#netoPromoSubmit img{max-height:100px}
-  .np-benefits{gap:10px;margin:17px 0 0;font-size:clamp(11px,2.7vw,14px)}
-  .np-benefits span{gap:7px}.np-benefits span:before{width:22px;height:22px;font-size:14px;border-width:1.5px}
-  .np-benefits b{height:24px;width:1px}.np-legal{position:relative;z-index:1;text-align:center;color:#777;font-size:14px;line-height:1.35;margin:14px 0 0}
+  #netoPromoSubmit{margin-top:4px}#netoPromoSubmit img{max-height:112px}
+  .np-benefits{gap:10px;margin:15px 0 0;font-size:clamp(10px,2.65vw,14px)}
+  .np-benefits span{gap:6px}.np-benefits span:before{width:22px;height:22px;font-size:14px;border-width:1.5px}
+  .np-benefits b{height:23px;width:1px}
+  .np-legal{font-size:11px;margin:10px 0 0}
  }
  @media(max-width:420px){
-  #netoPromoCard{padding:14px 13px 16px}
-  .np-logo-wrap{height:82px}.np-logo{width:160px;max-height:96px}
-  .np-head{grid-template-columns:33% minmax(0,1fr);gap:9px}
-  .np-present{height:165px}
-  #netoPromoEyebrow{font-size:12px;letter-spacing:.8px;margin-bottom:8px}
-  #netoPromoTitle{font-size:clamp(24px,6.5vw,29px);margin-bottom:8px}
-  #netoPromoIntro{font-size:clamp(14px,3.9vw,17px)}
-  #netoPromoForm>label:not(#netoPromoConsent){min-height:56px;padding:0 11px;gap:9px}
-  #netoPromoForm input:not([type=checkbox]){min-height:52px;font-size:17px}
-  .np-icon{flex-basis:25px;font-size:23px}
-  #netoPromoConsent{font-size:10.5px!important}
+  #netoPromoCard{padding:14px 15px 16px;border-radius:25px}
+  #netoPromoClose{right:19px;top:19px;width:34px;height:34px;font-size:28px}
+  .np-logo-wrap{height:98px}.np-logo{width:190px;max-height:98px}
+  .np-head{grid-template-columns:36% minmax(0,1fr);gap:8px;margin-bottom:13px}
+  .np-present{height:170px}.np-gift-img{width:135%}
+  #netoPromoEyebrow{font-size:11px;letter-spacing:.5px;margin-bottom:7px}
+  #netoPromoTitle{font-size:clamp(23px,6.2vw,29px);margin-bottom:7px}
+  #netoPromoIntro{font-size:clamp(13px,3.65vw,16px)}
+  #netoPromoForm>label:not(#netoPromoConsent){min-height:52px;padding:0 10px;gap:9px;border-radius:14px}
+  #netoPromoForm input:not([type=checkbox]){min-height:48px;font-size:16px}
+  .np-icon{flex-basis:24px;font-size:22px}
+  #netoPromoConsent{font-size:10px!important;gap:8px!important}
+  #netoPromoConsent input{width:18px;height:18px;flex-basis:18px}
   #netoPromoSubmit img{max-height:82px}
-  .np-benefits{font-size:9.5px;gap:6px;margin-top:12px}
-  .np-benefits span:before{width:18px;height:18px;font-size:12px}
-  .np-benefits b{height:18px}.np-legal{font-size:9.5px;margin-top:7px}
+  .np-benefits{font-size:9px;gap:5px;margin-top:10px}
+  .np-benefits span{gap:4px}.np-benefits span:before{width:17px;height:17px;font-size:11px;border-width:1px}
+  .np-benefits b{height:18px}.np-legal{font-size:9px;margin-top:7px}
  }
- @media(max-width:390px){#netoPromoCard{padding:13px 12px 16px;border-radius:24px}.np-logo-wrap{height:68px}.np-logo{width:145px}.np-head{grid-template-columns:30% minmax(0,1fr);gap:8px}.np-present{height:145px}#netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:13px}.np-benefits{font-size:9px;gap:5px}}
- @media(max-height:700px) and (min-width:701px){#netoPromoCard{padding-top:10px;padding-bottom:15px}.np-logo-wrap{height:85px}.np-logo{max-height:82px}.np-present{height:200px}#netoPromoSubmit{min-height:65px}.np-benefits{margin-top:15px}}
+ @media(max-width:360px){
+  #netoPromoCard{padding:12px 12px 14px}
+  .np-logo-wrap{height:84px}.np-logo{width:165px}
+  .np-head{grid-template-columns:32% minmax(0,1fr);gap:7px}
+  .np-present{height:150px}
+  #netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:12px}
+  .np-benefits{font-size:8px;gap:4px}
+ }
+ @media(max-height:760px) and (min-width:701px){
+  #netoPromoCard{padding-top:10px;padding-bottom:14px}
+  .np-logo-wrap{height:100px}.np-logo{max-height:100px}
+  .np-present{height:210px}#netoPromoSubmit img{max-height:95px}
+  .np-benefits{margin-top:12px}
+ }
  @media(prefers-reduced-motion:reduce){#netoPromoOverlay{transition:none}}
- `;
+`;
  document.head.appendChild(style);
  let settings=null,opened=false;
  const close=()=>{const overlay=document.getElementById("netoPromoOverlay");if(!overlay)return;overlay.classList.remove("is-open");overlay.setAttribute("aria-hidden","true");document.body.style.overflow="";try{sessionStorage.setItem("neto-promo-popup-dismissed","1")}catch(e){}};
@@ -175,7 +190,7 @@ loadProducts();renderCart();
  async function show(){
   if(opened)return;opened=true;
   const overlay=document.createElement("div");overlay.id="netoPromoOverlay";overlay.setAttribute("aria-hidden","true");
-  overlay.innerHTML='<section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle"><img class="np-geometry np-geometry-frame" src="assets/01_linhas_geometricas_neon.png" alt="" aria-hidden="true"/><button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><div class="np-logo-wrap"><img class="np-logo" src="assets/a_high_resolution_clean_png_style_logo_on_a_trans.png" alt="Neto Store"/></div><div class="np-head"><div class="np-present" aria-hidden="true">'+giftSVG+'</div><div class="np-copy"><p id="netoPromoEyebrow">DESCONTO EXCLUSIVO</p><h2 id="netoPromoTitle">DESCONTO <em>'+escapeText(settings.discount_percent)+'% OFF!</em></h2><p id="netoPromoIntro">Cadastre-se e receba um cupom de <strong>'+escapeText(settings.discount_percent)+'% OFF</strong> na sua primeira compra!</p></div></div><form id="netoPromoForm"><label><span class="np-icon">♙</span><input name="full_name" autocomplete="name" required minlength="3" maxlength="120" placeholder="Nome completo"/></label><label><span class="np-icon">✉</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="E-mail"/></label><label><span class="np-icon">◉</span><input name="phone" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="Telefone (WhatsApp)"/></label><label id="netoPromoConsent"><input name="marketing_consent" type="checkbox" required/><span>Concordo em receber ofertas e novidades da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label><p id="netoPromoError" role="alert"></p><button id="netoPromoSubmit" type="submit" aria-label="Quero meu cupom"><img src="assets/03_botao_quero_meu_cupom.png" alt="QUERO MEU CUPOM"/></button></form><div class="np-benefits"><span>Ofertas exclusivas</span><b></b><span>Lançamentos</span><b></b><span>Promoções no WhatsApp</span></div><p class="np-legal">Cadastro gratuito · Desconto sujeito às condições da loja</p></section>';
+  overlay.innerHTML='<section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle"><img class="np-geometry np-geometry-frame" src="assets/moldura_neon_hud.png" alt="" aria-hidden="true"/><button type="button" id="netoPromoClose" aria-label="Fechar popup">×</button><div class="np-logo-wrap"><img class="np-logo" src="assets/a_high_resolution_clean_png_style_logo_on_a_trans.png" alt="Neto Store"/></div><div class="np-head"><div class="np-present" aria-hidden="true">'+giftSVG+'</div><div class="np-copy"><p id="netoPromoEyebrow">DESCONTO EXCLUSIVO</p><h2 id="netoPromoTitle">DESCONTO <em>'+escapeText(settings.discount_percent)+'% OFF!</em></h2><p id="netoPromoIntro">Cadastre-se e receba um cupom de <strong>'+escapeText(settings.discount_percent)+'% OFF</strong> na sua primeira compra!</p></div></div><form id="netoPromoForm"><label><span class="np-icon">♙</span><input name="full_name" autocomplete="name" required minlength="3" maxlength="120" placeholder="Nome completo"/></label><label><span class="np-icon">✉</span><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="E-mail"/></label><label><span class="np-icon">◉</span><input name="phone" type="tel" autocomplete="tel" required minlength="8" maxlength="30" placeholder="Telefone (WhatsApp)"/></label><label id="netoPromoConsent"><input name="marketing_consent" type="checkbox" required/><span>Concordo em receber ofertas e novidades da Neto Store por e-mail ou WhatsApp. Posso cancelar esse consentimento quando quiser. Consulte nossa política de privacidade.</span></label><p id="netoPromoError" role="alert"></p><button id="netoPromoSubmit" type="submit" aria-label="Quero meu cupom"><img src="assets/03_botao_quero_meu_cupom.png" alt="QUERO MEU CUPOM"/></button></form><div class="np-benefits"><span>Ofertas exclusivas</span><b></b><span>Lançamentos</span><b></b><span>Promoções no WhatsApp</span></div><p class="np-legal">Cadastro gratuito · Desconto sujeito às condições da loja</p></section>';
   document.body.appendChild(overlay);document.body.style.overflow="hidden";requestAnimationFrame(()=>{overlay.classList.add("is-open");overlay.setAttribute("aria-hidden","false")});
   overlay.addEventListener("click",e=>{if(e.target===overlay)close()});overlay.querySelector("#netoPromoClose").addEventListener("click",close);
   overlay.querySelector("#netoPromoForm").addEventListener("submit",async e=>{
