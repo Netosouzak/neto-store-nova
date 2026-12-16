@@ -2263,6 +2263,48 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 
+<style id="neto-promo-final-spacing-20261216">
+@media(max-width:650px){
+  /* Mais destaque para a marca e para o presente */
+  #netoPromoLogo{
+    width:clamp(190px,54vw,225px)!important;
+    height:128px!important;
+    margin:0 auto 3px!important;
+  }
+  #netoPromoGift{min-height:178px!important}
+  #netoPromoGift img{
+    max-width:208px!important;
+    max-height:198px!important;
+  }
+  /* Sobe o conjunto inferior para deixar a moldura livre */
+  #netoPromoSubmit{position:relative!important;top:-12px!important}
+  #netoPromoBenefits{
+    position:relative!important;
+    top:-52px!important;
+    margin-top:3px!important;
+  }
+  #netoPromoFine{
+    position:relative!important;
+    top:-66px!important;
+    margin-top:2px!important;
+  }
+}
+@media(max-width:390px){
+  #netoPromoLogo{width:184px!important;height:118px!important}
+  #netoPromoGift{min-height:162px!important}
+  #netoPromoGift img{max-width:178px!important;max-height:170px!important}
+  #netoPromoSubmit{top:-10px!important}
+  #netoPromoBenefits{top:-46px!important}
+  #netoPromoFine{top:-58px!important}
+}
+@media(max-height:740px){
+  #netoPromoLogo{height:116px!important}
+  #netoPromoGift{min-height:160px!important}
+  #netoPromoGift img{max-height:180px!important}
+}
+</style>
+
+
 
 <div id="netoPromoOverlay" aria-hidden="true">
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
