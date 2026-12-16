@@ -2096,8 +2096,36 @@ document.addEventListener('DOMContentLoaded',function(){
  #netoPromoFine{margin-top:5px!important}
 }
 </style>
+
+<style id="neto-promo-hud-frame-integration">
+/* Moldura HUD original: decoração transparente sobre o fundo, sem bloquear os controles */
+#netoPromoFrame{
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:fill!important;
+  margin:0!important;
+  opacity:1!important;
+  pointer-events:none!important;
+  z-index:0!important;
+}
+#netoPromoCard{isolation:isolate!important;position:relative!important}
+#netoPromoCard>*:not(#netoPromoFrame){z-index:1}
+#netoPromoClose{z-index:6!important}
+#netoPromoLogo{z-index:2!important}
+@media(max-width:650px){
+  #netoPromoFrame{object-fit:fill!important}
+}
+</style>
+
 <div id="netoPromoOverlay" aria-hidden="true">
+ <section id="netoPromoCard"
  <section id="netoPromoCard" role="dialog" aria-modal="true" aria-labelledby="netoPromoTitle">
+  <img id="netoPromoFrame" src="assets/moldura_neon_hud.png" alt="" aria-hidden="true" loading="eager"/>
   <img id="netoPromoGeoTop" src="assets/linha_geometrica_superior.png" alt="" aria-hidden="true" loading="eager"/><img id="netoPromoGeoBottom" src="assets/linha_geometrica_inferior.png" alt="" aria-hidden="true" loading="eager"/>
   <img id="netoPromoTechDetails" src="assets/detalhes_geometricos_neon.png" alt="" aria-hidden="true" loading="eager"/>
   <button id="netoPromoClose" type="button" aria-label="Fechar popup">×</button>
