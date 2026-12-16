@@ -3007,6 +3007,46 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 }
 </style>
+
+<style id="neto-promo-taller-card-no-overlap-20261216">
+/* Aumenta a moldura para criar espaço real; benefícios voltam ao fluxo sem cobrir o botão */
+#netoPromoCard{
+  aspect-ratio:.62 / 1!important;
+  max-height:94svh!important;
+}
+#netoPromoBenefits{
+  transform:none!important;
+  margin-top:14px!important;
+  background:transparent!important;
+  padding:3px 0!important;
+  width:100%!important;
+  border-radius:0!important;
+}
+@media(max-width:650px){
+  #netoPromoCard{
+    width:min(94vw,72svh)!important;
+    aspect-ratio:.62 / 1!important;
+    max-height:94svh!important;
+  }
+  #netoPromoBenefits{
+    transform:none!important;
+    margin-top:14px!important;
+    background:transparent!important;
+    padding:3px 0!important;
+    width:100%!important;
+  }
+}
+@media(max-width:390px){
+  #netoPromoCard{aspect-ratio:.60 / 1!important}
+}
+@media(max-height:740px){
+  #netoPromoCard{
+    aspect-ratio:.60 / 1!important;
+    max-height:94svh!important;
+  }
+  #netoPromoBenefits{transform:none!important;margin-top:10px!important}
+}
+</style>
 </body>
 </html>
 
