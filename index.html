@@ -3047,6 +3047,33 @@ document.addEventListener('DOMContentLoaded',function(){
   #netoPromoBenefits{transform:none!important;margin-top:10px!important}
 }
 </style>
+
+<style id="neto-promo-balanced-height-20261216">
+/* Encurta moderadamente a moldura e usa parte do espaço para aproximar os benefícios da base */
+#netoPromoCard{
+  aspect-ratio:.65 / 1!important;
+  max-height:94svh!important;
+}
+#netoPromoBenefits{
+  margin-top:23px!important;
+  transform:none!important;
+}
+@media(max-width:650px){
+  #netoPromoCard{
+    width:min(94vw,72svh)!important;
+    aspect-ratio:.65 / 1!important;
+    max-height:94svh!important;
+  }
+  #netoPromoBenefits{margin-top:23px!important}
+}
+@media(max-width:390px){
+  #netoPromoCard{aspect-ratio:.63 / 1!important}
+}
+@media(max-height:740px){
+  #netoPromoCard{aspect-ratio:.63 / 1!important;max-height:94svh!important}
+  #netoPromoBenefits{margin-top:17px!important}
+}
+</style>
 </body>
 </html>
 
