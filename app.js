@@ -129,9 +129,9 @@ loadProducts();renderCart();
   #netoPromoCard{width:min(96vw,650px);max-height:calc(100dvh - 16px);padding:18px 20px 20px;border-width:1px;border-radius:22px}
   .np-geometry{left:2%;width:96%;opacity:.9}.np-geometry-frame{inset:0;width:100%;height:100%;}
   #netoPromoClose{right:12px;top:10px;width:38px;height:38px;font-size:34px}
-  .np-logo-wrap{height:100px;margin-bottom:4px}.np-logo{width:145px;max-height:95px}
+  .np-logo-wrap{height:100px;margin-bottom:4px}.np-logo{width:175px;max-height:110px}
   .np-head{grid-template-columns:36% minmax(0,1fr);gap:14px;margin:0 0 18px;padding:0 0 8px}
-  .np-present{height:190px}.np-gift-img{width:100%;max-width:210px}
+  .np-present{height:190px}.np-gift-img{width:135%;max-width:260px}
   #netoPromoEyebrow{font-size:clamp(13px,3.4vw,19px);letter-spacing:1.2px;margin-bottom:12px}
   #netoPromoTitle{font-size:clamp(28px,7vw,43px);letter-spacing:-.6px;margin-bottom:11px}
   #netoPromoIntro{font-size:clamp(17px,4.3vw,23px);line-height:1.28}
@@ -148,9 +148,9 @@ loadProducts();renderCart();
  }
  @media(max-width:420px){
   #netoPromoCard{padding:14px 13px 16px}
-  .np-logo-wrap{height:82px}.np-logo{width:125px;max-height:78px}
+  .np-logo-wrap{height:82px}.np-logo{width:160px;max-height:96px}
   .np-head{grid-template-columns:33% minmax(0,1fr);gap:9px}
-  .np-present{height:150px}
+  .np-present{height:165px}
   #netoPromoEyebrow{font-size:12px;letter-spacing:.8px;margin-bottom:8px}
   #netoPromoTitle{font-size:clamp(24px,6.5vw,29px);margin-bottom:8px}
   #netoPromoIntro{font-size:clamp(14px,3.9vw,17px)}
@@ -163,7 +163,7 @@ loadProducts();renderCart();
   .np-benefits span:before{width:18px;height:18px;font-size:12px}
   .np-benefits b{height:18px}.np-legal{font-size:9.5px;margin-top:7px}
  }
- @media(max-width:390px){#netoPromoCard{padding:13px 12px 16px;border-radius:24px}.np-logo-wrap{height:68px}.np-logo{width:115px}.np-head{grid-template-columns:30% minmax(0,1fr);gap:8px}.np-present{height:125px}#netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:13px}.np-benefits{font-size:9px;gap:5px}}
+ @media(max-width:390px){#netoPromoCard{padding:13px 12px 16px;border-radius:24px}.np-logo-wrap{height:68px}.np-logo{width:145px}.np-head{grid-template-columns:30% minmax(0,1fr);gap:8px}.np-present{height:145px}#netoPromoTitle{font-size:22px}#netoPromoIntro{font-size:13px}.np-benefits{font-size:9px;gap:5px}}
  @media(max-height:700px) and (min-width:701px){#netoPromoCard{padding-top:10px;padding-bottom:15px}.np-logo-wrap{height:85px}.np-logo{max-height:82px}.np-present{height:200px}#netoPromoSubmit{min-height:65px}.np-benefits{margin-top:15px}}
  @media(prefers-reduced-motion:reduce){#netoPromoOverlay{transition:none}}
  `;
