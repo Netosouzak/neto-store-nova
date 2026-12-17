@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   root: "gestao-app",
   plugins: [react()],
-  base: "/gestao-app/",
+  base: "/gestao-app-dist/",
   build: {
     outDir: "../gestao-app-dist",
     emptyOutDir: true
