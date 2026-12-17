@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
+  "rewrites": [
+    { "source": "/gestao-app", "destination": "/gestao-app-dist/index.html" },
+    { "source": "/gestao-app/(.*)", "destination": "/gestao-app-dist/$1" }
+  ]
+}
