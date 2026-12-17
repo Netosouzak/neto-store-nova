@@ -579,8 +579,11 @@ async function registerStockEntry(e) {
   }
 
   const nav = [
-    ["dashboard","Visão geral",LayoutDashboard], ["products","Produtos",Package], ["marketing","Popup & Leads",TicketPercent],
-    ["sales","Nova venda",ShoppingCart], ["coupons","Cupons de desconto",TicketPercent], ["receivables","Contas a receber",HandCoins], ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store], ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
+    ["dashboard","Visão geral",LayoutDashboard], ["products","Produtos",Package],
+    ["coupons","Cupons",TicketPercent], ["marketing","Popup & Leads",TicketPercent],
+    ["sales","Nova venda",ShoppingCart], ["receivables","Contas a receber",HandCoins],
+    ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store],
+    ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
     ...(member?.role === "owner" || member?.role === "admin" ? [["team","Equipe",UserPlus]] : [])
   ];
 
