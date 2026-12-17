@@ -12,6 +12,8 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Configuração do pagamento pendente na Vercel." });
 
   const { name, phone, email, items } = req.body || {};
+  const couponCode = String(req.body?.coupon_code || "").trim().toUpperCase().replace(/\s/g, "");
+  if (couponCode.length > 30) return res.status(400).json({ error: "Código de cupom inválido." });
   const n = String(name || "").trim();
   const p = String(phone || "").trim();
   const e = String(email || "").trim().toLowerCase();
@@ -60,14 +62,36 @@ export default async function handler(req, res) {
     lines.push({ product_id: product.id, product_name: product.name, quantity: q, unit_price: price });
   }
 
-  const totalCents = lines.reduce((s, x) => s + x.quantity * Math.round(x.unit_price * 100), 0);
+  const subtotalCents = lines.reduce((s, x) => s + x.quantity * Math.round(x.unit_price * 100), 0);
+  let coupon = null;
+  let discountCents = 0;
+  if (couponCode) {
+    const { data, error: couponError } = await db.from("discount_coupons")
+      .select("id,code,discount_type,value,min_purchase,starts_at,ends_at,max_uses,used_count,active")
+      .eq("owner_id", ownerId).eq("code", couponCode).maybeSingle();
+    if (couponError) {
+      console.error("[checkout] coupon lookup", couponError);
+      return res.status(500).json({ error: "Não foi possível validar o cupom agora." });
+    }
+    if (!data || !data.active) return res.status(400).json({ error: "Cupom inválido ou desativado." });
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    if (data.starts_at && today < data.starts_at) return res.status(400).json({ error: "Este cupom ainda não está válido." });
+    if (data.ends_at && today > data.ends_at) return res.status(400).json({ error: "Este cupom está vencido." });
+    if (data.max_uses != null && Number(data.used_count || 0) >= Number(data.max_uses)) return res.status(400).json({ error: "Este cupom atingiu o limite de utilizações." });
+    if (subtotalCents < Math.round(Number(data.min_purchase || 0) * 100)) return res.status(400).json({ error: "Seu pedido não atingiu o valor mínimo deste cupom." });
+    const rawDiscount = data.discount_type === "percent" ? Math.round(subtotalCents * Number(data.value) / 100) : Math.round(Number(data.value) * 100);
+    discountCents = Math.min(subtotalCents, Math.max(0, rawDiscount));
+    coupon = data;
+  }
+  const totalCents = Math.max(0, subtotalCents - discountCents);
   const total = totalCents / 100;
   if (!Number.isFinite(total) || total <= 0)
     return res.status(400).json({ error: "Total inválido." });
 
   const { data: order, error: ie } = await db.from("web_orders").insert({
     owner_id: ownerId, customer_name: n, customer_phone: p,
-    customer_email: e, total, status: "pending_payment"
+    customer_email: e, total, status: "pending_payment",
+    coupon_id: coupon?.id || null, coupon_code: coupon?.code || null, discount_amount: discountCents / 100
   }).select("id").single();
 
   if (ie || !order) {
@@ -91,7 +115,7 @@ export default async function handler(req, res) {
     total_amount: total.toFixed(2),
     external_reference: order.id,
     payer: { email: e },
-    items: lines.map(x => ({ title: x.product_name, quantity: x.quantity, unit_price: x.unit_price.toFixed(2) })),
+    items: coupon ? [{ title: "Pedido Neto Store · cupom " + coupon.code, quantity: 1, unit_price: total.toFixed(2) }] : lines.map(x => ({ title: x.product_name, quantity: x.quantity, unit_price: x.unit_price.toFixed(2) })),
     config: { online: {
       success_url: site + "/pagamento-confirmado.html?pedido=" + encodeURIComponent(order.id),
       failure_url: site + "/?pagamento=erro",
@@ -114,7 +138,7 @@ export default async function handler(req, res) {
     const { error: updateError } = await db.from("web_orders").update({ mp_order_id: result.id }).eq("id", order.id);
     if (updateError) throw updateError;
 
-    return res.status(200).json({ checkout_url: result.checkout_url, order_id: order.id });
+    return res.status(200).json({ checkout_url: result.checkout_url, order_id: order.id, subtotal: subtotalCents / 100, discount: discountCents / 100, total, coupon_code: coupon?.code || null });
   } catch (err) {
     console.error("checkout Mercado Pago", err);
     await db.from("web_order_items").delete().eq("order_id", order.id);
