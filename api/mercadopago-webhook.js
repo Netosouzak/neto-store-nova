@@ -8,7 +8,7 @@ export default async function handler(req,res){
   const {data:saleId,error:rpcError}=await db.rpc("finalize_web_order",{p_order_id:local.id,p_mp_order_id:mpOrder.id});
   if(rpcError){console.error("finalize_web_order",rpcError);return res.status(200).send("paid; fulfillment requires review");}
   if(local.coupon_id && saleId){
-   const {error:saleCouponError}=await db.from("sales").update({coupon_id:local.coupon_id,coupon_code:local.coupon_code,discount_amount:Number(local.discount_amount||0)}).eq("id",saleId);
+   const {error:saleCouponError}=await db.from("sales").update({total:Number(local.total),coupon_id:local.coupon_id,coupon_code:local.coupon_code,discount_amount:Number(local.discount_amount||0)}).eq("id",saleId);
    if(saleCouponError) console.error("save online sale coupon",saleCouponError);
   }
   const {error:redeemError}=await db.rpc("redeem_web_order_coupon",{p_order_id:local.id});
