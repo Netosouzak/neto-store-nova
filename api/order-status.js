@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   const token = process.env.MERCADOPAGO_ACCESS_TOKEN;
   if (!url || !service || !token) return res.status(500).json({ error: "Configuração pendente." });
   const db = createClient(url, service, { auth: { persistSession: false, autoRefreshToken: false } });
-  const { data:local, error } = await db.from("web_orders").select("id,status,customer_name,total,mp_order_id,sale_id").eq("id", orderId).maybeSingle();
+  const { data:local, error } = await db.from("web_orders").select("id,status,customer_name,total,mp_order_id,sale_id,coupon_id,coupon_code,discount_amount").eq("id", orderId).maybeSingle();
   if (error) { console.error("[order-status] database lookup failed",error.message); return res.status(500).json({ error: "Não foi possível consultar o pedido." }); }
   if (!local) return res.status(404).json({ error: "Pedido não encontrado." });
 
@@ -29,6 +29,12 @@ export default async function handler(req, res) {
           });
           if (finalizeError) console.error("[order-status] payment verified but fulfillment RPC failed",{orderId:local.id,error:finalizeError.message});
           else {
+            if(local.coupon_id && saleId){
+              const {error:saleCouponError}=await db.from("sales").update({coupon_id:local.coupon_id,coupon_code:local.coupon_code,discount_amount:Number(local.discount_amount||0)}).eq("id",saleId);
+              if(saleCouponError) console.error("[order-status] save online sale coupon",saleCouponError.message);
+            }
+            const {error:redeemError}=await db.rpc("redeem_web_order_coupon",{p_order_id:local.id});
+            if(redeemError) console.error("[order-status] redeem coupon",redeemError.message);
             console.info("[order-status] reconciled processed payment",{orderId:local.id,saleId:saleId||null});
             local.status = "paid";
             local.sale_id = saleId;
