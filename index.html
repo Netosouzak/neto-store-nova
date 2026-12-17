@@ -3074,6 +3074,30 @@ document.addEventListener('DOMContentLoaded',function(){
   #netoPromoBenefits{margin-top:17px!important}
 }
 </style>
+
+<style id="neto-promo-close-button-fix-20261217">
+/* Garante que o botão fechar permaneça acima da moldura e de todos os elementos */
+#netoPromoCard > #netoPromoClose{
+  position:absolute!important;
+  top:14px!important;
+  right:14px!important;
+  z-index:999!important;
+  display:grid!important;
+  place-items:center!important;
+  width:46px!important;
+  height:46px!important;
+  padding:0!important;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+  cursor:pointer!important;
+}
+#netoPromoFrame,
+#netoPromoGeoTop,
+#netoPromoGeoBottom,
+#netoPromoTechDetails{
+  pointer-events:none!important;
+}
+</style>
 </body>
 </html>
 
