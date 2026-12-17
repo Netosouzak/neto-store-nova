@@ -248,3 +248,16 @@ body{background:#090b09}.sidebar{background:#0d100d;border-right-color:#263321}
 .sidebar nav .nav-item{flex:0 0 auto}
 .sidebar>a.nav-item{flex:0 0 auto}
 .sidebar .sidebar-bottom{flex:0 0 auto;margin-top:8px}
+
+/* Rolagem independente: menu lateral e conteúdo principal */
+html,body,#root{height:100%;min-height:100%;overflow:hidden}
+.app-shell{height:100dvh;min-height:0;overflow:hidden}
+.sidebar{position:fixed;top:0;bottom:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+.sidebar nav{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.sidebar .sidebar-bottom{flex:0 0 auto}
+.main{height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media(max-width:720px){.main{height:100dvh;overflow-y:auto}.sidebar{height:100dvh;max-height:100dvh}.sidebar nav{min-height:0!important;overflow-y:auto!important}}
+/* Ações de cupom sempre identificáveis e acessíveis */
+.history-row:has(.small-action){flex-wrap:wrap;gap:10px}
+.history-row:has(.small-action)>div{flex:1 1 100%;min-width:0}
+.history-row .small-action{flex:0 0 auto;min-height:38px;padding:9px 14px}
