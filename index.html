@@ -3098,6 +3098,16 @@ document.addEventListener('DOMContentLoaded',function(){
   pointer-events:none!important;
 }
 </style>
+
+<style id="neto-promo-overlay-close-state-fix-20261217">
+/* Corrige a causa real: regra flex do layout estava mantendo o overlay visível após fechar */
+#netoPromoOverlay:not(.open){
+  display:none!important;
+}
+#netoPromoOverlay.open{
+  display:flex!important;
+}
+</style>
 </body>
 </html>
 
