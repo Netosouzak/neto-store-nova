@@ -221,3 +221,30 @@ body{background:#090b09}.sidebar{background:#0d100d;border-right-color:#263321}
 /* Lista de produtos otimizada para toque e tela pequena */
 .product-edit-row{cursor:pointer}.product-edit-row:hover{background:#171b16}.product-edit-row:focus-visible{outline:2px solid #a6ff76;outline-offset:-2px}
 @media(max-width:600px){.content:has(.table-panel){padding-top:12px}.content:has(.table-panel) .section-head{margin-bottom:12px}.content:has(.table-panel) .toolbar{margin-bottom:9px;gap:8px}.content:has(.table-panel) .search{width:100%;flex:1}.table-panel{margin-bottom:10px}.table-scroll table{white-space:normal}.table-scroll th:nth-child(2),.table-scroll th:nth-child(3),.table-scroll th:nth-child(6),.table-scroll td:nth-child(2),.table-scroll td:nth-child(3),.table-scroll td:nth-child(6){display:none}.table-scroll th:nth-child(1){width:70%}.table-scroll th:nth-child(4),.table-scroll th:nth-child(5),.table-scroll th:nth-child(7){font-size:8px;padding:10px 6px}.table-scroll td{padding:8px 6px}.table-scroll td:nth-child(1)>div{gap:8px!important}.table-scroll td:nth-child(1) img{width:44px!important;height:44px!important}.table-scroll td:nth-child(1) b{font-size:12px;white-space:normal}.table-scroll td:nth-child(4){font-size:10px}.table-scroll td:nth-child(5){font-size:10px}.table-scroll td:nth-child(7)>div{gap:2px!important}.table-scroll td:nth-child(7) .icon-btn{padding:5px}}
+
+
+/* Correção de navegação: lista lateral independente e sempre rolável */
+.app-shell{min-height:100dvh}
+.sidebar{
+  height:100dvh;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.sidebar .nav-label{flex:0 0 auto}
+.sidebar nav{
+  display:flex;
+  flex:1 1 0%;
+  flex-direction:column;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-gutter:stable;
+  touch-action:pan-y;
+}
+.sidebar nav .nav-item{flex:0 0 auto}
+.sidebar>a.nav-item{flex:0 0 auto}
+.sidebar .sidebar-bottom{flex:0 0 auto;margin-top:8px}
