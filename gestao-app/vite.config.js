@@ -1,3 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-export default defineConfig({plugins:[react()],base:"/gestao-app/",build:{outDir:"dist",emptyOutDir:true}});
+
+export default defineConfig({
+  root: "gestao-app",
+  plugins: [react()],
+  base: "/gestao-app/",
+  build: {
+    outDir: "../gestao-app-dist",
+    emptyOutDir: true
+  }
+});
