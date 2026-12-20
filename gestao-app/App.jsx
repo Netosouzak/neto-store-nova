@@ -233,6 +233,7 @@ export default function App() {
       supabase.from("financial_movements").select("*").eq("owner_id", ownerId).order("movement_date", { ascending:false }).order("created_at", { ascending:false }).limit(200),
       supabase.from("financial_categories").select("*").eq("owner_id", ownerId).order("name", { ascending:true }),
       supabase.from("credit_payments").select("*").eq("owner_id", ownerId).order("received_at", { ascending:false }),
+      supabase.from("coupons").select("*").order("created_at", { ascending:false }),
       supabase.from("promo_popup_settings").select("*").eq("id",1).maybeSingle(),
       supabase.from("promo_popup_leads").select("*").order("created_at", { ascending:false })
     ]);
