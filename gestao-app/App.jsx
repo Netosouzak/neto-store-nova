@@ -133,9 +133,24 @@ export default function App() {
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return; }
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true); });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
-    return () => listener.subscription.unsubscribe();
+    let active = true;
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, next) => {
+      if (active) {
+        setSession(next);
+        setAuthReady(true);
+      }
+    });
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return;
+      if (!error) setSession(current => current ?? data.session);
+      setAuthReady(true);
+    }).catch(() => {
+      if (active) setAuthReady(true);
+    });
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -181,7 +196,7 @@ export default function App() {
   async function loadMember() {
     const { data, error } = await supabase.from("store_members").select("*").eq("user_id", session.user.id).single();
     if (error || !data) {
-      setNotice("Não foi possível carregar seu perfil. Execute a atualização do banco de dados no Supabase.");
+      setNotice("Falha ao carregar seu perfil da loja: " + (error?.message || "registro de usuário não encontrado no banco conectado."));
       return;
     }
     setMember(data);
@@ -209,6 +224,12 @@ export default function App() {
       supabase.from("promo_popup_settings").select("*").eq("id",1).maybeSingle(),
       supabase.from("promo_popup_leads").select("*").order("created_at", { ascending:false })
     ]);
+    const failures = [
+      ["produtos", p.error], ["vendas", s.error], ["clientes", c.error],
+      ["movimentações financeiras", m.error], ["categorias financeiras", fc.error],
+      ["recebimentos", cp.error], ["cupons", cu.error], ["configuração do cupom", ps.error],
+      ["cadastros do cupom", pl.error]
+    ].filter(([, error]) => error);
     if (!p.error) setProducts(p.data || []);
     if (!s.error) setSales((s.data || []).map(row => ({ ...row, customer_name: row.customer?.name || null, customer_phone: row.customer?.phone || null, customer_email: row.customer?.email || null })));
     if (!c.error) setCustomers(c.data || []);
@@ -218,6 +239,9 @@ export default function App() {
     if (!cu.error) setCoupons(cu.data || []);
     if (!ps.error && ps.data) setPromoSettings({ active:ps.data.active, discount_percent:String(ps.data.discount_percent), coupon_code:ps.data.coupon_code, title:ps.data.title });
     if (!pl.error) setPromoLeads(pl.data || []);
+    if (failures.length) {
+      setNotice("Erro ao carregar " + failures.map(([name]) => name).join(", ") + ": " + failures[0][1].message);
+    }
     setLoading(false);
   }
 
