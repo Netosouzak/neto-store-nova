@@ -194,15 +194,26 @@ export default function App() {
 
 
   async function loadMember() {
-    const { data, error } = await supabase.from("store_members").select("*").eq("user_id", session.user.id).single();
-    if (error || !data) {
-      setNotice("Falha ao carregar seu perfil da loja: " + (error?.message || "registro de usuário não encontrado no banco conectado."));
-      return;
+    setLoading(true);
+    try {
+      const result = await Promise.race([
+        supabase.from("store_members").select("*").eq("user_id", session.user.id).single(),
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Tempo esgotado ao consultar o perfil no Supabase.")), 20000))
+      ]);
+      const { data, error } = result;
+      if (error || !data) {
+        setNotice("Falha ao carregar seu perfil da loja: " + (error?.message || "registro de usuário não encontrado no banco conectado."));
+        return;
+      }
+      setMember(data);
+      setProfileName(data.display_name || "");
+      await refreshData(data.owner_id);
+      if (data.role === "owner" || data.role === "admin") await loadTeam(data.owner_id);
+    } catch (error) {
+      setNotice("Falha ao atualizar a Gestão: " + (error?.message || "erro desconhecido"));
+    } finally {
+      setLoading(false);
     }
-    setMember(data);
-    setProfileName(data.display_name || "");
-    await refreshData(data.owner_id);
-    if (data.role === "owner" || data.role === "admin") await loadTeam(data.owner_id);
   }
 
   async function loadTeam(ownerId = member?.owner_id) {
@@ -214,7 +225,8 @@ export default function App() {
   async function refreshData(ownerId = member?.owner_id || session?.user?.id) {
     if (!supabase || !session || !ownerId) return;
     setLoading(true);
-    const [p, s, c, m, fc, cp, cu, ps, pl] = await Promise.all([
+    try {
+    const requests = Promise.all([
       supabase.from("products").select("*").order("created_at", { ascending:false }),
       supabase.from("sales").select("*, customer:customers(name,phone,email), sale_items(*, products(name))").order("created_at", { ascending:false }).limit(100),
       supabase.from("customers").select("*").order("name", { ascending:true }),
@@ -223,6 +235,10 @@ export default function App() {
       supabase.from("credit_payments").select("*").eq("owner_id", ownerId).order("received_at", { ascending:false }),
       supabase.from("promo_popup_settings").select("*").eq("id",1).maybeSingle(),
       supabase.from("promo_popup_leads").select("*").order("created_at", { ascending:false })
+    ]);
+    const [p, s, c, m, fc, cp, cu, ps, pl] = await Promise.race([
+      requests,
+      new Promise((_, reject) => window.setTimeout(() => reject(new Error("Tempo esgotado ao carregar os dados da loja no Supabase.")), 20000))
     ]);
     const failures = [
       ["produtos", p.error], ["vendas", s.error], ["clientes", c.error],
@@ -241,8 +257,14 @@ export default function App() {
     if (!pl.error) setPromoLeads(pl.data || []);
     if (failures.length) {
       setNotice("Erro ao carregar " + failures.map(([name]) => name).join(", ") + ": " + failures[0][1].message);
+    } else {
+      setNotice("");
     }
-    setLoading(false);
+    } catch (error) {
+      setNotice("Falha ao atualizar os dados da Gestão: " + (error?.message || "erro desconhecido"));
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function signIn(e) {
