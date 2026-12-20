@@ -233,18 +233,17 @@ export default function App() {
       supabase.from("financial_movements").select("*").eq("owner_id", ownerId).order("movement_date", { ascending:false }).order("created_at", { ascending:false }).limit(200),
       supabase.from("financial_categories").select("*").eq("owner_id", ownerId).order("name", { ascending:true }),
       supabase.from("credit_payments").select("*").eq("owner_id", ownerId).order("received_at", { ascending:false }),
-      supabase.from("coupons").select("*").order("created_at", { ascending:false }),
       supabase.from("promo_popup_settings").select("*").eq("id",1).maybeSingle(),
       supabase.from("promo_popup_leads").select("*").order("created_at", { ascending:false })
     ]);
-    const [p, s, c, m, fc, cp, cu, ps, pl] = await Promise.race([
+    const [p, s, c, m, fc, cp, ps, pl] = await Promise.race([
       requests,
       new Promise((_, reject) => window.setTimeout(() => reject(new Error("Tempo esgotado ao carregar os dados da loja no Supabase.")), 20000))
     ]);
     const failures = [
       ["produtos", p.error], ["vendas", s.error], ["clientes", c.error],
       ["movimentações financeiras", m.error], ["categorias financeiras", fc.error],
-      ["recebimentos", cp.error], ["cupons", cu.error], ["configuração do cupom", ps.error],
+      ["recebimentos", cp.error], ["configuração do cupom", ps.error],
       ["cadastros do cupom", pl.error]
     ].filter(([, error]) => error);
     if (!p.error) setProducts(p.data || []);
@@ -253,7 +252,6 @@ export default function App() {
     if (!m.error) setFinancialMovements(m.data || []);
     if (!fc.error) setFinancialCategories(fc.data || []);
     if (!cp.error) setCreditPayments(cp.data || []);
-    if (!cu.error) setCoupons(cu.data || []);
     if (!ps.error && ps.data) setPromoSettings({ active:ps.data.active, discount_percent:String(ps.data.discount_percent), coupon_code:ps.data.coupon_code, title:ps.data.title });
     if (!pl.error) setPromoLeads(pl.data || []);
     if (failures.length) {
