@@ -127,7 +127,9 @@ export default function App() {
   const [profileImage, setProfileImage] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState("");
   const [profileName, setProfileName] = useState("");
-  const [onlineOrders, setOnlineOrders] = useState([]);\n  const [analyticsEvents, setAnalyticsEvents] = useState([]);\n  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [onlineOrders, setOnlineOrders] = useState([]);
+  const [analyticsEvents, setAnalyticsEvents] = useState([]);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [seenOnlineOrderIds, setSeenOnlineOrderIds] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
