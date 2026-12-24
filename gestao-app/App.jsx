@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import {
   LayoutDashboard, Package, ShoppingCart, Wallet, BarChart3, LogOut, ArrowLeft, Bell, TicketPercent,
   Plus, Search, Menu, X, AlertTriangle, TrendingUp, Boxes, CircleDollarSign,
-  Trash2, RefreshCw, ArrowDownToLine, UserPlus, Camera, ShieldCheck, BookOpen, FileDown, Contact, Store, ClipboardList, HandCoins
+  Trash2, RefreshCw, ArrowDownToLine, UserPlus, Camera, ShieldCheck, BookOpen, FileDown, Contact, Store, ClipboardList, HandCoins, Eye, Activity
 } from "lucide-react";
 import { supabase, isConfigured } from "./supabase";
 
@@ -127,7 +127,7 @@ export default function App() {
   const [profileImage, setProfileImage] = useState(null);
   const [avatarPreview, setAvatarPreview] = useState("");
   const [profileName, setProfileName] = useState("");
-  const [onlineOrders, setOnlineOrders] = useState([]);
+  const [onlineOrders, setOnlineOrders] = useState([]);\n  const [analyticsEvents, setAnalyticsEvents] = useState([]);\n  const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [seenOnlineOrderIds, setSeenOnlineOrderIds] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
 
@@ -192,6 +192,25 @@ export default function App() {
   }, [member?.owner_id, session?.user?.id]);
 
 
+
+  async function loadAnalytics() {
+    if (!supabase || !member?.owner_id) return;
+    setAnalyticsLoading(true);
+    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
+    const { data, error } = await supabase.from("store_analytics_events")
+      .select("event_name,visitor_id,session_id,referrer,search_term,product_id,product_name,created_at,metadata")
+      .gte("created_at", since).order("created_at", { ascending:false }).limit(3000);
+    if (error) {
+      setNotice("Não foi possível carregar a Inteligência da Loja: " + error.message + ". Confira se executou supabase/analytics.sql no Supabase.");
+    } else {
+      setAnalyticsEvents(data || []);
+    }
+    setAnalyticsLoading(false);
+  }
+
+  useEffect(() => {
+    if (tab === "analytics" && session && member?.owner_id) loadAnalytics();
+  }, [tab, session?.user?.id, member?.owner_id]);
 
   async function loadMember() {
     setLoading(true);
@@ -691,6 +710,42 @@ async function registerStockEntry(e) {
             {sales.length===0 ? <Empty text="As vendas registradas aparecerão aqui."/> : sales.slice(0,5).map(s=><div className="sale-row" key={s.id}><div className="sale-icon"><ShoppingCart size={16}/></div><div className="grow"><b>Venda #{String(s.id).slice(0,8)}</b><small>{dateLabel(s.created_at)} · {onlineOrders.some(order=>order.sale_id===s.id)?"Venda loja online":s.payment_method}{s.customer_name ? " · " + s.customer_name : ""}</small></div><strong>{money(s.total)}</strong></div>)}
           </div>
         </div>
+      </section>}
+
+      {tab==="analytics" && <section className="content">
+        <div className="section-head"><div><h1>Inteligência da loja</h1><p className="muted">Entenda como as pessoas encontram e usam a Neto Store. Dados dos últimos 30 dias.</p></div><button type="button" className="secondary" onClick={loadAnalytics} disabled={analyticsLoading}><RefreshCw size={16}/>{analyticsLoading?"Atualizando...":"Atualizar"}</button></div>
+        {analyticsLoading && <div className="loading-line">Carregando eventos da loja...</div>}
+        {(() => {
+          const uniqueVisitors = new Set(analyticsEvents.map(e=>e.visitor_id)).size;
+          const pageViews = analyticsEvents.filter(e=>e.event_name==="page_view").length;
+          const productViews = analyticsEvents.filter(e=>e.event_name==="product_view").length;
+          const cartAdds = analyticsEvents.filter(e=>e.event_name==="add_to_cart").length;
+          const checkouts = analyticsEvents.filter(e=>e.event_name==="checkout_started").length;
+          const liveVisitors = new Set(analyticsEvents.filter(e=>Date.now()-new Date(e.created_at).getTime()<5*60*1000).map(e=>e.visitor_id)).size;
+          const group = (key) => { const counts={}; analyticsEvents.filter(e=>e.event_name===key).forEach(e=>{const value=key==="search"?(e.search_term||"Pesquisa vazia"):(e.product_name||"Produto");counts[value]=(counts[value]||0)+1});return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8); };
+          const searches=group("search"), popular=group("product_view"), cartProducts=group("add_to_cart");
+          const sources={};analyticsEvents.filter(e=>e.event_name==="page_view").forEach(e=>{const v=e.referrer||"Acesso direto";sources[v]=(sources[v]||0)+1});
+          const maxBar=Math.max(1,...searches.map(x=>x[1]),...popular.map(x=>x[1]),...cartProducts.map(x=>x[1]));
+          const bars=(items)=>items.length?items.map(([label,value])=><div className="report-row" key={label}><div className="grow"><b>{label}</b><div style={{height:6,background:"var(--border, #303030)",borderRadius:8,marginTop:7,overflow:"hidden"}}><div style={{height:"100%",width:(value/maxBar*100)+"%",background:"#79df35",borderRadius:8}}/></div></div><strong>{value}</strong></div>):<Empty text="Ainda não há dados suficientes." />;
+          return <>
+            <div className="stat-grid">
+              <Stat icon={Eye} label="Visitantes únicos" value={uniqueVisitors} hint="Identificadores anônimos nos últimos 30 dias"/>
+              <Stat icon={Activity} label="Visitantes agora" value={liveVisitors} hint="Atividade registrada nos últimos 5 minutos"/>
+              <Stat icon={Eye} label="Visualizações de páginas" value={pageViews} hint="Aberturas da loja"/>
+              <Stat icon={Package} label="Visualizações de produtos" value={productViews} hint="Aberturas de detalhes"/>
+              <Stat icon={ShoppingCart} label="Adições ao carrinho" value={cartAdds} hint="Cliques em adicionar à sacola"/>
+              <Stat icon={ClipboardList} label="Inícios de checkout" value={checkouts} hint="Cliques para iniciar a compra"/>
+            </div>
+            <div className="two-col">
+              <div className="panel"><h3>O que estão pesquisando</h3><p className="muted">Termos digitados na busca da loja.</p>{bars(searches)}</div>
+              <div className="panel"><h3>Produtos mais vistos</h3><p className="muted">Aberturas da página de detalhes.</p>{bars(popular)}</div>
+              <div className="panel"><h3>Mais adicionados ao carrinho</h3><p className="muted">Produtos que despertaram intenção de compra.</p>{bars(cartProducts)}</div>
+              <div className="panel"><h3>Origem das visitas</h3><p className="muted">Domínio de referência, quando informado pelo navegador.</p>{Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value])=><div className="payment-row" key={label}><span>{label}</span><b>{value}</b></div>)}</div>
+            </div>
+            <div className="panel"><h3>Últimas atividades</h3><p className="muted">Eventos anônimos recentes, sem dados pessoais dos visitantes.</p>{analyticsEvents.slice(0,20).map((event,index)=><div className="history-row" key={event.created_at+"-"+index}><div><b>{({page_view:"Visitou a loja",product_view:"Visualizou produto",search:"Fez uma pesquisa",add_to_cart:"Adicionou ao carrinho",checkout_started:"Iniciou checkout",category_filter:"Filtrou categoria"})[event.event_name]||event.event_name}</b><small>{event.product_name||event.search_term||event.referrer||"Navegação"} · {new Date(event.created_at).toLocaleString("pt-BR")}</small></div></div>)}</div>
+            <p className="tiny muted">Visitantes são estimados por identificadores aleatórios no navegador. Bloqueadores, navegação privada e consentimento/configurações do navegador podem reduzir a medição. “Início de checkout” não significa compra concluída; pedidos pagos continuam sendo conferidos em Pedidos online.</p>
+          </>;
+        })()}
       </section>}
 
       {tab==="products" && <section className="content">
