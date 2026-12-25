@@ -12,6 +12,8 @@ export default async function handler(req, res) {
     return res.status(500).json({ error: "Configuração do pagamento pendente na Vercel." });
 
   const { name, phone, email, items } = req.body || {};
+  const analyticsVisitorId = String(req.body?.analytics_visitor_id || "").slice(0,100) || null;
+  const analyticsSessionId = String(req.body?.analytics_session_id || "").slice(0,100) || null;
   const couponCode = String(req.body?.coupon_code || "").trim().toUpperCase().replace(/\s/g, "");
   if (couponCode.length > 30) return res.status(400).json({ error: "Código de cupom inválido." });
   const n = String(name || "").trim();
@@ -91,6 +93,7 @@ export default async function handler(req, res) {
   const { data: order, error: ie } = await db.from("web_orders").insert({
     owner_id: ownerId, customer_name: n, customer_phone: p,
     customer_email: e, total, status: "pending_payment",
+    analytics_visitor_id: analyticsVisitorId, analytics_session_id: analyticsSessionId,
     coupon_id: coupon?.id || null, coupon_code: coupon?.code || null, discount_amount: discountCents / 100
   }).select("id").single();
 
