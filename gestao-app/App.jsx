@@ -129,6 +129,8 @@ export default function App() {
   const [profileName, setProfileName] = useState("");
   const [onlineOrders, setOnlineOrders] = useState([]);
   const [analyticsEvents, setAnalyticsEvents] = useState([]);
+  const [analyticsPaidOrders, setAnalyticsPaidOrders] = useState([]);
+  const [analyticsDays, setAnalyticsDays] = useState("30");
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [seenOnlineOrderIds, setSeenOnlineOrderIds] = useState([]);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -198,21 +200,33 @@ export default function App() {
   async function loadAnalytics() {
     if (!supabase || !member?.owner_id) return;
     setAnalyticsLoading(true);
-    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    const { data, error } = await supabase.from("store_analytics_events")
-      .select("event_name,visitor_id,session_id,referrer,search_term,product_id,product_name,created_at,metadata")
-      .gte("created_at", since).order("created_at", { ascending:false }).limit(3000);
-    if (error) {
-      setNotice("Não foi possível carregar a Inteligência da Loja: " + error.message + ". Confira se executou supabase/analytics.sql no Supabase.");
+    const since = new Date(Date.now() - Number(analyticsDays) * 24 * 60 * 60 * 1000).toISOString();
+    const [eventsResult, ordersResult] = await Promise.all([
+      supabase.from("store_analytics_events")
+        .select("event_name,visitor_id,session_id,referrer,search_term,product_id,product_name,created_at,metadata")
+        .gte("created_at", since).order("created_at", { ascending:false }).limit(10000),
+      supabase.from("web_orders")
+        .select("id,total,status,created_at,paid_at,analytics_visitor_id,analytics_session_id")
+        .eq("owner_id", member.owner_id).eq("status", "paid")
+        .gte("paid_at", since).order("paid_at", { ascending:false }).limit(5000)
+    ]);
+    if (eventsResult.error) {
+      setNotice("Não foi possível carregar a Inteligência da Loja: " + eventsResult.error.message + ". Confira se executou as atualizações SQL da análise.");
+    } else if (ordersResult.error) {
+      setNotice("Eventos carregados, mas não foi possível consultar as compras aprovadas: " + ordersResult.error.message + ". Confira a atualização SQL de analytics.");
+      setAnalyticsEvents(eventsResult.data || []);
+      setAnalyticsPaidOrders([]);
     } else {
-      setAnalyticsEvents(data || []);
+      setAnalyticsEvents(eventsResult.data || []);
+      setAnalyticsPaidOrders(ordersResult.data || []);
+      setNotice("");
     }
     setAnalyticsLoading(false);
   }
 
   useEffect(() => {
     if (tab === "analytics" && session && member?.owner_id) loadAnalytics();
-  }, [tab, session?.user?.id, member?.owner_id]);
+  }, [tab, session?.user?.id, member?.owner_id, analyticsDays]);
 
   async function loadMember() {
     setLoading(true);
@@ -715,37 +729,55 @@ async function registerStockEntry(e) {
       </section>}
 
       {tab==="analytics" && <section className="content">
-        <div className="section-head"><div><h1>Inteligência da loja</h1><p className="muted">Entenda como as pessoas encontram e usam a Neto Store. Dados dos últimos 30 dias.</p></div><button type="button" className="secondary" onClick={loadAnalytics} disabled={analyticsLoading}><RefreshCw size={16}/>{analyticsLoading?"Atualizando...":"Atualizar"}</button></div>
-        {analyticsLoading && <div className="loading-line">Carregando eventos da loja...</div>}
+        <div className="section-head"><div><h1>Inteligência da loja</h1><p className="muted">Comportamento da vitrine, carrinhos e compras aprovadas.</p></div><div className="top-actions"><select aria-label="Período da análise" value={analyticsDays} onChange={e=>setAnalyticsDays(e.target.value)}><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><button type="button" className="secondary" onClick={loadAnalytics} disabled={analyticsLoading}><RefreshCw size={16}/>{analyticsLoading?"Atualizando...":"Atualizar"}</button></div></div>
+        {analyticsLoading && <div className="loading-line">Carregando eventos e compras aprovadas...</div>}
         {(() => {
-          const uniqueVisitors = new Set(analyticsEvents.map(e=>e.visitor_id)).size;
-          const pageViews = analyticsEvents.filter(e=>e.event_name==="page_view").length;
-          const productViews = analyticsEvents.filter(e=>e.event_name==="product_view").length;
-          const cartAdds = analyticsEvents.filter(e=>e.event_name==="add_to_cart").length;
-          const checkouts = analyticsEvents.filter(e=>e.event_name==="checkout_started").length;
+          const visitors = new Set(analyticsEvents.map(e=>e.visitor_id).filter(Boolean));
+          const pageEvents = analyticsEvents.filter(e=>e.event_name==="page_view");
+          const productViews = analyticsEvents.filter(e=>e.event_name==="product_view");
+          const cartEvents = analyticsEvents.filter(e=>e.event_name==="add_to_cart");
+          const checkouts = analyticsEvents.filter(e=>e.event_name==="checkout_started");
           const liveVisitors = new Set(analyticsEvents.filter(e=>Date.now()-new Date(e.created_at).getTime()<5*60*1000).map(e=>e.visitor_id)).size;
-          const group = (key) => { const counts={}; analyticsEvents.filter(e=>e.event_name===key).forEach(e=>{const value=key==="search"?(e.search_term||"Pesquisa vazia"):(e.product_name||"Produto");counts[value]=(counts[value]||0)+1});return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8); };
-          const searches=group("search"), popular=group("product_view"), cartProducts=group("add_to_cart");
-          const sources={};analyticsEvents.filter(e=>e.event_name==="page_view").forEach(e=>{const v=e.referrer||"Acesso direto";sources[v]=(sources[v]||0)+1});
+          const paidSessions = new Set(analyticsPaidOrders.map(o=>o.analytics_session_id).filter(Boolean));
+          const attributedOrders = analyticsPaidOrders.filter(o=>o.analytics_session_id && o.analytics_visitor_id);
+          const conversion = visitors.size ? attributedOrders.length / visitors.size * 100 : 0;
+          const sessionMap = new Map();
+          cartEvents.forEach(e=>{const old=sessionMap.get(e.session_id)||{visitor_id:e.visitor_id,last:e.created_at,products:new Set()};if(new Date(e.created_at)>new Date(old.last))old.last=e.created_at;if(e.product_name)old.products.add(e.product_name);sessionMap.set(e.session_id,old);});
+          const abandoned = [...sessionMap.entries()].filter(([id,v])=>!paidSessions.has(id)&&Date.now()-new Date(v.last).getTime()>30*60*1000).map(([id,v])=>({id,...v}));
+          const now=new Date();
+          const dayKey=d=>{const x=new Date(d);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");};
+          const daily=Array.from({length:Number(analyticsDays)},(_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(Number(analyticsDays)-1-i));const key=dayKey(d);return {key,label:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"}),visits:pageEvents.filter(e=>dayKey(e.created_at)===key).length,carts:cartEvents.filter(e=>dayKey(e.created_at)===key).length,orders:analyticsPaidOrders.filter(o=>o.paid_at&&dayKey(o.paid_at)===key).length};});
+          const maxDaily=Math.max(1,...daily.map(d=>Math.max(d.visits,d.carts,d.orders)));
+          const hours=Array.from({length:24},(_,h)=>({hour:h,count:pageEvents.filter(e=>new Date(e.created_at).getHours()===h).length}));
+          const maxHour=Math.max(1,...hours.map(h=>h.count));
+          const peak=hours.reduce((best,h)=>h.count>best.count?h:best,{hour:0,count:0});
+          const group=(key)=>{const counts={};analyticsEvents.filter(e=>e.event_name===key).forEach(e=>{const value=key==="search"?(e.search_term||"Pesquisa vazia"):(e.product_name||"Produto");counts[value]=(counts[value]||0)+1;});return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);};
+          const searches=group("search"),popular=group("product_view"),cartProducts=group("add_to_cart");
+          const sources={};pageEvents.forEach(e=>{const v=e.referrer||"Acesso direto";sources[v]=(sources[v]||0)+1;});
           const maxBar=Math.max(1,...searches.map(x=>x[1]),...popular.map(x=>x[1]),...cartProducts.map(x=>x[1]));
-          const bars=(items)=>items.length?items.map(([label,value])=><div className="report-row" key={label}><div className="grow"><b>{label}</b><div style={{height:6,background:"var(--border, #303030)",borderRadius:8,marginTop:7,overflow:"hidden"}}><div style={{height:"100%",width:(value/maxBar*100)+"%",background:"#79df35",borderRadius:8}}/></div></div><strong>{value}</strong></div>):<Empty text="Ainda não há dados suficientes." />;
+          const bars=items=>items.length?items.map(([label,value])=><div className="report-row" key={label}><div className="grow"><b>{label}</b><div style={{height:6,background:"var(--border, #303030)",borderRadius:8,marginTop:7,overflow:"hidden"}}><div style={{height:"100%",width:(value/maxBar*100)+"%",background:"#79df35",borderRadius:8}}/></div></div><strong>{value}</strong></div>):<Empty text="Ainda não há dados suficientes."/>;
           return <>
             <div className="stat-grid">
-              <Stat icon={Eye} label="Visitantes únicos" value={uniqueVisitors} hint="Identificadores anônimos nos últimos 30 dias"/>
+              <Stat icon={Eye} label="Visitantes únicos" value={visitors.size} hint={"Identificadores anônimos · "+analyticsDays+" dias"}/>
               <Stat icon={Activity} label="Visitantes agora" value={liveVisitors} hint="Atividade registrada nos últimos 5 minutos"/>
-              <Stat icon={Eye} label="Visualizações de páginas" value={pageViews} hint="Aberturas da loja"/>
-              <Stat icon={Package} label="Visualizações de produtos" value={productViews} hint="Aberturas de detalhes"/>
-              <Stat icon={ShoppingCart} label="Adições ao carrinho" value={cartAdds} hint="Cliques em adicionar à sacola"/>
-              <Stat icon={ClipboardList} label="Inícios de checkout" value={checkouts} hint="Cliques para iniciar a compra"/>
+              <Stat icon={Eye} label="Visualizações" value={pageEvents.length} hint="Aberturas da vitrine"/>
+              <Stat icon={Package} label="Produtos vistos" value={productViews.length} hint="Aberturas dos detalhes"/>
+              <Stat icon={ShoppingCart} label="Adições ao carrinho" value={cartEvents.length} hint="Eventos registrados"/>
+              <Stat icon={ClipboardList} label="Compras aprovadas atribuídas" value={attributedOrders.length} hint="Pedidos pagos ligados à sessão da visita"/>
+              <Stat icon={TrendingUp} label="Conversão rastreável" value={conversion.toFixed(1).replace(".",",")+"%"} hint="Compras online atribuídas ÷ visitantes identificados"/>
+              <Stat icon={AlertTriangle} label="Carrinhos sem compra" value={abandoned.length} hint="Sessões com adição há mais de 30 min e sem pedido pago atribuído"/>
             </div>
             <div className="two-col">
-              <div className="panel"><h3>O que estão pesquisando</h3><p className="muted">Termos digitados na busca da loja.</p>{bars(searches)}</div>
-              <div className="panel"><h3>Produtos mais vistos</h3><p className="muted">Aberturas da página de detalhes.</p>{bars(popular)}</div>
-              <div className="panel"><h3>Mais adicionados ao carrinho</h3><p className="muted">Produtos que despertaram intenção de compra.</p>{bars(cartProducts)}</div>
-              <div className="panel"><h3>Origem das visitas</h3><p className="muted">Domínio de referência, quando informado pelo navegador.</p>{Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value])=><div className="payment-row" key={label}><span>{label}</span><b>{value}</b></div>)}</div>
+              <div className="panel"><h3>Horários de maior movimento</h3><p className="muted">Visualizações por hora, no horário de Brasília.</p>{hours.map(h=><div className="report-row" key={h.hour}><span style={{width:54}}>{String(h.hour).padStart(2,"0")}:00</span><div className="grow" style={{height:8,background:"var(--border, #303030)",borderRadius:8,overflow:"hidden"}}><div style={{height:"100%",width:(h.count/maxHour*100)+"%",background:"#79df35"}}/></div><b>{h.count}</b></div>)}<p className="tiny muted">{peak.count?("Pico registrado: "+String(peak.hour).padStart(2,"0")+"h ("+peak.count+" visualizações)."):"Ainda não há visitas suficientes para identificar um horário de pico."}</p></div>
+              <div className="panel"><h3>Carrinhos sem compra aprovada</h3><p className="muted">Sessões anônimas com itens adicionados há mais de 30 minutos e sem compra paga associada. Não identifica a pessoa.</p>{abandoned.length?abandoned.slice(0,12).map(c=><div className="history-row" key={c.id}><div><b>{[...c.products].join(", ")||"Produto adicionado"}</b><small>Última adição: {new Date(c.last).toLocaleString("pt-BR")}</small></div><span className="pill">Não convertido</span></div>):<Empty text="Nenhum carrinho abandonado identificado neste período."/ >}</div>
+              <div className="panel"><h3>O que estão pesquisando</h3><p className="muted">Termos digitados na busca.</p>{bars(searches)}</div>
+              <div className="panel"><h3>Produtos mais vistos</h3>{bars(popular)}</div>
+              <div className="panel"><h3>Mais adicionados ao carrinho</h3>{bars(cartProducts)}</div>
+              <div className="panel"><h3>Origem das visitas</h3>{Object.entries(sources).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([label,value])=><div className="payment-row" key={label}><span>{label}</span><b>{value}</b></div>)}</div>
             </div>
-            <div className="panel"><h3>Últimas atividades</h3><p className="muted">Eventos anônimos recentes, sem dados pessoais dos visitantes.</p>{analyticsEvents.slice(0,20).map((event,index)=><div className="history-row" key={event.created_at+"-"+index}><div><b>{({page_view:"Visitou a loja",product_view:"Visualizou produto",search:"Fez uma pesquisa",add_to_cart:"Adicionou ao carrinho",checkout_started:"Iniciou checkout",category_filter:"Filtrou categoria"})[event.event_name]||event.event_name}</b><small>{event.product_name||event.search_term||event.referrer||"Navegação"} · {new Date(event.created_at).toLocaleString("pt-BR")}</small></div></div>)}</div>
-            <p className="tiny muted">Visitantes são estimados por identificadores aleatórios no navegador. Bloqueadores, navegação privada e consentimento/configurações do navegador podem reduzir a medição. “Início de checkout” não significa compra concluída; pedidos pagos continuam sendo conferidos em Pedidos online.</p>
+            <div className="panel"><h3>Evolução por dia</h3><p className="muted">Visitas, adições ao carrinho e pedidos aprovados atribuídos.</p><div className="stack">{daily.map(d=><div key={d.key} style={{padding:"8px 0",borderBottom:"1px solid var(--border, #303030)"}}><div className="payment-row"><b>{d.label}</b><span>{d.visits} visitas · {d.carts} carrinhos · {d.orders} compras</span></div><div style={{display:"grid",gap:4,marginTop:6}}>{[[d.visits,"#79df35"],[d.carts,"#8b9cff"],[d.orders,"#f4bd55"]].map(([v,color],i)=><div key={i} style={{height:6,width:"100%",background:"var(--border, #303030)",borderRadius:8,overflow:"hidden"}}><div style={{height:"100%",width:(v/maxDaily*100)+"%",background:color}}/></div>)}</div></div>)}</div><p className="tiny muted">Legenda: verde = visitas; azul = carrinhos; amarelo = compras pagas.</p></div>
+            <div className="panel"><h3>Últimas atividades</h3>{analyticsEvents.slice(0,20).map((event,index)=><div className="history-row" key={event.created_at+"-"+index}><div><b>{({page_view:"Visitou a loja",product_view:"Visualizou produto",search:"Fez uma pesquisa",add_to_cart:"Adicionou ao carrinho",checkout_started:"Iniciou checkout",category_filter:"Filtrou categoria"})[event.event_name]||event.event_name}</b><small>{event.product_name||event.search_term||event.referrer||"Navegação"} · {new Date(event.created_at).toLocaleString("pt-BR")}</small></div></div>)}</div>
+            <p className="tiny muted">A conversão considera somente pedidos online pagos que foram associados a um identificador de sessão. Pedidos sem esse vínculo não entram no numerador. Carrinhos abandonados são estimativas anônimas; não revelam quem é o visitante. Os dados começam após a ativação desta atualização.</p>
           </>;
         })()}
       </section>}
