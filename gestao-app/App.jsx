@@ -729,7 +729,7 @@ async function registerStockEntry(e) {
       </section>}
 
       {tab==="analytics" && <section className="content">
-        <div className="section-head"><div><h1>Inteligência da loja</h1><p className="muted">Comportamento da vitrine, carrinhos e compras aprovadas.</p></div><div className="top-actions"><select aria-label="Período da análise" value={analyticsDays} onChange={e=>setAnalyticsDays(e.target.value)}><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><button type="button" className="secondary" onClick={loadAnalytics} disabled={analyticsLoading}><RefreshCw size={16}/>{analyticsLoading?"Atualizando...":"Atualizar"}</button></div></div>
+        <div className="section-head"><div><h1>Inteligência da loja</h1><p className="muted">Comportamento da vitrine, carrinhos e compras aprovadas.</p></div><div className="top-actions"><select className="analytics-period-select" aria-label="Período da análise" value={analyticsDays} onChange={e=>setAnalyticsDays(e.target.value)}><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="90">Últimos 90 dias</option></select><button type="button" className="secondary" onClick={loadAnalytics} disabled={analyticsLoading}><RefreshCw size={16}/>{analyticsLoading?"Atualizando...":"Atualizar"}</button></div></div>
         {analyticsLoading && <div className="loading-line">Carregando eventos e compras aprovadas...</div>}
         {(() => {
           const visitors = new Set(analyticsEvents.map(e=>e.visitor_id).filter(Boolean));
