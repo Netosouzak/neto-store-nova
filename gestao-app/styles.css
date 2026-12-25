@@ -261,3 +261,9 @@ html,body,#root{height:100%;min-height:100%;overflow:hidden}
 .history-row:has(.small-action){flex-wrap:wrap;gap:10px}
 .history-row:has(.small-action)>div{flex:1 1 100%;min-width:0}
 .history-row .small-action{flex:0 0 auto;min-height:38px;padding:9px 14px}
+
+/* Filtro de período da Inteligência da Loja: alinhado ao tema escuro da Gestão */
+.top-actions .analytics-period-select{appearance:none;-webkit-appearance:none;min-height:44px;min-width:148px;padding:0 38px 0 14px;border:1px solid #3a5032;border-radius:10px;background-color:#111611;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23caff9a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;color:#f5f5f7;font-size:13px;font-weight:600;line-height:1.2;outline:none;box-shadow:none}
+.top-actions .analytics-period-select:focus{border-color:#79df35;box-shadow:0 0 0 2px #79df3522}
+.top-actions .analytics-period-select option{background:#111611;color:#f5f5f7}
+@media(max-width:600px){.section-head:has(.analytics-period-select){align-items:flex-start;flex-direction:column}.section-head:has(.analytics-period-select) .top-actions{width:100%;flex-wrap:wrap}.section-head:has(.analytics-period-select) .analytics-period-select{flex:1;min-width:0}}
