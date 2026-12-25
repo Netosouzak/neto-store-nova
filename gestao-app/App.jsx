@@ -649,7 +649,7 @@ async function registerStockEntry(e) {
     ["sales","Nova venda",ShoppingCart], ["receivables","Contas a receber",HandCoins],
     ["sales-history","Vendas realizadas",ClipboardList], ["online-orders","Pedidos online",Store],
     ["customers","Clientes",Contact], ["catalog","Catálogo",BookOpen], ["finance","Financeiro",Wallet], ["reports","Relatórios",BarChart3],
-    ...(member?.role === "owner" || member?.role === "admin" ? [["team","Equipe",UserPlus]] : [])
+    ...(member?.role === "owner" || member?.role === "admin" ? [["analytics","Inteligência da loja",Activity], ["team","Equipe",UserPlus]] : [])
   ];
 
   if (!authReady) return <div className="center-screen">Carregando Neto Store Gestão...</div>;
